@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-05-06T15:43:48.276455+00:00",
+  "emotion": "disgust",
+  "adapter": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\lora_adapter_disgust\\adapter_disgust.pt",
+  "out_dir": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned",
+  "n_generated": 3,
+  "files": [
+    "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+    "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+    "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_03.wav"
+  ]
+}

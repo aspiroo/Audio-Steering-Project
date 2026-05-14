@@ -1,0 +1,324 @@
+{
+  "timestamp_utc": "2026-05-05T22:55:50.408837+00:00",
+  "phase": "3.1",
+  "emotion": "sad",
+  "n_train_pairs": 24,
+  "rank": 4,
+  "alpha": 8.0,
+  "lr": 0.0001,
+  "epochs": 60,
+  "loss_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 6.71658,
+      "steps": 24
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 6.51638,
+      "steps": 24
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 6.0861,
+      "steps": 24
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 5.4307,
+      "steps": 24
+    },
+    {
+      "epoch": 5,
+      "mean_loss": 4.59732,
+      "steps": 24
+    },
+    {
+      "epoch": 6,
+      "mean_loss": 3.76152,
+      "steps": 24
+    },
+    {
+      "epoch": 7,
+      "mean_loss": 3.26245,
+      "steps": 24
+    },
+    {
+      "epoch": 8,
+      "mean_loss": 2.99391,
+      "steps": 24
+    },
+    {
+      "epoch": 9,
+      "mean_loss": 2.80467,
+      "steps": 24
+    },
+    {
+      "epoch": 10,
+      "mean_loss": 2.68897,
+      "steps": 24
+    },
+    {
+      "epoch": 11,
+      "mean_loss": 2.58701,
+      "steps": 24
+    },
+    {
+      "epoch": 12,
+      "mean_loss": 2.49678,
+      "steps": 24
+    },
+    {
+      "epoch": 13,
+      "mean_loss": 2.4125,
+      "steps": 24
+    },
+    {
+      "epoch": 14,
+      "mean_loss": 2.34051,
+      "steps": 24
+    },
+    {
+      "epoch": 15,
+      "mean_loss": 2.27563,
+      "steps": 24
+    },
+    {
+      "epoch": 16,
+      "mean_loss": 2.22206,
+      "steps": 24
+    },
+    {
+      "epoch": 17,
+      "mean_loss": 2.17745,
+      "steps": 24
+    },
+    {
+      "epoch": 18,
+      "mean_loss": 2.13697,
+      "steps": 24
+    },
+    {
+      "epoch": 19,
+      "mean_loss": 2.10207,
+      "steps": 24
+    },
+    {
+      "epoch": 20,
+      "mean_loss": 2.0686,
+      "steps": 24
+    },
+    {
+      "epoch": 21,
+      "mean_loss": 2.03681,
+      "steps": 24
+    },
+    {
+      "epoch": 22,
+      "mean_loss": 2.00552,
+      "steps": 24
+    },
+    {
+      "epoch": 23,
+      "mean_loss": 1.97569,
+      "steps": 24
+    },
+    {
+      "epoch": 24,
+      "mean_loss": 1.94585,
+      "steps": 24
+    },
+    {
+      "epoch": 25,
+      "mean_loss": 1.91909,
+      "steps": 24
+    },
+    {
+      "epoch": 26,
+      "mean_loss": 1.89161,
+      "steps": 24
+    },
+    {
+      "epoch": 27,
+      "mean_loss": 1.86621,
+      "steps": 24
+    },
+    {
+      "epoch": 28,
+      "mean_loss": 1.84127,
+      "steps": 24
+    },
+    {
+      "epoch": 29,
+      "mean_loss": 1.81926,
+      "steps": 24
+    },
+    {
+      "epoch": 30,
+      "mean_loss": 1.79948,
+      "steps": 24
+    },
+    {
+      "epoch": 31,
+      "mean_loss": 1.78072,
+      "steps": 24
+    },
+    {
+      "epoch": 32,
+      "mean_loss": 1.76281,
+      "steps": 24
+    },
+    {
+      "epoch": 33,
+      "mean_loss": 1.74697,
+      "steps": 24
+    },
+    {
+      "epoch": 34,
+      "mean_loss": 1.73175,
+      "steps": 24
+    },
+    {
+      "epoch": 35,
+      "mean_loss": 1.71703,
+      "steps": 24
+    },
+    {
+      "epoch": 36,
+      "mean_loss": 1.70253,
+      "steps": 24
+    },
+    {
+      "epoch": 37,
+      "mean_loss": 1.68897,
+      "steps": 24
+    },
+    {
+      "epoch": 38,
+      "mean_loss": 1.67628,
+      "steps": 24
+    },
+    {
+      "epoch": 39,
+      "mean_loss": 1.66414,
+      "steps": 24
+    },
+    {
+      "epoch": 40,
+      "mean_loss": 1.65184,
+      "steps": 24
+    },
+    {
+      "epoch": 41,
+      "mean_loss": 1.64127,
+      "steps": 24
+    },
+    {
+      "epoch": 42,
+      "mean_loss": 1.63122,
+      "steps": 24
+    },
+    {
+      "epoch": 43,
+      "mean_loss": 1.62171,
+      "steps": 24
+    },
+    {
+      "epoch": 44,
+      "mean_loss": 1.61245,
+      "steps": 24
+    },
+    {
+      "epoch": 45,
+      "mean_loss": 1.60493,
+      "steps": 24
+    },
+    {
+      "epoch": 46,
+      "mean_loss": 1.59636,
+      "steps": 24
+    },
+    {
+      "epoch": 47,
+      "mean_loss": 1.58903,
+      "steps": 24
+    },
+    {
+      "epoch": 48,
+      "mean_loss": 1.58113,
+      "steps": 24
+    },
+    {
+      "epoch": 49,
+      "mean_loss": 1.57472,
+      "steps": 24
+    },
+    {
+      "epoch": 50,
+      "mean_loss": 1.56824,
+      "steps": 24
+    },
+    {
+      "epoch": 51,
+      "mean_loss": 1.56255,
+      "steps": 24
+    },
+    {
+      "epoch": 52,
+      "mean_loss": 1.5563,
+      "steps": 24
+    },
+    {
+      "epoch": 53,
+      "mean_loss": 1.55056,
+      "steps": 24
+    },
+    {
+      "epoch": 54,
+      "mean_loss": 1.54564,
+      "steps": 24
+    },
+    {
+      "epoch": 55,
+      "mean_loss": 1.54091,
+      "steps": 24
+    },
+    {
+      "epoch": 56,
+      "mean_loss": 1.53557,
+      "steps": 24
+    },
+    {
+      "epoch": 57,
+      "mean_loss": 1.53124,
+      "steps": 24
+    },
+    {
+      "epoch": 58,
+      "mean_loss": 1.52602,
+      "steps": 24
+    },
+    {
+      "epoch": 59,
+      "mean_loss": 1.52226,
+      "steps": 24
+    },
+    {
+      "epoch": 60,
+      "mean_loss": 1.51813,
+      "steps": 24
+    }
+  ],
+  "adapter_path": "./Full-Duplex-Steer-Personaplex\\phase3\\sad\\lora_adapter_sad\\adapter_sad.pt",
+  "lora_modules": [
+    "layer24_out_proj",
+    "layer25_out_proj",
+    "layer26_out_proj",
+    "layer27_out_proj",
+    "layer28_out_proj",
+    "layer29_out_proj",
+    "layer30_out_proj",
+    "layer31_out_proj"
+  ],
+  "total_trainable_params": 262144
+}

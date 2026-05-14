@@ -1,0 +1,9 @@
+{
+  "prompt": "I miss what we had. Nothing feels the same anymore.",
+  "emotion": "sad",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\sad\\outputs\\lora_finetuned\\lora_finetuned_03.wav",
+  "idx": 3,
+  "frames": 500,
+  "timestamp": "2026-05-06T09:06:02.732908+00:00"
+}

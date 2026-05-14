@@ -1,0 +1,9 @@
+{
+  "prompt": "Wait \u2014 what? That came completely out of nowhere!",
+  "emotion": "surprised",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+  "idx": 1,
+  "frames": 500,
+  "timestamp": "2026-05-06T18:11:52.935251+00:00"
+}

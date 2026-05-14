@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-05-06T15:44:52.820165+00:00",
+  "emotion": "disgust",
+  "sb_label": "neu",
+  "is_proxy": true,
+  "n_files": 3,
+  "neu_percent": 0.0,
+  "mean_neu_prob": 0.174878,
+  "all_predictions": [
+    "hap",
+    "hap",
+    "hap"
+  ]
+}

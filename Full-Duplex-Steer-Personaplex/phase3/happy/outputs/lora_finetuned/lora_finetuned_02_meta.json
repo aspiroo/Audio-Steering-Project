@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm so excited, this is the best thing that's happened all week!",
+  "emotion": "happy",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\happy\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+  "idx": 2,
+  "frames": 500,
+  "timestamp": "2026-05-06T11:04:23.264971+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Please, I need help, I don't feel safe right now.",
+  "emotion": "fearful",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\fearful\\outputs\\lora_finetuned\\lora_finetuned_03.wav",
+  "idx": 3,
+  "frames": 500,
+  "timestamp": "2026-05-06T13:56:05.476115+00:00"
+}

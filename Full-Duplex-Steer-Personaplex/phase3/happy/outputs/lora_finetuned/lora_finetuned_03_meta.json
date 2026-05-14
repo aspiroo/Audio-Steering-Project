@@ -1,0 +1,9 @@
+{
+  "prompt": "You made my day, I genuinely couldn't be happier right now.",
+  "emotion": "happy",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\happy\\outputs\\lora_finetuned\\lora_finetuned_03.wav",
+  "idx": 3,
+  "frames": 500,
+  "timestamp": "2026-05-06T11:07:29.356448+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-05-06T14:02:00.818548+00:00",
+  "emotion": "fearful",
+  "sb_label": "ang",
+  "is_proxy": true,
+  "n_files": 3,
+  "ang_percent": 0.0,
+  "mean_ang_prob": 0.174878,
+  "all_predictions": [
+    "hap",
+    "hap",
+    "hap"
+  ]
+}

@@ -1,0 +1,140 @@
+# Faculty-Ready .gitignore
+# Prevents committing large outputs, caches, and temporary files
+
+# ========== Phase Outputs ==========
+phase0/outputs/
+phase1/outputs/
+Phase2/outputs/
+phase2e/outputs/
+phase3/outputs/
+
+# ========== Cache & Model Files ==========
+phase2e/emotion2vec/
+phase2e/pretrained_models/
+phase2e/speechbrain_iemocap_cache/
+phase2e/wav2vec2_checkpoints/
+
+# ========== Emotion-Specific Outputs ==========
+Phase2/Disgust/
+Phase2/Fearful/
+Phase2/Happy/
+Phase2/Sad/
+Phase2/Surprised/
+Phase2/Rec_Bin/
+
+phase2e/Angry/
+phase2e/Disgust/
+phase2e/Fearful/
+phase2e/Happy/
+phase2e/Sad/
+phase2e/Surprised/
+
+# ========== Intermediate Artifacts ==========
+step_newemotions_artifacts/
+Results-repo/
+Prev/
+
+# ========== Python & Environment ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# ========== Jupyter Notebooks ==========
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ========== IDE & Editor Files ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ========== PyTorch/TensorFlow Models & Checkpoints ==========
+*.pt
+*.pth
+*.ckpt
+*.pb
+*.h5
+*.pkl
+*.pickle
+
+# ========== Audio & Large Files ==========
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+
+# ========== Data Files (if applicable) ==========
+*.npy
+*.npz
+*.csv
+!comparison_all_emotions_with_angry_fair3.csv  # Keep important results
+
+# ========== Logs & Debug ==========
+*.log
+debug/
+logs/
+*.out
+*.err
+
+# ========== OS Files ==========
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ========== Project-Specific Temps ==========
+temp/
+tmp/
+temp_outputs/
+working_dir/
+
+# ========== Keep Documentation (IMPORTANT) ==========
+# DO NOT IGNORE - These are critical
+!*.md
+!README.md
+!FACULTY_SETUP_README.md
+!*.txt
+!requirements.txt
+!environment.yml
+
+# Keep all scripts
+!*.py
+!*.ps1
+!*.sh
+
+# Keep notebooks (they should be code, not outputs)
+!*.ipynb

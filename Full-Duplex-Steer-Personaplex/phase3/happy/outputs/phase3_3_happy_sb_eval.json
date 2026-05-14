@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-05-06T11:10:03.788878+00:00",
+  "emotion": "happy",
+  "sb_label": "hap",
+  "is_proxy": false,
+  "n_files": 3,
+  "hap_percent": 100.0,
+  "mean_hap_prob": 0.475367,
+  "all_predictions": [
+    "hap",
+    "hap",
+    "hap"
+  ]
+}

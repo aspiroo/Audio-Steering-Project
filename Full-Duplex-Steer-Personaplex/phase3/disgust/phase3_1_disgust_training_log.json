@@ -1,0 +1,324 @@
+{
+  "timestamp_utc": "2026-05-06T15:33:20.790235+00:00",
+  "phase": "3.1",
+  "emotion": "disgust",
+  "n_train_pairs": 24,
+  "rank": 4,
+  "alpha": 8.0,
+  "lr": 0.0001,
+  "epochs": 60,
+  "loss_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 6.65086,
+      "steps": 24
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 6.43057,
+      "steps": 24
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 5.96678,
+      "steps": 24
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 5.3773,
+      "steps": 23
+    },
+    {
+      "epoch": 5,
+      "mean_loss": 4.57961,
+      "steps": 24
+    },
+    {
+      "epoch": 6,
+      "mean_loss": 3.80136,
+      "steps": 24
+    },
+    {
+      "epoch": 7,
+      "mean_loss": 3.27344,
+      "steps": 24
+    },
+    {
+      "epoch": 8,
+      "mean_loss": 2.98745,
+      "steps": 24
+    },
+    {
+      "epoch": 9,
+      "mean_loss": 2.77731,
+      "steps": 24
+    },
+    {
+      "epoch": 10,
+      "mean_loss": 2.63827,
+      "steps": 24
+    },
+    {
+      "epoch": 11,
+      "mean_loss": 2.54255,
+      "steps": 23
+    },
+    {
+      "epoch": 12,
+      "mean_loss": 2.45444,
+      "steps": 24
+    },
+    {
+      "epoch": 13,
+      "mean_loss": 2.37664,
+      "steps": 24
+    },
+    {
+      "epoch": 14,
+      "mean_loss": 2.30598,
+      "steps": 24
+    },
+    {
+      "epoch": 15,
+      "mean_loss": 2.24321,
+      "steps": 24
+    },
+    {
+      "epoch": 16,
+      "mean_loss": 2.19071,
+      "steps": 24
+    },
+    {
+      "epoch": 17,
+      "mean_loss": 2.14935,
+      "steps": 24
+    },
+    {
+      "epoch": 18,
+      "mean_loss": 2.11462,
+      "steps": 24
+    },
+    {
+      "epoch": 19,
+      "mean_loss": 2.07966,
+      "steps": 24
+    },
+    {
+      "epoch": 20,
+      "mean_loss": 2.04766,
+      "steps": 24
+    },
+    {
+      "epoch": 21,
+      "mean_loss": 2.0169,
+      "steps": 24
+    },
+    {
+      "epoch": 22,
+      "mean_loss": 1.98743,
+      "steps": 24
+    },
+    {
+      "epoch": 23,
+      "mean_loss": 1.96061,
+      "steps": 24
+    },
+    {
+      "epoch": 24,
+      "mean_loss": 1.93335,
+      "steps": 24
+    },
+    {
+      "epoch": 25,
+      "mean_loss": 1.90794,
+      "steps": 24
+    },
+    {
+      "epoch": 26,
+      "mean_loss": 1.88315,
+      "steps": 24
+    },
+    {
+      "epoch": 27,
+      "mean_loss": 1.85945,
+      "steps": 24
+    },
+    {
+      "epoch": 28,
+      "mean_loss": 1.83696,
+      "steps": 24
+    },
+    {
+      "epoch": 29,
+      "mean_loss": 1.81568,
+      "steps": 24
+    },
+    {
+      "epoch": 30,
+      "mean_loss": 1.79596,
+      "steps": 24
+    },
+    {
+      "epoch": 31,
+      "mean_loss": 1.77678,
+      "steps": 24
+    },
+    {
+      "epoch": 32,
+      "mean_loss": 1.75793,
+      "steps": 24
+    },
+    {
+      "epoch": 33,
+      "mean_loss": 1.74042,
+      "steps": 24
+    },
+    {
+      "epoch": 34,
+      "mean_loss": 1.72364,
+      "steps": 24
+    },
+    {
+      "epoch": 35,
+      "mean_loss": 1.70775,
+      "steps": 24
+    },
+    {
+      "epoch": 36,
+      "mean_loss": 1.69286,
+      "steps": 24
+    },
+    {
+      "epoch": 37,
+      "mean_loss": 1.67775,
+      "steps": 24
+    },
+    {
+      "epoch": 38,
+      "mean_loss": 1.6644,
+      "steps": 24
+    },
+    {
+      "epoch": 39,
+      "mean_loss": 1.65223,
+      "steps": 24
+    },
+    {
+      "epoch": 40,
+      "mean_loss": 1.64061,
+      "steps": 24
+    },
+    {
+      "epoch": 41,
+      "mean_loss": 1.62967,
+      "steps": 24
+    },
+    {
+      "epoch": 42,
+      "mean_loss": 1.61996,
+      "steps": 24
+    },
+    {
+      "epoch": 43,
+      "mean_loss": 1.61093,
+      "steps": 24
+    },
+    {
+      "epoch": 44,
+      "mean_loss": 1.60238,
+      "steps": 24
+    },
+    {
+      "epoch": 45,
+      "mean_loss": 1.59368,
+      "steps": 24
+    },
+    {
+      "epoch": 46,
+      "mean_loss": 1.58699,
+      "steps": 24
+    },
+    {
+      "epoch": 47,
+      "mean_loss": 1.57889,
+      "steps": 24
+    },
+    {
+      "epoch": 48,
+      "mean_loss": 1.57264,
+      "steps": 24
+    },
+    {
+      "epoch": 49,
+      "mean_loss": 1.56585,
+      "steps": 24
+    },
+    {
+      "epoch": 50,
+      "mean_loss": 1.5592,
+      "steps": 24
+    },
+    {
+      "epoch": 51,
+      "mean_loss": 1.55292,
+      "steps": 24
+    },
+    {
+      "epoch": 52,
+      "mean_loss": 1.54708,
+      "steps": 24
+    },
+    {
+      "epoch": 53,
+      "mean_loss": 1.54235,
+      "steps": 24
+    },
+    {
+      "epoch": 54,
+      "mean_loss": 1.53574,
+      "steps": 24
+    },
+    {
+      "epoch": 55,
+      "mean_loss": 1.53126,
+      "steps": 24
+    },
+    {
+      "epoch": 56,
+      "mean_loss": 1.52626,
+      "steps": 24
+    },
+    {
+      "epoch": 57,
+      "mean_loss": 1.52152,
+      "steps": 24
+    },
+    {
+      "epoch": 58,
+      "mean_loss": 1.51648,
+      "steps": 24
+    },
+    {
+      "epoch": 59,
+      "mean_loss": 1.51232,
+      "steps": 24
+    },
+    {
+      "epoch": 60,
+      "mean_loss": 1.50799,
+      "steps": 24
+    }
+  ],
+  "adapter_path": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\lora_adapter_disgust\\adapter_disgust.pt",
+  "lora_modules": [
+    "layer24_out_proj",
+    "layer25_out_proj",
+    "layer26_out_proj",
+    "layer27_out_proj",
+    "layer28_out_proj",
+    "layer29_out_proj",
+    "layer30_out_proj",
+    "layer31_out_proj"
+  ],
+  "total_trainable_params": 262144
+}

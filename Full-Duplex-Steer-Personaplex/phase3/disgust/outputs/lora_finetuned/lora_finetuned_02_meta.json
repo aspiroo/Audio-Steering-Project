@@ -1,0 +1,9 @@
+{
+  "prompt": "The smell alone made me feel sick, it was horrible.",
+  "emotion": "disgust",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+  "idx": 2,
+  "frames": 500,
+  "timestamp": "2026-05-06T15:39:52.887767+00:00"
+}

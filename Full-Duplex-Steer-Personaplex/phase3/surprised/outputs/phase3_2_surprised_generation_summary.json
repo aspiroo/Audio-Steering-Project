@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-05-06T18:16:31.588833+00:00",
+  "emotion": "surprised",
+  "adapter": "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\lora_adapter_surprised\\adapter_surprised.pt",
+  "out_dir": "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned",
+  "n_generated": 3,
+  "files": [
+    "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+    "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+    "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned\\lora_finetuned_03.wav"
+  ]
+}

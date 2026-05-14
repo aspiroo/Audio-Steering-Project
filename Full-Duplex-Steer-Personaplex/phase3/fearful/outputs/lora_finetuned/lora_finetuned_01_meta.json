@@ -1,0 +1,9 @@
+{
+  "prompt": "I don't know what's going to happen, I'm really scared.",
+  "emotion": "fearful",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\fearful\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+  "idx": 1,
+  "frames": 500,
+  "timestamp": "2026-05-06T13:49:56.750586+00:00"
+}

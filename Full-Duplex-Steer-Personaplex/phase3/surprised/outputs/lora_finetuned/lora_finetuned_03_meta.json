@@ -1,0 +1,9 @@
+{
+  "prompt": "Are you serious? I can't believe that just happened!",
+  "emotion": "surprised",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\outputs\\lora_finetuned\\lora_finetuned_03.wav",
+  "idx": 3,
+  "frames": 500,
+  "timestamp": "2026-05-06T18:16:18.449582+00:00"
+}

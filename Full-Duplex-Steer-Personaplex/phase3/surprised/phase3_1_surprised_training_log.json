@@ -1,0 +1,324 @@
+{
+  "timestamp_utc": "2026-05-06T18:07:10.963716+00:00",
+  "phase": "3.1",
+  "emotion": "surprised",
+  "n_train_pairs": 24,
+  "rank": 4,
+  "alpha": 8.0,
+  "lr": 0.0001,
+  "epochs": 60,
+  "loss_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 6.7693,
+      "steps": 24
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 6.5728,
+      "steps": 24
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 6.12887,
+      "steps": 24
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 5.4551,
+      "steps": 24
+    },
+    {
+      "epoch": 5,
+      "mean_loss": 4.62463,
+      "steps": 24
+    },
+    {
+      "epoch": 6,
+      "mean_loss": 3.79766,
+      "steps": 24
+    },
+    {
+      "epoch": 7,
+      "mean_loss": 3.33553,
+      "steps": 24
+    },
+    {
+      "epoch": 8,
+      "mean_loss": 3.07096,
+      "steps": 24
+    },
+    {
+      "epoch": 9,
+      "mean_loss": 2.89314,
+      "steps": 24
+    },
+    {
+      "epoch": 10,
+      "mean_loss": 2.76769,
+      "steps": 24
+    },
+    {
+      "epoch": 11,
+      "mean_loss": 2.66475,
+      "steps": 24
+    },
+    {
+      "epoch": 12,
+      "mean_loss": 2.56881,
+      "steps": 24
+    },
+    {
+      "epoch": 13,
+      "mean_loss": 2.49054,
+      "steps": 24
+    },
+    {
+      "epoch": 14,
+      "mean_loss": 2.42388,
+      "steps": 24
+    },
+    {
+      "epoch": 15,
+      "mean_loss": 2.36995,
+      "steps": 24
+    },
+    {
+      "epoch": 16,
+      "mean_loss": 2.32189,
+      "steps": 24
+    },
+    {
+      "epoch": 17,
+      "mean_loss": 2.27639,
+      "steps": 24
+    },
+    {
+      "epoch": 18,
+      "mean_loss": 2.23882,
+      "steps": 24
+    },
+    {
+      "epoch": 19,
+      "mean_loss": 2.20232,
+      "steps": 24
+    },
+    {
+      "epoch": 20,
+      "mean_loss": 2.16822,
+      "steps": 24
+    },
+    {
+      "epoch": 21,
+      "mean_loss": 2.13596,
+      "steps": 24
+    },
+    {
+      "epoch": 22,
+      "mean_loss": 2.10627,
+      "steps": 24
+    },
+    {
+      "epoch": 23,
+      "mean_loss": 2.077,
+      "steps": 24
+    },
+    {
+      "epoch": 24,
+      "mean_loss": 2.04869,
+      "steps": 24
+    },
+    {
+      "epoch": 25,
+      "mean_loss": 2.02171,
+      "steps": 24
+    },
+    {
+      "epoch": 26,
+      "mean_loss": 1.9961,
+      "steps": 24
+    },
+    {
+      "epoch": 27,
+      "mean_loss": 1.97139,
+      "steps": 24
+    },
+    {
+      "epoch": 28,
+      "mean_loss": 1.94905,
+      "steps": 24
+    },
+    {
+      "epoch": 29,
+      "mean_loss": 1.92771,
+      "steps": 24
+    },
+    {
+      "epoch": 30,
+      "mean_loss": 1.90793,
+      "steps": 24
+    },
+    {
+      "epoch": 31,
+      "mean_loss": 1.88912,
+      "steps": 24
+    },
+    {
+      "epoch": 32,
+      "mean_loss": 1.87161,
+      "steps": 24
+    },
+    {
+      "epoch": 33,
+      "mean_loss": 1.85403,
+      "steps": 24
+    },
+    {
+      "epoch": 34,
+      "mean_loss": 1.83868,
+      "steps": 24
+    },
+    {
+      "epoch": 35,
+      "mean_loss": 1.82415,
+      "steps": 24
+    },
+    {
+      "epoch": 36,
+      "mean_loss": 1.81058,
+      "steps": 24
+    },
+    {
+      "epoch": 37,
+      "mean_loss": 1.79863,
+      "steps": 24
+    },
+    {
+      "epoch": 38,
+      "mean_loss": 1.78782,
+      "steps": 24
+    },
+    {
+      "epoch": 39,
+      "mean_loss": 1.77686,
+      "steps": 24
+    },
+    {
+      "epoch": 40,
+      "mean_loss": 1.76757,
+      "steps": 24
+    },
+    {
+      "epoch": 41,
+      "mean_loss": 1.75855,
+      "steps": 24
+    },
+    {
+      "epoch": 42,
+      "mean_loss": 1.75073,
+      "steps": 24
+    },
+    {
+      "epoch": 43,
+      "mean_loss": 1.74258,
+      "steps": 24
+    },
+    {
+      "epoch": 44,
+      "mean_loss": 1.73542,
+      "steps": 24
+    },
+    {
+      "epoch": 45,
+      "mean_loss": 1.7288,
+      "steps": 24
+    },
+    {
+      "epoch": 46,
+      "mean_loss": 1.72181,
+      "steps": 24
+    },
+    {
+      "epoch": 47,
+      "mean_loss": 1.71515,
+      "steps": 24
+    },
+    {
+      "epoch": 48,
+      "mean_loss": 1.70961,
+      "steps": 24
+    },
+    {
+      "epoch": 49,
+      "mean_loss": 1.70368,
+      "steps": 24
+    },
+    {
+      "epoch": 50,
+      "mean_loss": 1.69885,
+      "steps": 24
+    },
+    {
+      "epoch": 51,
+      "mean_loss": 1.6935,
+      "steps": 24
+    },
+    {
+      "epoch": 52,
+      "mean_loss": 1.68843,
+      "steps": 24
+    },
+    {
+      "epoch": 53,
+      "mean_loss": 1.68441,
+      "steps": 24
+    },
+    {
+      "epoch": 54,
+      "mean_loss": 1.68022,
+      "steps": 24
+    },
+    {
+      "epoch": 55,
+      "mean_loss": 1.67496,
+      "steps": 24
+    },
+    {
+      "epoch": 56,
+      "mean_loss": 1.67121,
+      "steps": 24
+    },
+    {
+      "epoch": 57,
+      "mean_loss": 1.6666,
+      "steps": 24
+    },
+    {
+      "epoch": 58,
+      "mean_loss": 1.66304,
+      "steps": 24
+    },
+    {
+      "epoch": 59,
+      "mean_loss": 1.65927,
+      "steps": 24
+    },
+    {
+      "epoch": 60,
+      "mean_loss": 1.65484,
+      "steps": 24
+    }
+  ],
+  "adapter_path": "./Full-Duplex-Steer-Personaplex\\phase3\\surprised\\lora_adapter_surprised\\adapter_surprised.pt",
+  "lora_modules": [
+    "layer24_out_proj",
+    "layer25_out_proj",
+    "layer26_out_proj",
+    "layer27_out_proj",
+    "layer28_out_proj",
+    "layer29_out_proj",
+    "layer30_out_proj",
+    "layer31_out_proj"
+  ],
+  "total_trainable_params": 262144
+}

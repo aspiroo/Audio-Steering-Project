@@ -1,0 +1,9 @@
+{
+  "prompt": "That's absolutely revolting, I can't believe anyone would do that.",
+  "emotion": "disgust",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+  "idx": 1,
+  "frames": 500,
+  "timestamp": "2026-05-06T15:37:38.646957+00:00"
+}

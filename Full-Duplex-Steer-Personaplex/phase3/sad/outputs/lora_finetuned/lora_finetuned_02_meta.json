@@ -1,0 +1,9 @@
+{
+  "prompt": "Everything just feels heavy today, like I can't move forward.",
+  "emotion": "sad",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\sad\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+  "idx": 2,
+  "frames": 500,
+  "timestamp": "2026-05-06T09:03:52.449052+00:00"
+}

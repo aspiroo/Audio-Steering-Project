@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm genuinely appalled, this is beyond unacceptable.",
+  "emotion": "disgust",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\disgust\\outputs\\lora_finetuned\\lora_finetuned_03.wav",
+  "idx": 3,
+  "frames": 500,
+  "timestamp": "2026-05-06T15:42:08.691555+00:00"
+}

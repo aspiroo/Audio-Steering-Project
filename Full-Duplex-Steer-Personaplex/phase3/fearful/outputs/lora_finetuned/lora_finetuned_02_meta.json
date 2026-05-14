@@ -1,0 +1,9 @@
+{
+  "prompt": "Something feels very wrong and I can't shake this dread.",
+  "emotion": "fearful",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\fearful\\outputs\\lora_finetuned\\lora_finetuned_02.wav",
+  "idx": 2,
+  "frames": 500,
+  "timestamp": "2026-05-06T13:53:03.814225+00:00"
+}

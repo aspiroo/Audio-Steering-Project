@@ -1,0 +1,9 @@
+{
+  "prompt": "Oh wow, that's absolutely wonderful news!",
+  "emotion": "happy",
+  "condition": "lora_finetuned",
+  "output_wav": "./Full-Duplex-Steer-Personaplex\\phase3\\happy\\outputs\\lora_finetuned\\lora_finetuned_01.wav",
+  "idx": 1,
+  "frames": 500,
+  "timestamp": "2026-05-06T11:01:15.968325+00:00"
+}
