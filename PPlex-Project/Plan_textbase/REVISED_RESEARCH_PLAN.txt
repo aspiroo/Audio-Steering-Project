@@ -1,0 +1,703 @@
+================================================================================
+REVISED RESEARCH PLAN
+Audio-Side Activation Steering in Full-Duplex Speech Models
+Post-Faculty-Review Extension Plan
+================================================================================
+
+AUTHORS: Sadman Sakib (2232058042), Safwan Ismaun Amin (2311443642)
+INSTITUTION: North South University
+DEVICE: Ryzen 7 5700x | RTX 3060 12GB VRAM | CUDA 12.4
+DATE: April 2026
+
+================================================================================
+WHAT WE ALREADY HAVE (COMPLETED PAPER SUMMARY)
+================================================================================
+
+Model: PersonaPlex 7B (4-bit quantized)
+Emotion tested: Angry vs Calm (binary)
+Conditions: Unsteered, Zero-shot, Few-shot, CAA Steered, LoRA Fine-tuned
+Datasets: RAVDESS + CREMA-D
+Layers probed: 10, 12, 14, 16
+Best result: CAA at layer 16, c=0.5
+  - Audio ESS: 0.41
+  - Human anger mean: 3.07/5
+  - SpeechBrain angry: 50% of outputs
+  - Coherence: 0% (the known trade-off)
+Evaluators used: Wav2Vec2, SVM, emotion2vec, SpeechBrain, Human (10 raters), SBERT coherence
+
+================================================================================
+FACULTY REQUIREMENTS (NEW)
+================================================================================
+
+1. All possible emotions (including intensity variants: less/more)
+   - Apply all 5 conditions: CAA, Zero-shot, Few-shot, LoRA, Unsteered
+2. Add 1-3 more evaluation metrics (for all conditions)
+3. Test on different models including Qwen Omni (or similar open omni model)
+4. GitHub-hosted demo site (interactive, publicly accessible)
+5. Extend layer probing beyond 10, 12, 14, 16 -- all 32 layers if feasible
+
+================================================================================
+SECTION 1: EMOTION EXPANSION (ALL EMOTIONS + INTENSITY VARIANTS)
+================================================================================
+
+------------------------------------------------------------------------
+1A. TARGET EMOTION SET
+------------------------------------------------------------------------
+
+From RAVDESS emotion codes:
+  01 = Neutral
+  02 = Calm
+  03 = Happy
+  04 = Sad
+  05 = Angry         [DONE]
+  06 = Fearful
+  07 = Disgust
+  08 = Surprised
+
+From CREMA-D emotion labels:
+  ANG = Angry        [DONE]
+  DIS = Disgust
+  FEA = Fear
+  HAP = Happy
+  NEU = Neutral
+  SAD = Sad
+
+Unified target emotion list for extension:
+  - Angry (baseline, done)
+  - Sad
+  - Happy
+  - Fearful
+  - Disgust
+  - Surprised
+  - Neutral (used as reference/anchor)
+
+Intensity variants (where dataset supports it):
+  RAVDESS has two intensity levels: Normal (01) and Strong (02)
+  - For each emotion: compute vector_emotion_normal and vector_emotion_strong
+  - This gives "less" and "more" versions of each emotion steering vector
+  - Coefficient sweep (c=0.3, 0.5, 0.7) also serves as intensity control
+
+------------------------------------------------------------------------
+1B. CONTRASTIVE PAIR CONSTRUCTION (PER EMOTION)
+------------------------------------------------------------------------
+
+For each new emotion E:
+  - Extract 50 clips of emotion E from RAVDESS (matched by speaker, sentence, rep)
+  - Match against 50 neutral/calm clips (same speaker)
+  - Feed through PersonaPlex encoder at layers 0-31
+  - Save activation tensors: [50, 4096] per layer
+  - Compute: vector_E = mean(activations_E) - mean(activations_neutral)
+  - Mean-center the vector
+
+For intensity variants:
+  - vector_E_normal = computed from RAVDESS intensity=01 clips
+  - vector_E_strong = computed from RAVDESS intensity=02 clips
+  - At inference: c=0.3 approximates "subtle", c=0.7 approximates "pronounced"
+
+Estimated compute time per emotion (RTX 3060, 4-bit):
+  - Activation extraction: ~45 min per emotion (50 pairs, chunked)
+  - Vector computation: ~5 min
+  - Total for 6 new emotions: ~6 hours extraction + 30 min vectors
+
+------------------------------------------------------------------------
+1C. ALL-CONDITION GENERATION (PER EMOTION)
+------------------------------------------------------------------------
+
+For every emotion E, run all 5 conditions on 10 neutral prompts:
+
+  Condition 1 - Unsteered (shared baseline, run once)
+  Condition 2 - Zero-shot: system prompt = "Respond with [E] emotion"
+  Condition 3 - Few-shot: system prompt + 3 in-context [E] examples
+  Condition 4 - CAA Steered: inject vector_E at layer 16, c=0.5
+  Condition 5 - LoRA Fine-tuned: train LoRA on 24 [E] clips from RAVDESS
+
+  Output: 10 audio clips per condition × 5 conditions × 7 emotions = 350 total clips
+  Storage estimate: ~350 × ~3MB = ~1GB audio
+
+LoRA note: For new emotions, train with same config as anger LoRA:
+  rank=4, alpha=8, dropout=0.05, lr=1e-4, 1 epoch, 24 samples, layers 24-31
+
+------------------------------------------------------------------------
+1D. INTENSITY VARIANT OUTPUTS
+------------------------------------------------------------------------
+
+For each emotion, generate 3 additional intensity-variant outputs using CAA only:
+  - Subtle: c=0.3
+  - Standard: c=0.5 (already in main results)
+  - Strong: c=0.7
+  - Collapse test: c=1.5, 2.0, 2.5 (to find breakdown point per emotion)
+
+This gives: 3 intensity levels × 7 emotions × 10 prompts = 210 additional clips
+
+================================================================================
+SECTION 2: ADDITIONAL EVALUATION METRICS (3 NEW)
+================================================================================
+
+Existing evaluators: Wav2Vec2, SVM, emotion2vec, SpeechBrain IEMOCAP, Human, SBERT coherence
+
+------------------------------------------------------------------------
+NEW EVALUATOR 1: OPENSMILE + EKMAN FEATURE ANALYSIS
+------------------------------------------------------------------------
+
+Tool: openSMILE (open source, pip installable)
+Features: eGeMAPS feature set (88 acoustic features: F0, MFCC, energy, jitter, shimmer)
+Purpose: Quantitative prosodic fingerprinting of each emotion condition
+
+Method:
+  pip install opensmile
+  For each audio clip: extract eGeMAPS features
+  Compare feature distributions: steered vs unsteered per emotion
+  Key features to track:
+    - F0 mean/variance (pitch)
+    - Loudness (energy)
+    - HNR (harmonics-to-noise ratio)
+    - Jitter/Shimmer (voice quality)
+    - Speaking rate proxy (ZCR)
+
+Deliverable: Per-emotion radar chart of acoustic feature shifts (CAA vs unsteered)
+Why it impresses: Mechanistic explanation of WHAT changed acoustically, not just THAT it changed.
+Time estimate: 2 hours (feature extraction + plotting)
+
+------------------------------------------------------------------------
+NEW EVALUATOR 2: MULTI-CLASS EMOTION PROBE (EXTENDED)
+------------------------------------------------------------------------
+
+Current probe: binary (angry vs calm) at layer 16 only
+New probe: 7-class (all emotions) at all 32 layers
+
+Method:
+  - Train a multi-class logistic regression probe per layer (0-31)
+  - Input: activation tensors [50, 4096] per emotion class
+  - Output: 7-class probability distribution
+  - Metric: Per-class AUC at each layer
+  - Plot: Heatmap of Layer (0-31) vs Emotion class vs AUC
+
+This replaces the planned "cross-layer heatmap" from initial future work plan
+and extends it to all emotions simultaneously.
+
+Deliverable: 32x7 AUC heatmap -- shows which layers encode which emotions most strongly
+Time estimate: 3 hours (training 32 probes + plotting)
+Why it impresses: Full architectural emotion map, not just one emotion at one layer.
+
+------------------------------------------------------------------------
+NEW EVALUATOR 3: VALENCE-AROUSAL MAPPING (DIMENSIONAL EMOTION MODEL)
+------------------------------------------------------------------------
+
+Categorical emotion labels (angry/sad/happy) are one framework.
+Dimensional model uses Valence (negative-positive) and Arousal (calm-excited).
+
+Mapping:
+  Angry:    High arousal, Low valence
+  Happy:    High arousal, High valence
+  Sad:      Low arousal, Low valence
+  Fearful:  High arousal, Low valence (similar to angry)
+  Disgust:  Medium arousal, Low valence
+  Surprised: High arousal, Mixed valence
+  Neutral:  Low arousal, Medium valence
+
+Method:
+  - Use a pre-trained valence-arousal regression model:
+    audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim (HuggingFace, free)
+  - Run all 350 output clips through it
+  - Plot: 2D valence-arousal scatter per condition per emotion
+  - Check: Does CAA steering move clips in the expected V-A direction?
+
+Deliverable: 2D V-A scatter plots showing emotion cluster shifts
+Time estimate: 2 hours
+Why it impresses: Connects discrete emotion labels to continuous psychological space.
+              Shows the geometry of emotion steering in a theoretically grounded framework.
+
+================================================================================
+SECTION 3: ADDITIONAL MODELS
+================================================================================
+
+------------------------------------------------------------------------
+3A. MODEL INVENTORY (RTX 3060 COMPATIBLE)
+------------------------------------------------------------------------
+
+Primary target beyond PersonaPlex: Qwen2-Audio / Qwen-Omni
+
+Model 1: Qwen2-Audio-7B-Instruct (Qwen2-Audio)
+  - HuggingFace: Qwen/Qwen2-Audio-7B-Instruct
+  - Type: Audio-text multimodal (not full duplex, but audio-in/text-out)
+  - Size: 7B, fits in 4-bit on 12GB
+  - Architecture: 32 transformer layers, hidden size 4096
+  - Why: Strong open-source audio LLM, well-documented, widely cited
+  - Hook layers: 8, 12, 16, 20, 24 (full sweep 0-31)
+  - Limitation: Outputs text, not audio -- need TTS for audio output
+  - Workaround: Use Kokoro-82M TTS (Apache 2.0, CPU-fast) for audio output
+
+Model 2: Qwen2.5-Omni-7B (if VRAM allows with 4-bit)
+  - HuggingFace: Qwen/Qwen2.5-Omni-7B
+  - Type: Full omni (audio-in, audio+text-out) -- closer to PersonaPlex
+  - Size: 7B, 4-bit should fit on 12GB
+  - Risk: Newer model, may need flash-attention optimizations
+  - Why: Direct like-for-like comparison with PersonaPlex architecture class
+
+Model 3: Phi-4-Multimodal (backup if Qwen-Omni fails)
+  - HuggingFace: microsoft/Phi-4-multimodal-instruct
+  - Type: Audio+vision+text multimodal
+  - Size: 5.6B -- very comfortable on 12GB
+  - Why: Smaller, faster, good baseline for architecture comparison
+
+------------------------------------------------------------------------
+3B. CROSS-MODEL CAA PROTOCOL
+------------------------------------------------------------------------
+
+For each new model M:
+  Step 1: Hook activation layers at equivalent depth (normalize by % of total layers)
+          PersonaPlex layer 16/32 = 50% depth -> hook M's layer at 50% depth equivalent
+  Step 2: Extract activations using same RAVDESS angry/neutral pairs
+  Step 3: Compute steering vector at that layer
+  Step 4: Run same 10 neutral prompts, all 5 conditions
+  Step 5: Apply same evaluation stack (Wav2Vec2, SpeechBrain, openSMILE, SBERT)
+  Step 6: Compute Audio ESS (or Text ESS if model outputs text)
+
+For text-output models (Qwen2-Audio):
+  - Text ESS: measure semantic anger shift via SentimentIntensityAnalyzer (VADER) or
+    a fine-tuned text anger classifier
+  - Route generated text through Kokoro TTS -> then apply audio evaluators
+
+Cross-model comparison table (target):
+  | Metric          | PersonaPlex 7B | Qwen2-Audio 7B | Qwen2.5-Omni 7B |
+  |-----------------|----------------|----------------|-----------------|
+  | Audio ESS (CAA) | 0.41           | TBD            | TBD             |
+  | Human anger     | 3.07/5         | TBD            | TBD             |
+  | SpeechBrain %   | 50%            | TBD            | TBD             |
+  | Coherence       | 0%             | TBD            | TBD             |
+
+Time estimate:
+  - Qwen2-Audio setup + extraction: 4 hours
+  - Qwen2.5-Omni setup: 2 hours (if VRAM works)
+  - Generation + eval: 3 hours per model
+
+------------------------------------------------------------------------
+3C. ADDITIONAL FREE/OPEN DATASETS FOR MULTI-EMOTION
+------------------------------------------------------------------------
+
+Current: RAVDESS (2880 clips, 24 speakers, 8 emotions)
+         CREMA-D (7442 clips, 91 speakers, 6 emotions)
+
+Recommended additions:
+
+Dataset 1: ESD (Emotional Speech Dataset)
+  - Size: 35,000 clips
+  - Speakers: 10 (5M, 5F), English + Mandarin
+  - Emotions: Neutral, Happy, Angry, Sad, Surprised
+  - Format: 16kHz WAV
+  - License: CC BY-NC-SA 4.0 (free for research)
+  - HuggingFace: hf-internal-testing/librispeech_asr_demo (search "ESD dataset")
+  - Why: Large, balanced, multilingual angle possible
+
+Dataset 2: MELD (Multimodal EmotionLines Dataset -- Friends TV show)
+  - Size: 13,000 clips
+  - Emotions: 7 (neutral, surprise, fear, sadness, joy, disgust, anger)
+  - Format: real conversational speech (not acted)
+  - License: CC BY 4.0
+  - Why: Natural speech (not acted) -- tests robustness of steering vectors
+
+Dataset 3: SUBESCO (Bangla -- if Bengali extension is done)
+  - Size: 7,000 clips
+  - Speakers: 20 professional actors
+  - Emotions: 7 (angry, happy, sad, disgust, surprise, neutral, fear)
+  - License: CC BY 4.0
+  - Format: 48kHz WAV, studio quality
+  - Kaggle: search "SUBESCO Bengali"
+  - Why: Cross-lingual angle, relevant for NSU faculty (Bangla AI research)
+
+Dataset 4: MSP-PODCAST (optional, large scale)
+  - Size: 100,000+ clips from podcast speech
+  - Emotions: categorical + valence/arousal/dominance continuous labels
+  - License: Research use (registration required, free)
+  - Why: Pairs with valence-arousal evaluator (Section 2, Evaluator 3)
+
+Minimum recommended addition: ESD + MELD (both CC licensed, easy to download)
+
+================================================================================
+SECTION 4: EXTENDED LAYER PROBING (ALL 32 LAYERS)
+================================================================================
+
+------------------------------------------------------------------------
+4A. FULL LAYER SWEEP PROTOCOL
+------------------------------------------------------------------------
+
+Current: layers 10, 12, 14, 16 (4 layers)
+Target: layers 0 through 31 (all 32 layers)
+
+Method:
+  - Register forward hooks on ALL 32 layers simultaneously
+  - Single forward pass per audio clip -> capture all 32 activations at once
+  - This is the same compute cost as 1 forward pass (not 32x more)
+  - For each layer L: save tensor [num_clips, 4096]
+  - For each emotion E: compute vector_E_L = mean(E_L) - mean(neutral_L)
+  - Train linear probe at each layer L -> get accuracy + AUC per layer
+
+Memory management (RTX 3060, 12GB):
+  - 32 layers × 4096 hidden size × 50 clips × float16 = ~13MB per forward pass
+  - Feasible in chunked extraction (10 clips at a time, checkpoint per chunk)
+  - Total storage for all activations (7 emotions × 32 layers × 50 clips):
+    7 × 32 × 50 × 4096 × 2 bytes = ~91MB (very manageable)
+
+------------------------------------------------------------------------
+4B. WHAT TO LOOK FOR
+------------------------------------------------------------------------
+
+Expected findings (based on existing results where layer 16 = best):
+  - Probe accuracy should peak in middle layers (layers 12-20 range)
+  - Early layers (0-6): low accuracy -- raw acoustic features, no abstraction
+  - Middle layers (8-20): high accuracy -- semantic + prosodic integration
+  - Late layers (22-31): may drop (specialized for language generation)
+  - Possible second peak at ~layer 24 (decoder-side)
+
+If a second peak exists: test steering at that layer too
+  Compare: layer 16 steering vs layer 24 steering (if it exists)
+
+Deliverables:
+  - Line plot: Layer (0-31) vs Probe AUC for each emotion (7 lines)
+  - Heatmap: Layer × Emotion → AUC value
+  - Annotation: mark layer 16 (current) and any new peaks found
+  - Steering test at top-2 layers per emotion
+
+Time estimate:
+  - Hook all 32 layers + extract: 3 hours (one pass per clip, chunked)
+  - Probe training (32 layers × 7 emotions = 224 probes): 2 hours
+  - Plotting: 1 hour
+
+================================================================================
+SECTION 5: GITHUB DEMO SITE
+================================================================================
+
+------------------------------------------------------------------------
+5A. ARCHITECTURE
+------------------------------------------------------------------------
+
+Stack:
+  Frontend: React + Tailwind CSS (hosted on Vercel, free tier)
+  Backend API: FastAPI (Python) hosted on HuggingFace Spaces (free, GPU optional)
+  Model inference: PersonaPlex 7B 4-bit via HuggingFace Spaces A10G (free ZeroGPU)
+  Audio playback: HTML5 Audio API in browser
+  Demo audio: Pre-generated clips served from GitHub Pages or Vercel static assets
+
+Two-mode design:
+  Mode A (Live): User types prompt -> API call -> steered audio returned
+  Mode B (Pre-generated gallery): Browse all conditions/emotions without waiting
+
+------------------------------------------------------------------------
+5B. SITE PAGES
+------------------------------------------------------------------------
+
+Page 1: Home / Abstract
+  - Project title, authors, NSU logo
+  - One-paragraph abstract
+  - Link to paper PDF
+  - Link to GitHub repo
+
+Page 2: Interactive Demo
+  - Prompt text box (user types a neutral prompt)
+  - Emotion selector dropdown: Angry / Sad / Happy / Fearful / Disgust / Surprised
+  - Intensity slider: Subtle (c=0.3) / Standard (c=0.5) / Strong (c=0.7)
+  - Condition selector: Unsteered / Zero-shot / Few-shot / CAA / LoRA
+  - "Generate" button -> calls backend
+  - Audio player appears with waveform visualization
+  - Evaluation scores shown: Predicted emotion (Wav2Vec2), ESS, SpeechBrain label
+  FALLBACK if live inference is slow: show pre-generated audio for the selection
+
+Page 3: Results Gallery
+  - Pre-generated audio clips organized by emotion + condition
+  - Side-by-side player: CAA vs Unsteered for each emotion
+  - Reproduced key tables from paper (Table XIV, XV)
+  - Embedded figures from paper
+
+Page 4: Method
+  - Visual diagram of CAA pipeline
+  - Layer probe heatmap (interactive: hover layer to see AUC)
+  - Dataset statistics table
+
+Page 5: Models Comparison (new, cross-model results)
+  - Tab per model: PersonaPlex / Qwen2-Audio / Qwen2.5-Omni
+  - Comparison bar charts
+
+------------------------------------------------------------------------
+5C. BACKEND (HuggingFace Spaces)
+------------------------------------------------------------------------
+
+HuggingFace Spaces (free ZeroGPU):
+  - Create Space: sadman55/emotion-steering-demo
+  - Runtime: A10G GPU (ZeroGPU, free tier, ~60s timeout per request)
+  - Framework: Gradio (easiest) or FastAPI
+
+Gradio option (fastest to build):
+  import gradio as gr
+  def generate_steered_audio(prompt, emotion, intensity, condition):
+      # Load PersonaPlex, inject steering vector, return audio
+      return audio_path
+
+  demo = gr.Interface(fn=generate_steered_audio,
+                      inputs=[gr.Textbox(), gr.Dropdown(...), gr.Slider(), gr.Dropdown()],
+                      outputs=gr.Audio())
+  demo.launch()
+
+FastAPI option (for custom React frontend):
+  @app.post("/generate")
+  async def generate(prompt: str, emotion: str, coefficient: float, condition: str):
+      audio_bytes = run_steered_inference(...)
+      return StreamingResponse(audio_bytes, media_type="audio/wav")
+
+Recommendation: Start with Gradio Space (2 hours to deploy), then build React
+frontend on Vercel that embeds the Gradio iframe or calls the FastAPI endpoint.
+
+------------------------------------------------------------------------
+5D. DEPLOYMENT STEPS
+------------------------------------------------------------------------
+
+Step 1 (1 hour): Push all code to GitHub
+  Repo structure:
+    /paper/             -- LaTeX source
+    /src/
+      /extraction/      -- activation extraction scripts
+      /steering/        -- CAA vector computation + inference
+      /evaluation/      -- Wav2Vec2, SpeechBrain, ESS scripts
+      /demo/            -- backend (app.py for HF Spaces)
+      /frontend/        -- React app (Vercel)
+    /results/           -- saved vectors, probe weights, metrics CSVs
+    /audio_samples/     -- pre-generated demo clips (organized by emotion/condition)
+    README.md
+    requirements.txt
+
+Step 2 (1 hour): HuggingFace Spaces
+  - Create Space: go to huggingface.co/new-space
+  - Select Gradio, A10G ZeroGPU
+  - Upload demo/app.py + requirements.txt
+  - Add PersonaPlex model reference (loads from HF hub directly)
+  - Add pre-saved steering vectors as Space files
+
+Step 3 (2 hours): React frontend on Vercel
+  - npx create-react-app emotion-steering-demo
+  - Build pages listed above
+  - Connect to HF Spaces API endpoint
+  - Deploy: vercel deploy
+  - Custom domain option: vercel assigns free .vercel.app URL
+
+Step 4 (30 min): Link everything
+  - README.md links to: paper, demo site, HF Space
+  - Demo site links to: paper PDF, GitHub repo, HF Space
+
+Estimated total demo build time: 5-6 hours
+
+================================================================================
+SECTION 6: REVISED EXECUTION ORDER
+================================================================================
+
+------------------------------------------------------------------------
+PHASE 1: LAYER EXTENSION + DATASET PREP (3-4 days)
+------------------------------------------------------------------------
+
+Day 1:
+  - Download ESD and MELD datasets
+  - Extend activation extraction to all 32 layers (hook all, single pass)
+  - Extract activations for all 7 emotions from RAVDESS
+  - Checkpoint per emotion to /results/activations/
+
+Day 2:
+  - Train 32 × 7 = 224 linear probes
+  - Generate full 32-layer × 7-emotion AUC heatmap
+  - Identify new peak layers beyond layer 16
+  - Compute all 7 emotion steering vectors at layer 16 (and any new peak layers)
+
+Day 3:
+  - Run all 5 conditions × 7 emotions × 10 prompts = 350 generations (PersonaPlex)
+  - Run intensity variants (c=0.3/0.5/0.7) for CAA condition = 210 additional clips
+  - Checkpoint all audio to /audio_samples/personaplex/
+
+Day 4:
+  - Run openSMILE eGeMAPS on all 560 clips
+  - Run audeering valence-arousal model on all 560 clips
+  - Run Wav2Vec2, SpeechBrain, emotion2vec on all 560 clips
+  - Run SBERT coherence on all conditions
+  - Compile results into master CSV
+
+------------------------------------------------------------------------
+PHASE 2: NEW MODELS (4-5 days)
+------------------------------------------------------------------------
+
+Day 5:
+  - Set up Qwen2-Audio-7B-Instruct (4-bit)
+  - Test VRAM usage, verify hooks work on its architecture
+  - Extract angry/neutral activations from RAVDESS (layer equivalent to 50%)
+  - Compute anger + sad + happy steering vectors for Qwen2-Audio
+
+Day 6:
+  - Run all 5 conditions × 3 emotions × 10 prompts for Qwen2-Audio
+  - Since output is text: route through Kokoro TTS for audio eval
+  - Run evaluation stack on Qwen2-Audio outputs
+
+Day 7:
+  - Attempt Qwen2.5-Omni-7B setup (4-bit)
+  - If VRAM fits: run same protocol as Day 5-6
+  - If VRAM fails: use Phi-4-Multimodal as backup
+
+Day 8:
+  - Compile cross-model comparison table
+  - Statistical tests: paired t-test on ESS across models (scipy.stats)
+  - Write model comparison section for paper
+
+------------------------------------------------------------------------
+PHASE 3: NEW EVALUATORS (2 days)
+------------------------------------------------------------------------
+
+Day 9:
+  - openSMILE radar charts (per emotion, CAA vs unsteered)
+  - Valence-arousal scatter plots (all emotions, all conditions)
+  - 32-layer AUC heatmaps
+
+Day 10:
+  - Human evaluation extension: recruit 5 additional raters for new emotions
+    (online via Google Forms, send pre-generated clips, blind rating)
+  - Collect ratings, compute Fleiss kappa per emotion
+  - Update human eval tables
+
+------------------------------------------------------------------------
+PHASE 4: DEMO SITE (2-3 days)
+------------------------------------------------------------------------
+
+Day 11:
+  - GitHub repo cleanup and documentation
+  - HuggingFace Spaces backend (Gradio app.py)
+  - Upload pre-generated audio samples to repo
+
+Day 12:
+  - React frontend: build all 5 pages
+  - Deploy to Vercel
+
+Day 13:
+  - Testing + debugging
+  - Mobile responsiveness check
+  - Link all resources in README
+
+------------------------------------------------------------------------
+PHASE 5: PAPER REVISION (3 days)
+------------------------------------------------------------------------
+
+Day 14-15:
+  - Expand Section III (Method) with new models, new evaluators
+  - Add Section III-H: Full layer probing protocol
+  - Add Section III-I: Multi-emotion CAA framework
+  - Expand Section IV (Results) with all new tables and figures
+  - Add Section IV-H: Cross-model comparison
+  - Add Section IV-I: Valence-arousal analysis
+
+Day 16:
+  - Revise abstract (update claim scope: multi-emotion, multi-model)
+  - Update conclusion with demo site URL
+  - Add demo/GitHub links to paper
+
+================================================================================
+SECTION 7: EXPECTED NEW DELIVERABLES
+================================================================================
+
+Code:
+  [ ] emotion_extraction_all.py       -- 32-layer, all-emotion activation extraction
+  [ ] multi_emotion_vectors.py        -- computes 7 steering vectors
+  [ ] cross_model_caa.py              -- CAA for Qwen2-Audio / Qwen-Omni
+  [ ] opensmile_eval.py               -- eGeMAPS feature extraction + radar charts
+  [ ] valence_arousal_eval.py         -- audeering dimensional emotion eval
+  [ ] layer_probe_sweep.py            -- 32-layer × 7-emotion probe training
+  [ ] demo/app.py                     -- HuggingFace Spaces Gradio backend
+  [ ] frontend/                       -- React Vercel site
+
+Results:
+  [ ] all_emotions_results.csv        -- ESS, human scores, SpeechBrain for all 7 emotions
+  [ ] cross_model_comparison.csv      -- PersonaPlex vs Qwen2-Audio vs Qwen-Omni
+  [ ] intensity_sweep.csv             -- c=0.3/0.5/0.7 results per emotion
+  [ ] layer_aucmap_all_emotions.csv   -- 32 × 7 AUC values
+
+Figures (new):
+  [ ] Fig N:   32-layer × 7-emotion AUC heatmap
+  [ ] Fig N+1: Per-emotion openSMILE radar charts (CAA vs unsteered)
+  [ ] Fig N+2: Valence-arousal scatter plot (all conditions, all emotions)
+  [ ] Fig N+3: Cross-model ESS bar chart
+  [ ] Fig N+4: Intensity sweep (c vs ESS per emotion)
+  [ ] Fig N+5: Emotion composition results (anger + sadness vector)
+
+Tables (new):
+  [ ] Table N:   Full 7-emotion results (all conditions, all evaluators)
+  [ ] Table N+1: Cross-model comparison (PersonaPlex / Qwen2-Audio / Qwen-Omni)
+  [ ] Table N+2: Layer peak summary per emotion
+  [ ] Table N+3: Intensity variant ESS per emotion
+
+Demo:
+  [ ] HuggingFace Space URL:   huggingface.co/spaces/[username]/emotion-steering-demo
+  [ ] Vercel site URL:         [username]-emotion-steering.vercel.app
+  [ ] GitHub repo URL:         github.com/[username]/audio-activation-steering
+
+================================================================================
+SECTION 8: HARDWARE FEASIBILITY NOTES (RTX 3060 12GB)
+================================================================================
+
+PersonaPlex 7B 4-bit: ~4.5GB VRAM -> 7.5GB remaining for activations
+  Activation extraction (50 clips, 32 layers, 4096 hidden):
+    50 × 32 × 4096 × 2 bytes = 13MB -> completely fine
+
+Qwen2-Audio 7B 4-bit: ~5GB VRAM -> similar headroom
+  Potential issue: Qwen2-Audio uses a separate audio encoder (Whisper-based)
+  Audio encoder is float32, may need to offload to CPU:
+    model.audio_encoder = model.audio_encoder.cpu()
+
+Qwen2.5-Omni 7B 4-bit: ~5-6GB VRAM -> tight but likely fits
+  If OOM: reduce batch to 1 clip at a time (slower but works)
+  Use gradient checkpointing even at inference (not needed but saves peaks)
+
+Training (LoRA per emotion):
+  7 emotions × LoRA training (24 samples, 1 epoch) = ~7 hours total
+  Each LoRA train: ~1 hour on RTX 3060 (same as anger LoRA)
+
+HuggingFace Spaces inference:
+  ZeroGPU gives A10G (24GB VRAM) -> PersonaPlex 7B fits easily
+  Cold start: ~30 seconds (model loading from HF hub)
+  Per-request inference: ~5-10 seconds for one audio output
+
+================================================================================
+SECTION 9: RISK REGISTER
+================================================================================
+
+Risk 1: Qwen2.5-Omni OOM on 12GB
+  Mitigation: Fall back to Qwen2-Audio (text out) + Kokoro TTS
+  Impact: Low -- Qwen2-Audio is still a valid new model contribution
+
+Risk 2: HuggingFace Spaces ZeroGPU timeout (60s limit)
+  Mitigation: Pre-generate all demo clips; use HF Spaces only for gallery mode
+  Live inference: run from local machine via ngrok for demo day only
+
+Risk 3: Low ESS for new emotions on PersonaPlex
+  Mitigation: Emotion geometry may not be linearly separable for all emotions
+  Honest reporting is acceptable and expected by faculty
+  Partial transfer (ESS > 0.05) is still publishable
+
+Risk 4: Human rater availability for 7 emotions × 30 clips = 210 clips
+  Mitigation: Use Google Forms, recruit classmates/lab members
+  Minimum viable: 5 raters × 30 clips per emotion = 150 ratings per emotion
+  Distribute evaluation over 2 weeks
+
+Risk 5: MELD copyright (TV show audio)
+  Mitigation: Use only for internal probe training, do not publish audio clips
+  CREMA-D + RAVDESS + ESD are safer for public demo
+
+================================================================================
+SECTION 10: SUMMARY METRICS TARGET
+================================================================================
+
+Paper version 2 should report:
+
+  Emotions: 7 (angry, sad, happy, fearful, disgust, surprised, neutral-anchor)
+  Conditions: 5 (unsteered, zero-shot, few-shot, CAA, LoRA)
+  Models: 3 (PersonaPlex 7B, Qwen2-Audio 7B, Qwen2.5-Omni 7B)
+  Layers probed: 32 (full architecture)
+  Evaluators: 9 (Wav2Vec2, SVM, emotion2vec, SpeechBrain, Human, SBERT,
+                  openSMILE-eGeMAPS, audeering V-A, Multi-class probe)
+  Datasets: 4 (RAVDESS, CREMA-D, ESD, MELD)
+  Total audio clips generated: ~560 (main) + demo gallery
+  Demo: Live interactive site with pre-generated gallery + live inference
+
+================================================================================
+END OF REVISED PLAN
+================================================================================

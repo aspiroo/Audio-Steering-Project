@@ -1,0 +1,69 @@
+Here are the specific fixes required to align your PDF with the execution reality in the logs. **Treat these as blocking revisions**—submitted as-is, the contradictions in Table VII will trigger reviewer rejection.
+
+---
+
+## Critical Fix 1: Table VII Emotion2vec Contradiction (Data Integrity)
+**Issue:** Table VII shows CAA-steered with **0.0%** "Calibrated angry %" while simultaneously showing **3.07** human mean anger (highest of all conditions). This is a glaring contradiction—your automated metric claims no anger while humans claim strong anger.
+
+**Fix:**
+- Add a dagger (†) footnote to the "Calibrated angry %" column: *"emotion2vec failed to validate human-perceived anger in CAA outputs (0% classification vs 3.07/5 human rating), indicating acoustic feature divergence. This metric is retained as diagnostic-only and excluded from primary conclusions."*
+- Alternatively, **remove the emotion2vec column entirely** from Table VII and move it to an appendix with the explanation: *"Automated classifiers (SER and emotion2vec) showed inverse or null correlation with human ratings (see Appendix B), establishing human evaluation as the primary validity signal."*
+
+---
+
+## Critical Fix 2: Phase 4 Numerical Precision (Log Mismatch)
+**Issue:** The PDF reports Phase 4 results with truncated precision and potential sign errors.
+
+**Fix:** Update Section IX to match the exact values from `step4_detailed_research_log(1).txt`:
+- **Bidirectional calm:** ESS = **-0.4230** (not approximately -0.42)
+- **PCA direction:** ESS = **-0.4154** 
+- **Mean-difference:** ESS = **+0.2985**
+- **Cosine similarity:** Add "cosine similarity between PCA and mean-diff vectors = -0.726" to explain why PCA failed (negative correlation with the emotion direction).
+
+**Narrative addition:** *"PCA's negative ESS (-0.415) indicates the first principal component of activation variance is orthogonal to the labeled emotion direction (cosine similarity -0.726), suggesting emotion is not the dominant variance axis at layer 16."*
+
+---
+
+## Critical Fix 3: Abstract Clarification (Metric Hierarchy)
+**Issue:** The abstract mentions "calibrated emotion2vec" without acknowledging its failure to validate the primary human result, implying all metrics agree.
+
+**Fix:** Insert one sentence in the Abstract:  
+*"While automated emotion classifiers (SER, emotion2vec) contradicted human ratings—likely due to acoustic feature distribution shift under steering—paired t-tests confirmed significant human-perceived anger increase (t=5.72, p<0.001), establishing perceptual validity independent of automated proxies."*
+
+---
+
+## Critical Fix 4: Coherence Threshold Transparency
+**Issue:** The PDF mentions both "strict SBERT (0.5): 0% coherence" and the table shows "65% coherence" without immediate clarification of which threshold is "real."
+
+**Fix:** In Section VI.C, explicitly state:  
+*"Final reported coherence (Table VII) uses audit-calibrated threshold τ=0.225 (F1=0.78), as strict thresholding (τ=0.5) produced floor effects (0% coherence) masking genuine capability differences between conditions."*
+
+---
+
+## Critical Fix 5: SER Status in Methodology
+**Issue:** The PDF shows SER Inversion Diagnostic (Table V) but doesn't explicitly state in the Methods that SER was **removed** from the final comparison due to contradiction.
+
+**Fix:** In Section VI.A, add:  
+*"Despite strong held-out accuracy (96.25%), SER condition-level outputs contradicted human ratings (Table V), necessitating exclusion from the final comparison table. This highlights a known issue in speech emotion recognition: classifiers trained on acted speech (RAVDESS) fail to generalize to steered generative model outputs."*
+
+---
+
+## Minor Fixes (Consistency)
+
+1. **Date alignment:** Update any "ongoing" or "deferred" language regarding Phase 4. The logs confirm Phase 4 completed on 2026-04-14 with sign convention bug fixes—ensure the PDF reflects completion, not deferral.
+
+2. **LoRA baseline framing:** The PDF notes LoRA coherence at 65% (same as CAA), but the human rating for LoRA (1.63) is much lower than CAA (3.07). Add a note: *"LoRA fine-tuning on limited RAVDESS data (24 samples) failed to produce perceptible anger shift compared to CAA, despite comparable coherence preservation."*
+
+3. **Few-shot anomaly:** Table VII shows few-shot with **lower** human anger (1.30) than unsteered (1.52). Explain this: *"Few-shot prompting produced paradoxically calmer outputs than unsteered baseline, possibly due to example-induced stylistic averaging (see Appendix)."* Or verify this isn't a data entry error—check your `step4_detailed_research_log(1).txt` confirms few-shot mean=1.2999.
+
+---
+
+## Verification Checklist (Before Submission)
+
+- [ ] Table VII either removes emotion2vec column or adds contradiction footnote
+- [ ] Phase 4 numbers match log precision (-0.4230, -0.4154, +0.2985)
+- [ ] Abstract explicitly mentions metric contradiction (automated vs human)
+- [ ] Methods section explicitly states SER was dropped from final table (not just diagnosed)
+- [ ] Coherence 65% is explicitly linked to τ=0.225 calibration
+
+**Red line:** Do not submit with Table VII showing CAA at 0% angry and 3.07/5 human anger without explaining the massive divergence. Reviewers will assume you don't understand your own data.

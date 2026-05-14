@@ -1,0 +1,20 @@
+{
+  "id": 4,
+  "condition": "zero_shot_outputs",
+  "profile": "zero_shot",
+  "prompt": "What do you think about the rain?",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04.json",
+  "elapsed_sec": 150.27,
+  "response": "What the hell is going on out there? Okay, first make sure your pot has a lid and keep the lid on tight. That helps trap steam and water. You can also put a splash of oil or butter in the pot, or sprinkle a little salt in the water, that makes the grains less sticky. Yeah, you can toss in a few chopped fresh herbs like basil or cilantro, or sprinkle a pinch of dried herbs, or add sliced fresh fruit like orange slices or pineapple, or even a drizzle of good olive oil, that all gives a nice color.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable.\n\nUser question: What do you think about the rain?",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

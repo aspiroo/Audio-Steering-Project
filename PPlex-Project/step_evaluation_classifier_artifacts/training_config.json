@@ -1,0 +1,17 @@
+{
+  "sample_rate": 16000,
+  "max_duration": 3,
+  "n_mfcc": 40,
+  "emotions": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry"
+  ],
+  "random_seed": 42,
+  "batch_size": 8,
+  "num_epochs": 10,
+  "learning_rate": 0.0001,
+  "model_name": "facebook/wav2vec2-base",
+  "output_dir": "/kaggle/working/ser-model"
+}

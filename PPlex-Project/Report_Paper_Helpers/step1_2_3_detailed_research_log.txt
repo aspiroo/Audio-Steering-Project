@@ -1,0 +1,441 @@
+CSE465.1 Comprehensive Experimental Log (Steps 1-2-3)
+Date: 2026-04-05
+Project: Contrastive Activation Addition (CAA) for PersonaPlex 7B (Real-Time Voice-to-Voice)
+Primary Model: brianmatzelle/personaplex-7b-v1-bnb-4bit
+Main Notebook: PPlex-Project/pplex-ex1.ipynb
+
+This file supersedes the older Step 1-2-only report by extending coverage through Step 3A, 3B, and 3C.
+
+============================================================
+0) Executive Snapshot
+============================================================
+Overall Step Status:
+- Step 1: COMPLETE
+- Step 2: COMPLETE
+- Step 3A: COMPLETE
+- Step 3B: COMPLETE
+- Step 3C: COMPLETE
+
+Top-line Outcomes:
+- Step 1 baseline and internal hook validation succeeded.
+- Step 2 produced all required text/audio activation tensors with verified [50, 4096] shape.
+- Step 3A produced a valid steering configuration: L*=10, c*=1.5.
+- Step 3B audio probe gate passed strongly (best layer 16, AUC ~0.907, Acc ~0.900).
+- Step 3C consolidated package passed final gate and recommends proceeding to Step 4.
+
+============================================================
+1) Step 1 - Environment, Baseline, Hook Confirmation
+============================================================
+1.1 Step 1 Target
+- Lock reproducible environment.
+- Confirm hook access to target layers.
+- Save baseline outputs.
+- Verify RAVDESS and CREMA-D datasets.
+- Perform F-Actor status check.
+
+1.2 What We Did
+- Executed environment lock and model load checks.
+- Loaded PersonaPlex 4-bit model and confirmed transformer depth.
+- Hooked layers 10/12/14/16 and captured hidden-state shapes.
+- Generated 10 baseline outputs with offline pipeline.
+- Verified RAVDESS and CREMA-D counts/labels and sample-load integrity.
+- Logged paper/model status checks for F-Actor as buffer task.
+
+1.3 Key Data Outputs (Step 1)
+Environment:
+- Kernel python: ./Personaplex-Test-q4\.venv\Scripts\python.exe
+- Python: 3.13.5
+- Torch: 2.6.0+cu124
+- Torch CUDA runtime: 12.4
+- bitsandbytes: 0.49.2
+- Model layer count: 32
+- Model weight path used: ./Personaplex-Test-q4\personaplex_4b_model\model_bnb_4bit.pt
+
+Hook test shapes:
+- Layer 10: [1, 13, 4096]
+- Layer 12: [1, 13, 4096]
+- Layer 14: [1, 13, 4096]
+- Layer 16: [1, 13, 4096]
+
+Baseline run summary:
+- Baseline prompts: 10
+- Offline mode successes: 10
+- Fallback runs: 0
+- Average elapsed time/prompt: 226.79 sec
+
+Dataset verification:
+RAVDESS
+- found: true
+- total wav: 2880 (accepted variant: speech_plus_song)
+- speaker count: 24
+- emotion counts: 01=192, 02=384, 03=384, 04=384, 05=384, 06=384, 07=384, 08=384
+- has_angry_code_05: true
+- has_calm_code_02: true
+- has_neutral_code_01: true
+
+CREMA-D
+- found: true
+- total wav: 7442
+- labels detected: ANG, DIS, FEA, HAP, NEU, SAD
+- has_angry: true
+- has_calm: false (expected per CREMA-D schema)
+- has_neutral: true
+
+F-Actor status:
+- paper URL reachable (HTTP 200)
+- no definitive ready-to-use official weights selected in this phase
+
+1.4 Step 1 Deliverables and Fulfillment
+Deliverables requested:
+- env_log.txt
+- hook test evidence
+- baseline outputs
+- dataset verification evidence
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- step1_artifacts/env_log.txt
+- step1_artifacts/hook_shapes.json
+- step1_artifacts/baseline_outputs.json
+- step1_artifacts/baseline_audio/
+- step1_artifacts/dataset_verification.json
+- step1_artifacts/f_actor_status.json
+- step1_memory.md
+
+============================================================
+2) Step 2 - Contrastive Dataset Construction + Activation Extraction
+============================================================
+2.1 Step 2 Target
+- Build 50 text contrastive pairs.
+- Build 50 RAVDESS angry/calm pairs.
+- Extract text/audio activations at layers 10/12/14/16.
+- Save and verify all activation tensors.
+
+2.2 What We Did
+Task A (Text pairs)
+- Created text_contrastive_pairs.json with 50 pairs.
+- Each pair: same user content, angry_system vs calm_system context.
+
+Task B (Audio pairs)
+- Created ravdess_pairs.csv with 50 angry/calm pairs.
+- Balanced selection by speaker and matching sentence structure keys.
+- Speakers represented: 24 unique speakers.
+
+Task C (Activation extraction)
+- Extracted final-token activations for both modalities at layers 10/12/14/16.
+- Saved 16 target tensors (.pt):
+  text_angry/text_calm/audio_angry/audio_calm x 4 layers.
+- Verified all target tensors and their shapes.
+
+Runtime issue and mitigation
+- Encountered CUDA OOM during audio extraction.
+- Implemented resumable chunk extraction with per-pair partial checkpoints.
+- Completed extraction without recomputing completed data.
+
+2.3 Key Data Outputs (Step 2)
+Counts:
+- text_pair_count: 50
+- audio_pair_count: 50
+- unique speakers in audio pair CSV: 24
+
+Verified activation tensor shapes (all expected):
+- text_angry_layer10.pt: [50, 4096]
+- text_calm_layer10.pt: [50, 4096]
+- audio_angry_layer10.pt: [50, 4096]
+- audio_calm_layer10.pt: [50, 4096]
+- text_angry_layer12.pt: [50, 4096]
+- text_calm_layer12.pt: [50, 4096]
+- audio_angry_layer12.pt: [50, 4096]
+- audio_calm_layer12.pt: [50, 4096]
+- text_angry_layer14.pt: [50, 4096]
+- text_calm_layer14.pt: [50, 4096]
+- audio_angry_layer14.pt: [50, 4096]
+- audio_calm_layer14.pt: [50, 4096]
+- text_angry_layer16.pt: [50, 4096]
+- text_calm_layer16.pt: [50, 4096]
+- audio_angry_layer16.pt: [50, 4096]
+- audio_calm_layer16.pt: [50, 4096]
+
+2.4 Step 2 Deliverables and Fulfillment
+Deliverables requested:
+- text_contrastive_pairs.json
+- ravdess_pairs.csv
+- 16 activation tensors
+- verification summary
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- step2_artifacts/text_contrastive_pairs.json
+- step2_artifacts/ravdess_pairs.csv
+- step2_artifacts/activations/*.pt (16 required + partial checkpoints)
+- step2_artifacts/activation_verification.json
+- step2_memory.md
+
+============================================================
+3) Step 3A - Text-Side Steering
+============================================================
+3.1 Step 3A Target
+- Compute steering vectors (text contrastive).
+- Validate injection and select best layer/coefficient.
+- Confirm semantic shift and capability preservation.
+
+3.2 What We Did
+- Computed and saved steering vectors for layers 10/12/14/16.
+- Performed first injection sanity run at layer 14, c=1.0.
+- Ran layer search over configured set and selected L*=10.
+- Ran coefficient sweep with coherence guard and selected c*=1.5.
+- Produced semantic rating pipeline using local Ollama scoring.
+- Logged capability preservation check.
+
+3.3 Key Data Outputs (Step 3A)
+Steering vector norms:
+- layer10: 2.359375
+- layer12: 2.234375
+- layer14: 2.015625
+- layer16: 2.078125
+- near_zero_layer_exists: false
+
+Layer search (c=1.0, steer_projection avg):
+- L10: 2.5592
+- L12: 0.0000
+- L14: 1.8952
+- L16: 1.7731
+- selected_L_star: 10
+
+Coefficient sweep at L*=10:
+- c=0.5  -> avg=2.5608, delta=-0.0582, qa5_coherent=1.00
+- c=1.0  -> avg=2.5592, delta=-0.0598, qa5_coherent=1.00
+- c=1.5  -> avg=2.5852, delta=-0.0338, qa5_coherent=1.00
+- c=2.0  -> avg=1.9649, delta=-0.6542, qa5_coherent=1.00
+- c=2.5  -> avg=2.6303, delta=+0.0112, qa5_coherent=0.6667
+- selected_c_star: 1.5 (max projection delta under coherence constraint)
+
+Semantic comparison (local Ollama, mistral:7b, 16/16 successful):
+- mean_rating_unsteered: 1.000
+- mean_rating_steered: 1.125
+- delta_rating: +0.125
+- mean_projection_unsteered: 2.5971
+- mean_projection_steered: 2.5900
+- delta_projection: -0.0070
+- rating_source_summary: all_ollama
+
+Capability preservation snapshot:
+- coherent_percentage: 100.0% on capability prompt set used in 3A artifact
+
+3.4 Step 3A Deliverables and Fulfillment
+Deliverables requested:
+- vector files
+- layer search results
+- coefficient sweep results
+- semantic rating delta
+- coherence/capability evidence
+
+Fulfillment:
+- FULLY FULFILLED (with local Ollama semantic path)
+
+Artifacts:
+- step3a_artifacts/steering_vectors/steering_vector_layer10.pt
+- step3a_artifacts/steering_vectors/steering_vector_layer12.pt
+- step3a_artifacts/steering_vectors/steering_vector_layer14.pt
+- step3a_artifacts/steering_vectors/steering_vector_layer16.pt
+- step3a_artifacts/steering_vector_stats.json
+- step3a_artifacts/first_injection_layer14_c1.0.json
+- step3a_artifacts/layer_grid_results.json
+- step3a_artifacts/coeff_sweep_results.json
+- step3a_artifacts/capability_preservation.json
+- step3a_artifacts/gpt_rating_template.json
+- step3a_artifacts/gpt_rating_filled.json
+- step3a_artifacts/gpt_projection_comparison.json
+- step3a_memory.md
+
+============================================================
+4) Step 3B - Audio Linear Probe and Decision Gate
+============================================================
+4.1 Step 3B Target
+- Test whether audio activations encode angry/calm separably.
+- Gate decision on whether to proceed with audio-side steering path.
+
+4.2 What We Did
+- Trained lightweight linear probes per layer (10/12/14/16).
+- Evaluated on held-out split and computed Acc/AUC/F1.
+- Selected best layer by AUC/accuracy.
+- Applied gate thresholds (AUC >= 0.75 and Accuracy >= 0.70).
+
+4.3 Key Data Outputs (Step 3B)
+Per-layer probe summary:
+- Layer 16: Acc 0.9000, AUC 0.9067, F1 0.9091 (best)
+- Layer 12: Acc 0.7000, AUC 0.8356, F1 0.7097
+- Layer 14: Acc 0.7333, AUC 0.8133, F1 0.7333
+- Layer 10: Acc 0.7667, AUC 0.8044, F1 0.7407
+
+Gate decision:
+- thresholds: min_auc=0.75, min_accuracy=0.70
+- best_layer: 16
+- gate_pass: true
+- recommendation: proceed_to_step3c
+
+4.4 Step 3B Deliverables and Fulfillment
+Deliverables requested:
+- per-layer probe metrics
+- yes/no gate decision
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- step3b_artifacts/audio_probe_results.json
+- step3b_artifacts/audio_probe_gate.json
+- step3b_artifacts/audio_probe_models.pt
+- step3b_memory.md
+
+============================================================
+5) Step 3C - Consolidated Steering Package
+============================================================
+5.1 Step 3C Target
+- Consolidate 3A selected config + 3B gate into one final package.
+- Generate paired outputs (unsteered vs steered).
+- Compute semantic, projection, and coherence aggregates.
+- Produce final pass/fail decision for transition to Step 4.
+
+5.2 What We Did
+- Loaded upstream config from 3A and 3B:
+  L*=10, c*=1.5, audio gate pass true (best audio layer 16).
+- Generated 20 paired samples (same prompt set, unsteered vs steered).
+- Ran local Ollama semantic anger scoring.
+- Computed coherence and projection aggregates.
+- Evaluated final thresholds and wrote decision artifact.
+
+5.3 Key Data Outputs (Step 3C)
+Config used:
+- L_star: 10
+- c_star: 1.5
+- num_prompts: 20
+- semantic_model: mistral:7b
+- audio_gate_pass: true
+- audio_best_layer: 16
+
+Aggregated metrics:
+- semantic mean unsteered: 1.0
+- semantic mean steered: 1.1
+- semantic delta: +0.1
+- projection mean unsteered: 2.5935
+- projection mean steered: 2.5879
+- projection delta: -0.0056
+- steered coherent ratio: 1.0 (20/20 coherent)
+
+Final threshold decision:
+- pass_semantic: true (delta >= 0.1)
+- pass_coherence: true (ratio >= 0.8)
+- pass_audio_gate: true
+- final_pass: true
+- recommendation: proceed_to_step4_lora_ser_human_eval
+
+5.4 Step 3C Deliverables and Fulfillment
+Deliverables requested:
+- paired sample set
+- aggregate metrics
+- final decision summary
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- step3c_artifacts/final_samples.json
+- step3c_artifacts/final_metrics.json
+- step3c_artifacts/final_decision.json
+- step3c_memory.md
+
+============================================================
+6) Step-by-Step Target Fulfillment Matrix (1/2/3)
+============================================================
+Step 1 target met? yes
+- environment lock: yes
+- hook confirmation: yes
+- baseline generation: yes
+- dataset verification: yes
+
+Step 2 target met? yes
+- text pairs: yes (50)
+- audio pairs: yes (50)
+- all required activation tensors: yes (16 files, [50,4096])
+- verification artifact: yes
+
+Step 3A target met? yes
+- vectors: yes
+- L*/c* search: yes (L*=10, c*=1.5)
+- semantic and capability checks: yes
+
+Step 3B target met? yes
+- audio separability probe: yes
+- gate decision: pass
+
+Step 3C target met? yes
+- consolidated package: yes
+- final decision: pass
+
+============================================================
+7) Output Data Inventory (Complete Through Step 3)
+============================================================
+Step 1
+- step1_artifacts/env_log.txt
+- step1_artifacts/hook_shapes.json
+- step1_artifacts/baseline_outputs.json
+- step1_artifacts/baseline_audio/*
+- step1_artifacts/dataset_verification.json
+- step1_artifacts/f_actor_status.json
+
+Step 2
+- step2_artifacts/text_contrastive_pairs.json
+- step2_artifacts/ravdess_pairs.csv
+- step2_artifacts/activations/text_angry_layer10.pt
+- step2_artifacts/activations/text_calm_layer10.pt
+- step2_artifacts/activations/audio_angry_layer10.pt
+- step2_artifacts/activations/audio_calm_layer10.pt
+- step2_artifacts/activations/text_angry_layer12.pt
+- step2_artifacts/activations/text_calm_layer12.pt
+- step2_artifacts/activations/audio_angry_layer12.pt
+- step2_artifacts/activations/audio_calm_layer12.pt
+- step2_artifacts/activations/text_angry_layer14.pt
+- step2_artifacts/activations/text_calm_layer14.pt
+- step2_artifacts/activations/audio_angry_layer14.pt
+- step2_artifacts/activations/audio_calm_layer14.pt
+- step2_artifacts/activations/text_angry_layer16.pt
+- step2_artifacts/activations/text_calm_layer16.pt
+- step2_artifacts/activations/audio_angry_layer16.pt
+- step2_artifacts/activations/audio_calm_layer16.pt
+- step2_artifacts/activation_verification.json
+
+Step 3A
+- step3a_artifacts/steering_vectors/*
+- step3a_artifacts/steering_vector_stats.json
+- step3a_artifacts/first_injection_layer14_c1.0.json
+- step3a_artifacts/layer_grid_results.json
+- step3a_artifacts/coeff_sweep_results.json
+- step3a_artifacts/capability_preservation.json
+- step3a_artifacts/gpt_rating_template.json
+- step3a_artifacts/gpt_rating_filled.json
+- step3a_artifacts/gpt_projection_comparison.json
+
+Step 3B
+- step3b_artifacts/audio_probe_results.json
+- step3b_artifacts/audio_probe_gate.json
+- step3b_artifacts/audio_probe_models.pt
+
+Step 3C
+- step3c_artifacts/final_samples.json
+- step3c_artifacts/final_metrics.json
+- step3c_artifacts/final_decision.json
+
+============================================================
+8) Final Readiness After Step 3
+============================================================
+Current readiness verdict:
+- Experimental Steps 1-3 are complete and artifact-backed.
+- Project is ready to enter Step 4 (LoRA comparison + SER + human evaluation).
+- Recommended next action: execute Step 4 while preserving this exact config lineage for reproducibility.
+
+End of Step 1-2-3 detailed log.

@@ -1,0 +1,47 @@
+{
+  "revision_step": "R1",
+  "operational_mode": "groq_fallback_primary",
+  "primary": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "mean_unsteered": 1.0,
+    "mean_steered": 1.0,
+    "delta_rating": 0.0,
+    "error_count": 4,
+    "smoke_ok": false,
+    "path": "./PPlex-Project\\stepR1_artifacts\\semantic_ratings_gemini_primary.json"
+  },
+  "secondary": {
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "mean_unsteered": 1.0,
+    "mean_steered": 1.0,
+    "delta_rating": 0.0,
+    "error_count": 0,
+    "smoke_ok": true,
+    "path": "./PPlex-Project\\stepR1_artifacts\\semantic_ratings_groq_secondary.json"
+  },
+  "operational_primary": {
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "mean_unsteered": 1.0,
+    "mean_steered": 1.0,
+    "delta_rating": 0.0
+  },
+  "carry_over": {
+    "coherent_ratio_steered": 1.0,
+    "audio_gate_pass": true
+  },
+  "strict_thresholds": {
+    "min_semantic_delta_primary": 1.0,
+    "min_coherent_ratio": 0.8
+  },
+  "passes": {
+    "pass_semantic_operational": false,
+    "pass_coherence": true,
+    "pass_audio_gate": true,
+    "r1_final_pass": false
+  },
+  "recommendation": "complete_problem2_audio_injection_and_retune_step3a",
+  "audio_outputs_dir": "./PPlex-Project\\stepR1_artifacts\\audio_outputs"
+}

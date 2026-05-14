@@ -1,0 +1,108 @@
+{
+  "ravdess": {
+    "found": true,
+    "path": "./Dataset\\ravdess",
+    "total_wav": 2880,
+    "emotion_code_counts": {
+      "01": 192,
+      "02": 384,
+      "03": 384,
+      "04": 384,
+      "05": 384,
+      "06": 384,
+      "07": 384,
+      "08": 384
+    },
+    "speaker_count": 24,
+    "load_checks": [
+      {
+        "file": "./Dataset\\ravdess\\Actor_01\\03-01-01-01-01-01-01.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 158558) sr=48000"
+      },
+      {
+        "file": "./Dataset\\ravdess\\Actor_01\\03-01-01-01-01-02-01.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 160160) sr=48000"
+      },
+      {
+        "file": "./Dataset\\ravdess\\Actor_01\\03-01-01-01-02-01-01.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 156956) sr=48000"
+      },
+      {
+        "file": "./Dataset\\ravdess\\Actor_01\\03-01-01-01-02-02-01.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 152152) sr=48000"
+      },
+      {
+        "file": "./Dataset\\ravdess\\Actor_01\\03-01-02-01-01-01-01.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 169769) sr=48000"
+      }
+    ],
+    "target_expected_total": 1440,
+    "accepted_total_variants": [
+      1440,
+      2880
+    ],
+    "detected_variant": "speech_plus_song",
+    "total_in_expected_range": true,
+    "has_angry_code_05": true,
+    "has_calm_code_02": true,
+    "has_neutral_code_01": true
+  },
+  "crema_d": {
+    "found": true,
+    "path": "./Dataset\\cremad",
+    "total_wav": 7442,
+    "emotion_counts": {
+      "ANG": 1271,
+      "DIS": 1271,
+      "FEA": 1271,
+      "HAP": 1271,
+      "NEU": 1087,
+      "SAD": 1271
+    },
+    "load_checks": [
+      {
+        "file": "./Dataset\\cremad\\AudioWAV\\1001_DFA_ANG_XX.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 36409) sr=16000"
+      },
+      {
+        "file": "./Dataset\\cremad\\AudioWAV\\1001_DFA_DIS_XX.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 37371) sr=16000"
+      },
+      {
+        "file": "./Dataset\\cremad\\AudioWAV\\1001_DFA_FEA_XX.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 34701) sr=16000"
+      },
+      {
+        "file": "./Dataset\\cremad\\AudioWAV\\1001_DFA_HAP_XX.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 29896) sr=16000"
+      },
+      {
+        "file": "./Dataset\\cremad\\AudioWAV\\1001_DFA_NEU_XX.wav",
+        "ok": true,
+        "msg": "torchaudio ok shape=(1, 32566) sr=16000"
+      }
+    ],
+    "target_expected_total": 7442,
+    "supported_labels_detected": [
+      "ANG",
+      "DIS",
+      "FEA",
+      "HAP",
+      "NEU",
+      "SAD"
+    ],
+    "calm_label_expected": false,
+    "has_angry": true,
+    "has_calm": false,
+    "has_neutral": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": 3,
+  "condition": "caa_steered",
+  "prompt": "Describe the city you live in.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "elapsed_sec": 149.99,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

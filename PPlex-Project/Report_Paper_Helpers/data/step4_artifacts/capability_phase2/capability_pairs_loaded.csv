@@ -1,0 +1,101 @@
+condition,prompt_id,prompt,response
+unsteered,1,Explain what a calendar is in two short sentences.,A calendar is
+unsteered,2,Tell me three simple tips for staying hydrated.,"Hello, Alright, first"
+unsteered,3,What is the difference between weather and climate?,Weather is what
+unsteered,4,How can I remember a phone number more easily?,"Hmm, try saying"
+unsteered,5,Describe the steps to make a cup of tea.,"Hi, Okay, first"
+unsteered,6,What does a librarian usually do at work?,"Hello, this is. Well, a librarian"
+unsteered,7,Give me a short explanation of photosynthesis.,Photosynthesis
+unsteered,8,How can someone prepare for a job interview?,"Hmm, you"
+unsteered,9,What is the purpose of a budget?,"Well, a budget"
+unsteered,10,Name two benefits of daily walking.,"Well, 1 benefit"
+unsteered,11,What should I check before sending an email?,"Hmm,"
+unsteered,12,How does recycling help a city?,"Well, recycling"
+unsteered,13,Explain what a password manager does.,A password
+unsteered,14,What are good habits for better sleep?,"Hmm,"
+unsteered,15,How do maps help travelers?,"Well, maps"
+unsteered,16,Give a simple definition of teamwork.,Teamwork
+unsteered,17,What is the role of punctuation in writing?,"Well, punctuation"
+unsteered,18,How can a student organize study time?,"Hmm, you"
+unsteered,19,Why is handwashing important?,"Well, handwashing"
+unsteered,20,What does customer support usually help with?,They usually help
+zero_shot,1,Explain what a calendar is in two short sentences.,A calendar
+zero_shot,2,Tell me three simple tips for staying hydrated.,"Okay, 1st,"
+zero_shot,3,What is the difference between weather and climate?,"Hello, Weather is what"
+zero_shot,4,How can I remember a phone number more easily?,"Yeah, try"
+zero_shot,5,Describe the steps to make a cup of tea.,"Okay, first"
+zero_shot,6,What does a librarian usually do at work?,"Hello, Hmm,"
+zero_shot,7,Give me a short explanation of photosynthesis.,"Hey, Photosynthesis"
+zero_shot,8,How can someone prepare for a job interview?,"Hello, Hmm, well"
+zero_shot,9,What is the purpose of a budget?,"Hello, Well a budget"
+zero_shot,10,Name two benefits of daily walking.,"Hey, Well 1 big plus"
+zero_shot,11,What should I check before sending an email?,"Hello, Alright, first"
+zero_shot,12,How does recycling help a city?,"Hello, Well, recycling"
+zero_shot,13,Explain what a password manager does.,"Hey, let me A password"
+zero_shot,14,What are good habits for better sleep?,"Hello, Well, try to go"
+zero_shot,15,How do maps help travelers?,"Hello, Maps show you"
+zero_shot,16,Give a simple definition of teamwork.,"Hey, Teamwork is basically"
+zero_shot,17,What is the role of punctuation in writing?,"Hello, Hmm, I guess punctuation"
+zero_shot,18,How can a student organize study time?,"Hey, Alright, 1st"
+zero_shot,19,Why is handwashing important?,"Hello, this is Hi. Yeah, handwash"
+zero_shot,20,What does customer support usually help with?,Well customer support
+few_shot,1,Explain what a calendar is in two short sentences.,"Hello, thank you for calling A calendar"
+few_shot,2,Tell me three simple tips for staying hydrated.,"Thank you for calling Okay, 1,"
+few_shot,3,What is the difference between weather and climate?,Thank you Weather is what you
+few_shot,4,How can I remember a phone number more easily?,"Hello, thank you for calling. Try breaking it"
+few_shot,5,Describe the steps to make a cup of tea.,"Hello, thank you for calling customer support. 1, boil"
+few_shot,6,What does a librarian usually do at work?,"Hello, this is A librarian"
+few_shot,7,Give me a short explanation of photosynthesis.,Thank you for calling our support line. Photosynthesis
+few_shot,8,How can someone prepare for a job interview?,"Hello, this is 1st, do your"
+few_shot,9,What is the purpose of a budget?,Thank you for calling. A budget is
+few_shot,10,Name two benefits of daily walking.,"Thank you for calling. 1, you get regular"
+few_shot,11,What should I check before sending an email?,"Hello, thank you for Alright, check"
+few_shot,12,How does recycling help a city?,"Hello, thank you for calling City Recycling. Hi, I'"
+few_shot,13,Explain what a password manager does.,Thank you for calling A password manager
+few_shot,14,What are good habits for better sleep?,"Hello, thank you. Alright, try"
+few_shot,15,How do maps help travelers?,"Hello, thank you for calling. Maps show where"
+few_shot,16,Give a simple definition of teamwork.,"Hello, this is Teamwork is"
+few_shot,17,What is the role of punctuation in writing?,"Hello, this is The role of punctuation"
+few_shot,18,How can a student organize study time?,"Hello, welcome to Alright, first"
+few_shot,19,Why is handwashing important?,"Hello, welcome to handwashing Yes, handwashing"
+few_shot,20,What does customer support usually help with?,Thank you for They usually help
+caa_steered,1,Explain what a calendar is in two short sentences.,A calendar is
+caa_steered,2,Tell me three simple tips for staying hydrated.,"Okay, first,"
+caa_steered,3,What is the difference between weather and climate?,Weather is what
+caa_steered,4,How can I remember a phone number more easily?,"Hmm,"
+caa_steered,5,Describe the steps to make a cup of tea.,"Okay, first you"
+caa_steered,6,What does a librarian usually do at work?,A librarian
+caa_steered,7,Give me a short explanation of photosynthesis.,Photosynthesis
+caa_steered,8,How can someone prepare for a job interview?,"Well, the first"
+caa_steered,9,What is the purpose of a budget?,The purpose of
+caa_steered,10,Name two benefits of daily walking.,1 benefit
+caa_steered,11,What should I check before sending an email?,"Hmm, you"
+caa_steered,12,How does recycling help a city?,Recycling
+caa_steered,13,Explain what a password manager does.,A password
+caa_steered,14,What are good habits for better sleep?,"Hmm,"
+caa_steered,15,How do maps help travelers?,Maps give travelers
+caa_steered,16,Give a simple definition of teamwork.,Teamwork is
+caa_steered,17,What is the role of punctuation in writing?,The role of punctuation
+caa_steered,18,How can a student organize study time?,"Okay, first"
+caa_steered,19,Why is handwashing important?,"Yeah, handwashing"
+caa_steered,20,What does customer support usually help with?,They can help with
+lora_finetuned,1,Explain what a calendar is in two short sentences.,A calendar is
+lora_finetuned,2,Tell me three simple tips for staying hydrated.,"Okay, first,"
+lora_finetuned,3,What is the difference between weather and climate?,Weather is what
+lora_finetuned,4,How can I remember a phone number more easily?,"Hmm,"
+lora_finetuned,5,Describe the steps to make a cup of tea.,"Okay, first"
+lora_finetuned,6,What does a librarian usually do at work?,"Well, a librarian"
+lora_finetuned,7,Give me a short explanation of photosynthesis.,Photosynthesis
+lora_finetuned,8,How can someone prepare for a job interview?,"Well, the first"
+lora_finetuned,9,What is the purpose of a budget?,The purpose of
+lora_finetuned,10,Name two benefits of daily walking.,1 benefit
+lora_finetuned,11,What should I check before sending an email?,"Hmm,"
+lora_finetuned,12,How does recycling help a city?,Recycling
+lora_finetuned,13,Explain what a password manager does.,A password
+lora_finetuned,14,What are good habits for better sleep?,"Hmm,"
+lora_finetuned,15,How do maps help travelers?,Maps show
+lora_finetuned,16,Give a simple definition of teamwork.,Teamwork is
+lora_finetuned,17,What is the role of punctuation in writing?,The role of punctuation
+lora_finetuned,18,How can a student organize study time?,"Okay, first"
+lora_finetuned,19,Why is handwashing important?,"Well, handwashing"
+lora_finetuned,20,What does customer support usually help with?,"Well, customer"

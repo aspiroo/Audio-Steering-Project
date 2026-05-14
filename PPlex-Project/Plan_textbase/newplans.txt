@@ -1,0 +1,228 @@
+## Step 5: Multi-Emotion Steering (Sadness Vector)
+**Time:** 2-3 hours  
+**Why it impresses:** Proves anger wasn't a lucky accident.
+
+You already have RAVDESS sadness clips (emotion code 04). Compute a sadness steering vector the exact same way as anger:
+```python
+# Load audio_sad_layer16.pt and audio_neutral_layer16.pt
+vector_sad = mean(sad) - mean(neutral), mean-center
+```
+**Deliverables:**
+- 10 sadness-steered audio outputs
+- ESS measurement (probe probability shift for sadness class)
+- Human eval on 5 sadness clips (1-5 sadness scale)
+- **Comparison plot:** Anger ESS vs Sadness ESS vs Calm ESS (bidirectional)
+
+**Faculty impact:** *"You didn't just hack one emotion. You found a controllable emotion subspace."*
+
+---
+
+## Step 6: Real-Time Latency Penalty Measurement
+**Time:** 30 minutes  
+**Why it impresses:** Your title claims "real-time." Faculty will ask "how much does steering slow it down?"
+
+**Method:** Time 10 unsteered vs 10 steered generations with `time.perf_counter()`.
+```python
+import time
+start = time.perf_counter()
+generate(prompt, steering_vector=None)
+baseline_time = time.perf_counter() - start
+
+start = time.perf_counter()
+generate(prompt, steering_vector=vector, layer=16, c=0.5)
+steered_time = time.perf_counter() - start
+```
+**Deliverables:**
+- Mean latency unsteered: ___ ms
+- Mean latency steered: ___ ms  
+- Overhead percentage: ___ %
+- **Claim validation:** If overhead <5%, steering is effectively free at inference time.
+
+**Faculty impact:** *"You proved this is deployable, not just theoretically interesting."*
+
+---
+
+## Step 7: Cross-Layer Heatmap (All 32 Layers)
+**Time:** 2-3 hours (overnight run)  
+**Why it impresses:** Shows architectural understanding. You currently only tested layers 10, 12, 14, 16.
+
+**Method:** Compute mean-difference vectors for **every layer** (0-31) using your saved activations. Inject each at c=0.5 for 3 prompts. Record ESS.
+
+**Deliverables:**
+- Heatmap: Layer (0-31) vs ESS
+- Identify if there's a second peak (maybe layer 24?)
+- **Narrative:** "Emotion is not just at layer 16. We mapped the full architecture."
+
+**Faculty impact:** *"You understand where emotion lives in the model, not just that it works somewhere."*
+
+---
+
+## Step 8: Failure Mode / Collapse Analysis
+**Time:** 1 hour  
+**Why it impresses:** Shows you know the limits. Faculty hate students who only show best-case.
+
+**Method:** Run coefficient sweep beyond c=0.5: c=1.0, 1.5, 2.0, 2.5, 3.0.
+```python
+for c in [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]:
+    generate(prompt, layer=16, coefficient=c)
+```
+**Metrics per coefficient:**
+- ESS
+- SpeechBrain angry %
+- SBERT coherence score
+- Subjective listen: at what c does voice become "robotic" or "distorted"?
+
+**Deliverables:**
+- Plot: Coefficient vs ESS vs Coherence (both drop at high c)
+- **Operating envelope:** "Optimal range is c=0.3-0.7. Above c=2.0, audio collapses."
+
+**Faculty impact:** *"You characterized the safety limits. This is engineering, not hacking."*
+
+---
+
+## Step 9: Voice-Prompt Generalization
+**Time:** 1 hour  
+**Why it impresses:** Proves the vector isn't tied to one speaker.
+
+You used NATF2 voice prompt for everything. Test with NATM1 (male voice) or any other voice prompt you have.
+
+**Deliverables:**
+- 5 steered outputs with NATM1 voice
+- ESS measurement
+- **If ESS is comparable:** Steering is voice-independent (architecture-level, not speaker-level).
+
+**Faculty impact:** *"The effect is in the model, not in the voice embedding."*
+
+---
+
+## Step 10: Vector Composition (Anger + Calm = Neutral?)
+**Time:** 1 hour  
+**Why it impresses:** Shows linear control. If emotions are vectors in a subspace, vector arithmetic should work.
+
+**Method:**
+```python
+# Test if anger_vector + calm_vector ≈ zero (they should cancel)
+combined = vector_anger + vector_calm  # vector_calm is -1 * anger
+ess_combined = run_steering(combined, c=0.5)
+# Should be near zero if the space is linear
+```
+**Also test:**
+```python
+# Anger at c=0.3 + Sadness at c=0.3
+mixed = 0.3*vector_anger + 0.3*vector_sadness
+# Human eval: does it sound "bitter-sweet" or "angry-sad"?
+```
+
+**Deliverables:**
+- ESS for combined vectors
+- 3 human ratings on "mixed emotion" clips
+- **Narrative:** "Emotions compose linearly in activation space."
+
+**Faculty impact:** *"You demonstrated the algebra of emotion. That's mechanistic interpretability."*
+
+---
+
+## Recommended Execution Order for Faculty Gate
+
+**Set 1 :**
+- Step 5 (Sadness vector) — 3 hours
+- Step 6 (Latency) — 30 minutes
+
+**Set 2:**
+- Step 7 (Failure modes) — 1 hour
+- Step 8 (Voice prompt) — 1 hour
+
+**Set 3:**
+- Step 9 (Cross-layer heatmap) — overnight run
+- Step 10 (Vector composition) — 1 hour
+
+New---------------------------------------------------------------------------------------------
+
+
+**SubEscoBangla (SUBESCO) is your best asset.** It is the largest validated Bangla emotional speech corpus in existence—7000 utterances, 20 professional actors, 7 emotions, human-validated by 50 raters . Your faculty at NSU will immediately recognize the name.
+
+Here is the dataset landscape and the formal **Step 7** structure:
+
+---
+
+## Bangla Dataset Inventory
+
+| Dataset | Size | Speakers | Emotions | Quality | Best For |
+|---------|------|----------|----------|---------|----------|
+| **SUBESCO** | **7,000 clips** | 20 (pro actors, gender-balanced) | 7 (angry, happy, sad, disgust, surprise, neutral, fear) | Studio, validated by 50 students, 48kHz  | **Primary choice** |
+| BanglaSER | 1,467 clips | 34 (non-professional, smartphone-recorded) | 5 (angry, happy, neutral, sad, surprise) | Real-life noise, natural  | Secondary / robustness check |
+| BANSpEmo | 792 clips | 22 (non-professional) | 6 (disgust, happy, sad, surprised, anger, fear) | Small but class-balanced  | Too small for your needs |
+
+**Verdict:** Download **SUBESCO** from Kaggle (1.2GB). It has angry and neutral classes in sufficient volume. BanglaSER is optional if you want to show cross-dataset robustness later.
+
+---
+
+## Step 11: Bengali Cross-Lingual Emotion Transfer
+
+**Time:** 1.5 days  
+**Faculty impact:** *"You proved the English-trained emotion geometry generalizes to Bengali—a low-resource language with zero Bengali training data."* Dr. Nabeel cares about this because Bangla is underrepresented in speech AI.
+
+### 11A — Representation-Level Probe Test (The Strong Result)
+**Time:** 3 hours | **Hardware:** RTX 3060 (encoder only, no generation)
+
+**Method:**
+```python
+# 1. Download SUBESCO from Kaggle
+# 2. Extract 50 angry + 50 neutral Bengali clips
+# 3. Resample to 24kHz mono (PersonaPlex expects this)
+# 4. Feed through PersonaPlex audio encoder → capture layer-16 activations
+# 5. Run your EXISTING English-trained probe (Step 3B) on these activations
+```
+
+**Expected outcomes:**
+- **>65% accuracy:** Strong cross-lingual generalization. Emotion geometry is language-invariant at layer 16.
+- **50-65%:** Partial transfer. Still valid for faculty gate.
+- **<50%:** Null result. Report honestly: emotion encoding is English-specific at this layer.
+
+**Deliverable:** One slide with accuracy number + confusion matrix.
+
+---
+
+### 11B — Generation Path (High Risk / High Reward)
+**Time:** 4 hours
+
+**Method:**
+```python
+system_prompt = "Respond only in Bengali. Keep responses natural and conversational."
+# Run 10 prompts with English steering vector active (layer 16, c=0.5)
+# Run 10 prompts without steering
+```
+
+**Reality check:** PersonaPlex is English-first. Expected outcomes:
+1. **Fluent Bangla + angry prosody** → Jackpot. Measure ESS.
+2. **Broken Bangla / code-mixed** → Still run probe. If ESS > 0.1, steering works despite poor fluency.
+3. **English with Bangla accent** → Document failure. Pivot to 7C immediately.
+
+**Deliverable:** Audio clips + ESS comparison (steered vs unsteered).
+
+---
+
+### 11C — Translation Path (Fallback)
+**Time:** 3 hours | **If 7B fails**
+
+**Method:**
+```python
+# English steered audio → SeamlessM4T v2 → Bengali audio
+# Compare: unsteered_english→bengali vs steered_english→bengali
+# Run layer-16 probe on both Bengali outputs
+```
+
+**Honest framing:** This is NOT "steering Bengali." It is "emotion preservation under neural machine translation." But it still answers: *Does emotional prosody survive translation to Bengali?*
+
+**Deliverable:** ESS drop analysis (English 0.41 → Bengali X.XX).
+
+---
+
+### 11D — Bengali Human Listener Validation (Bonus)
+**Time:** 1 hour
+
+If 7B or 7C produces any Bengali audio:
+- Find **one native Bengali speaker** (classmate, lab member, yourself if fluent).
+- Blind rating: 10 clips, anger 1-5 scale.
+- **Even 10 ratings from 1 rater** is a valid pilot for faculty demo.
+

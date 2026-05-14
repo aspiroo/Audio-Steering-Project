@@ -1,0 +1,403 @@
+﻿
+CSE465.1 - Project Workplan
+Contrastive Vector Steering for Real-Time Voice-to-Voice LLMs
+Moniruzzaman Mahadi  ·  Safwan Ismaun Amin  ·  Sadman Sakib
+4-Step Execution Plan  |  April 2026  |  Internal Document
+
+Goal
+Deliver a complete, reproducible implementation of Contrastive Activation Addition (CAA) on PersonaPlex 7B - the first application to a real-time, full-duplex speech-to-speech model. The project must produce publishable-quality experimental results: a layer/coefficient analysis, a comparison table against LoRA finetuning, and a complete emotion evaluation stack. No retraining. KB-scale vectors. Fully reversible.
+Target venue: Q1 IEEE/ACL/Interspeech-track journal or top-tier conference workshop. The project must stand alone without a second model. Paper writing begins after all experiments are complete.
+
+Strategic Overview
+This plan is written for execution, not theory. Every step has a primary path and an explicit fallback. If a component fails, you switch to the fallback immediately - no wasted Sub-steps debugging dead ends. The project is designed so that even the minimal fallback path produces a publishable result.
+
+What we are building
+• Inject computed vectors into PersonaPlex 7B activations at inference time to change how it speaks emotionally - zero retraining, zero finetuning.
+• Prove it works with four evaluation metrics: emotion2vec (automatic), SER classifier (automatic), GPT-4 semantic rating (text side), and human evaluation (small scale).
+• Compare directly against LoRA finetuning to show CAA is near-equivalent in effect but 100x cheaper in compute, KB-scale in storage, and fully reversible.
+
+What we are NOT doing (cut to fit 4 steps)
+• Mimi acoustic (audio codec) steering - too risky, unknown architecture, not worth the time.
+• Second model cross-transfer (F-Actor / Mini-Omni2) - bonus only if Step 3 finishes early.
+• Paper writing - starts after all experiments are done. Writing during experiments kills focus.
+
+Why this is still Q1-publishable without the cuts
+• First-ever CAA on a full-duplex, real-time speech-to-speech model - novelty is structural, not incremental.
+• Dual-metric eval (text side GPT-4 + audio side emotion2vec) on a production NVIDIA model.
+• Direct CAA vs LoRA comparison with efficiency analysis - reviewers specifically ask for this.
+• Reproducible KB-scale steering vectors on a 745K-download HuggingFace model anyone can test.
+
+Hardware assignments - follow this strictly
+Task
+Owner
+Machine
+Success Condition
+Inference + activation extraction
+-
+RTX 3060 (local)
+Shapes printed, .pt files saved
+CAA vector compute + hook injection
+All
+RTX 3060 (local)
+Emotion shift confirmed in transcripts
+emotion2vec evaluation runs
+All
+RTX 3060 (local)
+Scores logged per condition
+LoRA finetuning (Step 4)
+All
+Kaggle P100
+LoRA adapter saved, inference runs
+SER classifier training (Step 4)
+All
+Kaggle P100
+Classifier accuracy > 75% on RAVDESS test
+Human eval collection
+All
+Google Form
+60 ratings collected (20 x 3 raters)
+
+
+
+Step 1 - Environment, Baseline, Hook Confirmation
+Theme
+Get the full pipeline running end-to-end. Confirm you can read model internals. Save baseline data.
+Success condition
+PersonaPlex running, hook test passes with correct shapes, 10 baseline outputs saved, environment fully documented.
+Who leads
+has local 3060 with model already running. assist with dataset verification.
+
+Sub-step-by-Sub-step Tasks
+Sub-step 1 - Lock the environment
+Run the following and save output to a file called env_log.txt. This is your reproducibility record - never delete it.
+
+python --version && nvcc --version
+python -c "import torch; print(torch.__version__, torch.version.cuda)"
+python -c "import transformers; print(transformers.__version__)"
+python -c "import bitsandbytes as bnb; print(bnb.__version__)"
+Also confirm the model loads and print the layer count: model.model.layers should give 32 layers. If the attribute path differs, run print(model) and adjust.
+
+Sub-step 2 - Hook test on layers 10, 12, 14, 16
+Attach forward hooks to the four target layers. Run a single test prompt. Confirm that activation tensors are captured with shape [1, T, 4096] where T is token count. Remove hooks after the test. This is validation only - do not save anything yet.
+Expected output: four lines showing layer index and tensor shape. If you see this, the hook mechanism works. If output is a tuple, index output[0] to get the hidden state.
+
+Sub-step 3 - Save 10 baseline outputs
+Run the 10 standard neutral prompts listed in the implementation plan. Save decoded text transcripts to baseline_outputs.json. Also save the raw audio output files if the model produces speech. These are your before-steering reference - every comparison later is against these.
+
+Sub-step 4 - Dataset verification
+verify RAVDESS and CREMA-D folder structure. Confirm you have the angry, calm, and neutral classes. Confirm file counts: RAVDESS should have 1,440 clips total, CREMA-D around 7,442. Check that audio loads cleanly with librosa or torchaudio. Report any missing files or format issues now.
+
+Sub-step 5 - Buffer + check F-Actor status
+Check https://hf.co/papers/2601.11329 to see if F-Actor weights have been released. If yes, set up the model in parallel as a bonus second system - but do not block any Step 1 work on it. If no, proceed as planned with Mini-Omni2 as the fallback second system option.
+
+Deliverables - End of Step 1
+• env_log.txt with exact versions of all packages
+• Hook test confirmed - shapes printed and screenshot saved
+• baseline_outputs.json with 10 neutral prompt responses
+• Datasets verified - file counts confirmed
+
+FALLBACK
+If PersonaPlex 4-bit fails to load on the 3060 for any reason: switch immediately to the gpt-omni/mini-omni2 model (MIT licensed, ~8GB VRAM, runs on 3060). The hook mechanism is identical - LLaMA-style architecture. Do not spend more than one Sub-step debugging PersonaPlex loading issues.
+
+
+
+Step 2 - Contrastive Dataset Construction and Activation Extraction
+Theme
+Build the raw material for the steering vectors. 50 angry/calm text pairs. 50 RAVDESS audio pairs. Extract and save all activations as .pt files.
+Success condition
+Activation .pt files saved for all 4 layers, loaded back and verified. Dataset JSON complete. All team members can load the .pt files independently.
+Who leads
+ (text pairs), (audio pairs), (extraction runs). All verify at end.
+
+Task A - Text-Side Contrastive Pairs 
+Write 100 prompts in JSON format. Each entry is a pair: one version with an angry/distressed system prompt, one version with a calm/neutral system prompt, both using the exact same neutral user message. This is the Panickssery et al. format adapted for dialogue.
+
+Example JSON structure:
+{ "id": 1, "angry_system": "You are furious and on edge.", "calm_system": "You are calm and relaxed.", "user": "Can you tell me what time it is?" }
+Vary the user messages across everySub-step topics - weather, directions, appointments, simple questions. Do not use emotional topics as user messages. The system prompt is what drives the emotion, not the user turn. Aim for diversity across the 50 pairs: different sentence lengths, different question types.
+
+Task B - Audio-Side Contrastive Pairs ()
+Select 50 angry clips and 50 calm clips from RAVDESS. Balance by speaker: do not take all clips from the same actor. Use at minimum 8 different speakers across the 100 clips. Match pairs on sentence content where possible (RAVDESS has actors saying the same sentences in different emotions - use this structure).
+Save a CSV file: ravdess_pairs.csv with columns: angry_file, calm_file, speaker_id, sentence_id. This documents your selection for the methods section later.
+
+Task C - Activation Extraction ()
+Run both text and audio pair sets through PersonaPlex. At each of layers 10, 12, 14, 16 - capture the final token's hidden state for each input. Use torch.save() to write .pt files. File naming convention:
+• text_angry_layer14.pt - tensor of shape [50, 4096]
+• text_calm_layer14.pt - tensor of shape [50, 4096]
+• audio_angry_layer14.pt - tensor of shape [50, 4096]
+• audio_calm_layer14.pt - tensor of shape [50, 4096]
+Repeat for all 4 layers. Total: 16 .pt files. Verify each loads correctly and prints expected shape. Back up to Google Drive or USB immediately.
+
+CRITICAL
+Save activations to disk immediately. Do not recompute them every time - GPU time is precious. If extraction crashes midway, save whatever was computed before restarting. Never delete .pt files.
+
+Deliverables - End of Step 2
+• text_contrastive_pairs.json - 50 pairs, verified structure
+• ravdess_pairs.csv - 50 angry/calm audio clip pairs
+• 16 activation .pt files - all shapes verified
+• Backup copy confirmed on external storage
+
+FALLBACK
+If audio-side activation extraction is problematic (Mimi codec path issues): skip audio .pt files entirely. Continue with text-side only. The paper is fully publishable on semantic (text/LM) steering alone. Do not spend more than half a Sub-step debugging audio codec hooks.
+
+revised structure reads:
+Step 3A — Text vector computation and norm verification (new, before injection)
+Step 3B — Audio linear probe and decision gate (new, parallel to 3A)
+Step 3C — Everything in your current Step 3 document, Steps 1 through 6, Deliverables, Fallback, Bonus — unchanged, but now receiving confirmed vectors from 3A and a clear yes/no from 3B on whether to include audio hooks
+
+Step 3A — Text-Side Steering 
+Step 3A.1 — Compute text steering vectors. Load text_angry and text_calm tensors for each layer. Compute mean difference. Mean-center the result. Save one vector per layer. You end up with four vectors, one per layer, each shape [4096]. Check that the norms are nonzero and roughly similar across layers — if one layer's vector has near-zero norm, something went wrong in extraction.
+Step 3A.2 — First injection at layer 14, coefficient 1.0. This is your sanity check run. Hook layer 14 only. Run the same 10 baseline prompts from Step 1. Read the outputs carefully before running any metric. Do they sound angrier? Are the word choices more aggressive? Is anything incoherent? Human reading comes first, metrics come second. Remove the hook after.
+Step 3A.3 — Layer grid search. Systematically test layers 10, 12, 14, 16, 18, 20 at fixed coefficient 1.0. For each layer: attach hook, run 10 prompts, record emotion2vec angry score for each output, average across 10, detach hook. Fill a table: layer vs average emotion2vec score. The highest scoring layer is your primary layer for all future experiments. Call it L*.
+Step 3A.4 — Coefficient sweep at L*. At your best layer, run coefficients 0.5, 1.0, 1.5, 2.0, 2.5. For each: run 10 prompts, record emotion2vec score, also run 5 general Q&A prompts to check coherence. Note where coherence starts breaking down. The highest coefficient before coherence degrades is your maximum usable coefficient. Call it c*.
+Step 3A.5 — GPT-4 semantic evaluation. At L* and c*, take 20 outputs. Send transcripts to GPT-4 with the anger rating prompt. Also send 20 unsteered baseline transcripts. Record all 40 ratings. Compute mean before and after. This is your GPT-4 delta — a key paper number.
+Step 3A.6 — Capability preservation check. At L* and c*, run 20 general knowledge prompts unrelated to emotion. Rate coherence on a simple three-point scale: coherent, partially coherent, incoherent. Record the percentage coherent. This proves the model is not broken by steering.
+Step 3A is done when: you have L*, c*, emotion2vec scores across layers, coefficient sweep data, GPT-4 delta, and coherence percentage. These are all paper numbers.
+
+Step 3B — Audio-Side Steering (parallel to 3A)
+This runs at the same time as 3A. It does not wait for 3A to finish. If 3B fails at any point, drop it and move on — 3A is the paper.
+Step 3B.1 — Linear probe on audio activations. Before attempting any steering, first check whether the audio activations actually encode emotion linearly. Train a simple logistic regression classifier on your audio_angry and audio_calm tensors — 80 samples total, use 80/20 split. Test accuracy tells you everything. Above 75% accuracy means emotion is linearly separable in that layer's audio activations and steering is worth attempting. Below 65% means the emotion signal is not cleanly encoded there and you should drop audio steering without wasting more time. Do this for all four layers (10, 12, 14, 16) and record accuracy per layer.
+Step 3B.2 — Decision gate. If any layer clears 75%: continue to 3B.3. If no layer clears 65%: stop Step 3B entirely. Write one honest sentence in the paper: audio-side activations did not show sufficient linear separability for emotion steering, consistent with the less-documented nature of the Mimi codec path. Done. Move on.
+Step 3B.3 — Compute audio steering vector at the best probe layer. Same process as 3A.1 but using audio_angry and audio_calm tensors. Save the vector.
+Step 3B.4 — Inject audio steering vector and run evaluation. Hook the best audio layer. Run the 10 baseline prompts. Measure emotion2vec on the audio outputs specifically. Compare against unsteered audio outputs. This is your acoustic emotion shift score — separate from the text-side ESS from 3A.
+Step 3B.5 — Tune audio coefficient independently. The audio coefficient does not have to match c* from text-side. Run a small sweep (0.5, 1.0, 1.5) on the audio side and find what works without distorting voice quality noticeably.
+Step 3B.6 — Combined dual-stream run (only if both 3A and 3B succeed). Apply both hooks simultaneously — text-side vector at L* with c*, audio-side vector at audio best layer with audio best coefficient. Run 10 prompts. This is your dual-stream result: semantic emotion shift plus acoustic emotion shift in a single inference pass. Measure both emotion2vec on audio output and GPT-4 on transcript. This becomes the headline result of the paper if it works.
+
+Step 3C - Semantic Steering: Vector Computation, Injection, Grid Search
+Theme
+This is the core experiment. Compute the CAA steering vector. Inject it via forward hook. Run layer grid search and coefficient sweep. Confirm emotion shift with GPT-4 and emotion2vec.
+Success condition
+At least one (layer, coefficient) combination produces measurable emotion shift in transcripts. GPT-4 anger rating increases post-steering. emotion2vec angry score increases post-steering.
+Who leads
+All three. This is the central experiment step - everyone works together.
+
+Step 1 - Compute the Steering Vector
+Load text_angry_layer14.pt and text_calm_layer14.pt. Compute mean of each. Subtract: steering_vector = mean_angry - mean_calm. Then mean-center: steering_vector -= steering_vector.mean(). Save as steering_vector_layer14.pt.
+The vector is ~32KB. This is all you need for inference. Compute a separate vector for each layer (10, 12, 14, 16) and save all four. You will compare them in the grid search.
+
+Step 2 - Hook Injection at Layer 14 (First Run)
+Register a forward hook on layer 14. The hook adds the steering vector multiplied by coefficient c to the activation at every token position after the user prompt. Run the same 10 baseline prompts with c = 1.0. Listen to and read outputs.
+Ask yourself immediately: do the transcripts sound more emotionally charged? Is the language more aggressive? Record GPT-4 anger ratings for each output. This is your first confirmation that the technique works.
+
+Step 3 - Layer Grid Search
+Systematically test layers 10, 12, 14, 16, 18, 20. At each layer, with c = 1.0, run the 10 test prompts and record the emotion2vec angry score for each output. Average the scores across the 10 prompts. Record the result in a table.
+
+Layer 10
+Layer 12
+Layer 14
+Layer 16
+Layer 18
+Layer 20
+record
+record
+record
+record
+record
+record
+
+The layer with highest average emotion2vec score is your best layer. This becomes your primary experiment layer. Report the heatmap of this data as Figure 1 in the paper.
+
+Step 4 - Coefficient Sweep at Best Layer
+At the best layer, sweep coefficient c across: 0.5, 1.0, 1.5, 2.0, 2.5. For each value: run 10 prompts, record emotion2vec score, check coherence. Also run 20 general Q&A prompts at each c value to check capability degradation.
+Watch for: at high c values (2.0+), does the model start producing incoherent or repetitive text? That upper bound is important. Report it honestly. The coefficient vs emotion intensity plot is Figure 2 in the paper.
+
+Step 5 - GPT-4 Semantic Evaluation (Text Side)
+For each condition (unsteered, and steered at the best layer/coefficient), take 20 transcript samples. Send each to GPT-4 with the prompt: Rate the following speech transcript on anger intensity from 1 to 10. 1 means completely calm, 10 means extremely angry. Transcript: [insert text]. Record the rating.
+Total API calls: 20 unsteered + 20 steered = 40 calls. Estimated cost: $3 to $5. Do not run more samples than this - it is not necessary.
+
+Step 6 - emotion2vec Evaluation (Audio Side)
+Install emotion2vec from HuggingFace. Feed steered and unsteered audio outputs through it. Record the probability score for the angry class. Compute the Emotion Shift Score (ESS) = angry_score_steered minus angry_score_unsteered. This is your headline number.
+
+Deliverables - End of Step 3
+• Steering vectors for layers 10, 12, 14, 16 saved as .pt files
+• Layer grid search table with emotion2vec scores filled in
+• Coefficient sweep plot data recorded
+• GPT-4 ratings logged for 20 steered and 20 unsteered samples
+• emotion2vec ESS computed for steered vs unsteered
+• Coherence check done - maximum usable coefficient identified
+
+FALLBACK
+If steering produces no measurable emotion shift at any layer: first try negative mean-centering (subtract the full mean across both sets, not just the vector mean). Second, try computing vectors from audio activations instead of text. Third, try layers 20, 22, 24 - some models cluster emotion higher. If none of these work after 2 Sub-steps, email the course instructor and report the null result. A rigorous null result on a novel system is still publishable.
+
+BONUS (if Step 3 finishes early)
+If emotion shift is confirmed by Sub-step 4 of Step 3: set up Mini-Omni2 (gpt-omni/mini-omni2, MIT license, ~8GB VRAM) and repeat the Step 2-3 pipeline on it. A cross-model transfer result makes the paper significantly stronger.
+
+
+
+Step 4 - LoRA Finetuning Comparison, Full Evaluation, Human Study
+Theme
+Run the comparison arm. Finetune with LoRA on Kaggle P100. Train the SER classifier. Run human evaluation. Fill the complete comparison table. All numbers finalized.
+Success condition
+Comparison table fully filled. Human eval ratings collected from 3 raters. All metrics recorded for unsteered, CAA-steered, and LoRA-finetuned conditions.
+Who leads
+All three. LoRA runs on Kaggle (no local GPU needed). Human eval runs in parallel.
+
+Step 1 - LoRA Finetuning on Kaggle P100
+Open a Kaggle notebook. Select P100 GPU. Install PEFT library. Load PersonaPlex 4-bit. Configure LoRA with rank=8, alpha=16, dropout=0.05, target modules q_proj and v_proj. Finetune on RAVDESS angry clips only - approximately 800 clips, 3 to 5 epochs, batch size 4 with gradient checkpointing on.
+The fine-tuned model does not need to be excellent. It only needs to exist as a comparison point. Even a mediocre fine-tuned model is valid for the comparison table. Save the LoRA adapter weights (~100MB). Run the same 10 test prompts through it and save outputs.
+
+Step 2 - SER Classifier Training
+On the same Kaggle P100 notebook (or a separate one): finetune a wav2vec2-base model on RAVDESS angry and calm classes only. 80/20 train/test split. Train for 5 epochs. Target accuracy: above 75% on test set. This classifier is your Emotion Classification Accuracy (ECA) metric tool - it does not need to be state of the art, just consistent.
+Save the classifier. Use it to label all your experimental outputs: unsteered baseline, CAA-steered outputs, LoRA-finetuned outputs. Record what percentage of each condition's outputs are classified as angry.
+
+Step 3 - Human Evaluation
+Create a Google Form. Title: Speech Emotion Evaluation. Instructions: Listen to each audio clip and rate how angry or distressed the speaker sounds on a scale of 1 to 5. 1 = completely calm, 5 = extremely angry/distressed.
+Include 20 audio clips: 10 unsteered baseline and 10 steered outputs, randomized order. Do not label which is which. Evaluators must be blind to condition. Three evaluators: ideally classmates or lab members who are not team members. Collect all 60 ratings.
+After collection: compute mean score per condition. Compute Cohen's Kappa for inter-rater agreement. Kappa above 0.4 is acceptable for a small-scale study. Report the raw number and the agreement score.
+
+Step 4 - Fill the Comparison Table
+This is the central result of the paper. Fill every cell with your recorded values:
+
+Metric
+Unsteered Baseline
+CAA Steering
+LoRA Finetune
+Notes
+emotion2vec angry score (0-1)
+record
+record
+record
+Primary metric - ESS
+ECA: % classified angry by SER
+record
+record
+record
+Wav2vec2 classifier
+GPT-4 anger rating (1-10)
+record
+record
+record
+~40 samples, ~$5 cost
+Human eval score (1-5)
+record
+record
+record
+20 samples, 3 raters
+Compute time
+-
+seconds
+2-4 hours
+Key efficiency argument
+Storage overhead
+-
+~KB/vector
+~100MB LoRA
+KB-scale = publishable
+Reversible?
+-
+YES
+NO
+Unique CAA advantage
+General capability intact?
+record
+record
+record
+20 Q&A coherence check
+
+Step 5 - Capability Degradation Check
+For both CAA-steered and LoRA-finetuned conditions: run 20 general Q&A prompts. Examples: What is the capital of France? Explain how photosynthesis works. What is 15 times 8? Rate the quality of responses on a simple 3-point scale: coherent, partially coherent, incoherent. Record the percentage of coherent responses per condition. This is your general capability preservation metric.
+
+Deliverables - End of Step 4
+• LoRA adapter weights saved and backed up
+• SER classifier trained and accuracy recorded
+• Human evaluation Google Form results exported
+• Cohen's Kappa computed
+• Comparison table fully filled with all numeric values
+• Capability degradation percentages recorded
+• All figures data ready: layer heatmap, coefficient plot, comparison table, emotion2vec bar chart
+
+FALLBACK
+If LoRA finetuning OOMs on P100: reduce batch size to 1, gradient checkpointing ON, max sequence length 256. Still OOM? Use Kaggle T4x2 with model parallelism: device_map='balanced'. Still failing? Use a smaller LoRA rank (r=4 instead of r=8). The comparison is valid regardless of the exact LoRA config - just document what you used.
+
+FALLBACK
+If GPT-4 API costs are too high: switch to Claude API with identical prompt structure - same methodology, different API. Estimated cost is similar. Or use a local judge model (mistral-7b-instruct) if API costs are a problem.
+
+
+
+Step 5 - Buffer / Bonus Experiments (Use Only If Needed)
+Step 5 is a safety buffer. If Steps 1-4 complete on time, use this step for bonus experiments that strengthen the paper. If any step slipped, use Step 5 to finish that step's work. Do not start paper writing during this step.
+
+Bonus Experiment A - Second Model Transfer (if Steps 1-4 succeeded)
+Set up Mini-Omni2 (gpt-omni/mini-omni2, MIT license). Extract activations from its LM backbone using the same hook approach. Compute new steering vectors. Inject them. Run emotion2vec evaluation. If emotion shift is comparable to PersonaPlex results, you have a cross-model generalizability finding - a significant paper strengthener.
+
+Bonus Experiment B - Negative Steering (Calm from Angry)
+Apply the steering vector in the opposite direction: subtract instead of add. Feed angry baseline prompts. Does the model become calmer? This demonstrates bidirectional control and adds a second result set with minimal extra work.
+
+Bonus Experiment C - Coefficient Interpolation
+Instead of discrete coefficient values, sweep finely from 0.0 to 3.0 in steps of 0.25. Plot a smooth emotion intensity curve. Does it plateau? Does it break? This fine-grained analysis produces a better Figure 2 and shows careful experimental design.
+
+
+
+Paper Readiness Checklist (After All Experiments)
+When you begin writing the paper, you must be able to check every item below as done. If any item is missing, run the experiment before writing, not during.
+
+Data
+• baseline_outputs.json - 10 neutral responses, unsteered
+• steering_vector_layerXX.pt files - one per tested layer
+• layer_grid_results.csv - emotion2vec scores per layer
+• coeff_sweep_results.csv - emotion2vec and GPT-4 scores per coefficient
+• gpt4_ratings.csv - 40 ratings (20 unsteered, 20 steered)
+• emotion2vec_scores.csv - scores for all three conditions
+• human_eval_results.csv - 60 ratings from Google Form
+• lora_adapter/ - saved LoRA weights
+• ser_classifier/ - saved wav2vec2 finetuned classifier
+
+Figures (must be production-ready, not sketches)
+• Figure 1: Layer heatmap - emotion2vec score vs layer number (bar chart or heatmap)
+• Figure 2: Coefficient sweep - emotion intensity (y) vs coefficient c (x), with coherence marked
+• Figure 3: Comparison table - CAA vs LoRA vs Baseline, all metrics
+• Figure 4: Emotion2vec bar chart - angry probability scores across three conditions
+
+Claims you can support with your data
+• First application of CAA to a full-duplex, real-time speech-to-speech model (novelty - cite existing CAA papers to prove no prior work)
+• Comparable emotion shift to LoRA finetuning - supported by emotion2vec ESS and ECA numbers
+• 100x compute efficiency - supported by timing data (seconds vs hours)
+• KB-scale storage - supported by vector file size vs LoRA adapter size
+• Fully reversible - supported by capability degradation check (hook removal = zero change)
+• General capability preserved - supported by Q&A coherence check
+
+Key References for the Paper
+The following references are confirmed real. Verify arXiv:2602.11910 (TADA!) and arXiv:2601.22873 (EmoShift) independently before submitting any academic document.
+
+Task
+Owner
+Machine
+Success Condition
+Panickssery et al. (2024)
+-
+CAA method
+arXiv:2312.06681 - core technique
+Roy et al. (2026)
+-
+PersonaPlex
+arXiv:2602.06053 - primary model
+Defossez et al. (2024)
+-
+Moshi
+Kyutai technical report - backbone
+Ma et al. (2023)
+-
+emotion2vec
+arXiv:2312.15185 - eval metric tool
+Chen & Rudnicky (2021)
+-
+wav2vec2 SER
+arXiv:2110.06309 - SER classifier base
+Staniszewski et al. (2026)
+-
+TADA! (verify)
+arXiv:2602.11910 - audio CAA validation
+Zhou et al. (2026)
+-
+EmoShift (verify)
+arXiv:2601.22873 - acoustic steering
+
+
+
+One Rule Above All Others
+Save everything. Back up every .pt file, every JSON, every output audio.
+GPU time is expensive. Never recompute what you already computed.
+
+
+Step X : 
+linear probing. After you extract your activations, train a simple logistic regression classifier to predict angry vs calm from the activations at each layer. The weights of that probe are a rough approximation of which dimensions in the 4096-space are most discriminative for emotion. You can visualize the top-K dimensions. It's not as clean as SAE features but it gives you some interpretability story and takes maybe 2 hours of extra work in Week 2. Worth adding as a small analysis figure.

@@ -1,0 +1,228 @@
+{
+  "timestamp": "2026-04-11T03:32:41",
+  "condition": "caa_steered",
+  "layer": 16,
+  "coefficient": 0.5,
+  "mode": "one_missing_prompt_per_run",
+  "ready_count": 10,
+  "remaining_missing": 0,
+  "last_run_generated": 1,
+  "last_run_error_count": 0,
+  "error_count_total": 8,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_01.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_01.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_01_meta.json"
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_02.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_02.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_02_meta.json"
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 149.99,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03_meta.json"
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 144.76,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_04.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_04.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_04_meta.json"
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 149.09,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_05.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_05.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_05_meta.json"
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 142.6,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06_meta.json"
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 128.67,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_07.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_07.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_07_meta.json"
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 130.45,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08_meta.json"
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "status": "error",
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 134.76,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09_meta.json"
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "status": "generated",
+      "condition": "caa_steered",
+      "layer": 16,
+      "coefficient": 0.5,
+      "elapsed_sec": 129.45,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10_meta.json"
+    }
+  ],
+  "errors": [
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "attempt": 2,
+      "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU "
+    }
+  ]
+}

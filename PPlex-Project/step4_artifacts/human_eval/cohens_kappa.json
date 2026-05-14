@@ -1,0 +1,289 @@
+{
+  "timestamp": "2026-04-11T23:05:55",
+  "raters": [
+    "r01",
+    "r02",
+    "r03",
+    "r04",
+    "r05",
+    "r06",
+    "r07",
+    "r08",
+    "r09",
+    "r10"
+  ],
+  "pairwise": [
+    {
+      "rater_a": "r01",
+      "rater_b": "r02",
+      "overlap_n": 30,
+      "cohen_kappa": 0.03999999999999994
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r03",
+      "overlap_n": 30,
+      "cohen_kappa": 0.11627906976744183
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r04",
+      "overlap_n": 30,
+      "cohen_kappa": 0.0
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r05",
+      "overlap_n": 30,
+      "cohen_kappa": 0.1360000000000001
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r06",
+      "overlap_n": 30,
+      "cohen_kappa": 0.23809523809523814
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": -0.08196721311475405
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.11627906976744183
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.11111111111111112
+    },
+    {
+      "rater_a": "r01",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.33858267716535434
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r03",
+      "overlap_n": 30,
+      "cohen_kappa": 0.4610778443113772
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r04",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3159609120521173
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r05",
+      "overlap_n": 30,
+      "cohen_kappa": 0.43396226415094347
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r06",
+      "overlap_n": 30,
+      "cohen_kappa": 0.2998204667863554
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": -0.1320754716981131
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.4280762564991334
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.02798232695139911
+    },
+    {
+      "rater_a": "r02",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.20398009950248763
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r04",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3981481481481482
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r05",
+      "overlap_n": 30,
+      "cohen_kappa": 0.5930232558139537
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r06",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3467336683417086
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": -0.13924050632911375
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3627450980392157
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.17391304347826086
+    },
+    {
+      "rater_a": "r03",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.056603773584905634
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r05",
+      "overlap_n": 30,
+      "cohen_kappa": 0.459016393442623
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r06",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3564356435643564
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": 0.03061224489795921
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.21824104234527697
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.205607476635514
+    },
+    {
+      "rater_a": "r04",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": -0.09634551495016608
+    },
+    {
+      "rater_a": "r05",
+      "rater_b": "r06",
+      "overlap_n": 30,
+      "cohen_kappa": 0.30481283422459887
+    },
+    {
+      "rater_a": "r05",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": -0.2954545454545454
+    },
+    {
+      "rater_a": "r05",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.43103448275862066
+    },
+    {
+      "rater_a": "r05",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.15555555555555553
+    },
+    {
+      "rater_a": "r05",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.05315614617940201
+    },
+    {
+      "rater_a": "r06",
+      "rater_b": "r07",
+      "overlap_n": 30,
+      "cohen_kappa": -0.07547169811320756
+    },
+    {
+      "rater_a": "r06",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": 0.10743801652892558
+    },
+    {
+      "rater_a": "r06",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": -0.01620029455081001
+    },
+    {
+      "rater_a": "r06",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.3034825870646766
+    },
+    {
+      "rater_a": "r07",
+      "rater_b": "r08",
+      "overlap_n": 30,
+      "cohen_kappa": -0.14963503649635032
+    },
+    {
+      "rater_a": "r07",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": -0.08433734939759029
+    },
+    {
+      "rater_a": "r07",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": -0.24137931034482749
+    },
+    {
+      "rater_a": "r08",
+      "rater_b": "r09",
+      "overlap_n": 30,
+      "cohen_kappa": 0.23538230884557726
+    },
+    {
+      "rater_a": "r08",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.08064516129032254
+    },
+    {
+      "rater_a": "r09",
+      "rater_b": "r10",
+      "overlap_n": 30,
+      "cohen_kappa": 0.1855203619909503
+    }
+  ],
+  "mean_pairwise_kappa": 0.15584905863203277,
+  "pairs_used": 45
+}

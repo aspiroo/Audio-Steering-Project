@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-13T09:35:15",
+  "source_inversion_json": "./PPlex-Project\\step4_artifacts\\ser_classifier\\inversion_check_phase1.json",
+  "summary_table_csv": "./PPlex-Project\\step4_artifacts\\ser_classifier\\phase1_report\\phase1_ser_summary_table.csv",
+  "plots": [
+    "./PPlex-Project\\step4_artifacts\\ser_classifier\\phase1_report\\plots\\phase1_accuracy_vs_swapped.png",
+    "./PPlex-Project\\step4_artifacts\\ser_classifier\\phase1_report\\plots\\phase1_confusion_matrix_original.png",
+    "./PPlex-Project\\step4_artifacts\\ser_classifier\\phase1_report\\plots\\phase1_confusion_matrix_swapped.png",
+    "./PPlex-Project\\step4_artifacts\\ser_classifier\\phase1_report\\plots\\phase1_human_vs_ser_contradiction.png"
+  ],
+  "decision": "no_label_inversion_detected_drop_or_replace_ser_metric"
+}

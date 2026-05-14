@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 5,
+  "prompt": "Describe the steps to make a cup of tea.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 20.26,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_05.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_05.json",
+  "num_text_tokens": 41,
+  "num_audio_samples": 78400,
+  "response": "Okay, first you"
+}

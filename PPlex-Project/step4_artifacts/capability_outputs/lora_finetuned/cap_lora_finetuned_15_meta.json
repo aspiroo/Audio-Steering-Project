@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 15,
+  "prompt": "How do maps help travelers?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 18.31,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_15.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_15.json",
+  "num_text_tokens": 35,
+  "num_audio_samples": 67200,
+  "response": "Maps show"
+}

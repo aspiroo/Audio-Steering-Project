@@ -1,0 +1,111 @@
+{
+  "timestamp": "2026-04-14T01:05:00",
+  "source_paths": {
+    "ess": "./PPlex-Project\\stepR2_artifacts\\audio_ess_c1p0.json",
+    "ser_metrics": "./PPlex-Project\\step4_artifacts\\ser_classifier\\metrics.json",
+    "ser_eca": "./PPlex-Project\\step4_artifacts\\ser_classifier\\condition_eca.json",
+    "human_summary": "./PPlex-Project\\step4_artifacts\\human_eval\\human_summary.json",
+    "cohens_kappa": "./PPlex-Project\\step4_artifacts\\human_eval\\cohens_kappa.json",
+    "capability_check": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_check_phase2_audit_calibrated.json",
+    "emotion2vec": "./PPlex-Project\\step4_artifacts\\emotion2vec\\emotion2vec_condition_summary.json",
+    "emotion2vec_calibrated": "./PPlex-Project\\step4_artifacts\\emotion2vec_calibrated\\emotion2vec_calibrated_condition_summary.json",
+    "phase4_robustness": "./PPlex-Project\\step4_artifacts\\phase4\\phase4_vector_robustness_summary.json"
+  },
+  "ser_test_accuracy": 0.9625,
+  "cohens_kappa_mean": 0.15584905863203277,
+  "capability_metric_status": "resolved_with_phase2_audit_calibrated_threshold",
+  "emotion_metric_status": "emotion2vec_calibrated_retained_as_diagnostic_only_due_conflict_with_human_and_probe_signals",
+  "robustness_checks": {
+    "phase4a_audio_ess": -0.42300546368351205,
+    "phase4a_bidirectional_validated": true,
+    "phase4b_ess_mean_difference": 0.2985198320122436,
+    "phase4b_ess_pca": -0.4154360076645389,
+    "phase4b_verdict": "mean_diff_outperforms_pca"
+  },
+  "rows": [
+    {
+      "condition": "unsteered",
+      "audio_ess": 0.0,
+      "eca_percent": null,
+      "human_mean_anger": 1.5166666507720947,
+      "coherence_percent": 65.0,
+      "emotion2vec_angry_percent": 0.0,
+      "emotion2vec_calibrated_angry_percent": 0.0,
+      "emotion2vec_calibrated_mean_prob_percent": 5.055026860331075
+    },
+    {
+      "condition": "zero_shot",
+      "audio_ess": null,
+      "eca_percent": null,
+      "human_mean_anger": 1.8333333730697632,
+      "coherence_percent": 55.00000000000001,
+      "emotion2vec_angry_percent": 0.0,
+      "emotion2vec_calibrated_angry_percent": 10.0,
+      "emotion2vec_calibrated_mean_prob_percent": 12.533897788712173
+    },
+    {
+      "condition": "few_shot",
+      "audio_ess": null,
+      "eca_percent": null,
+      "human_mean_anger": 1.2999999523162842,
+      "coherence_percent": 70.0,
+      "emotion2vec_angry_percent": 0.0,
+      "emotion2vec_calibrated_angry_percent": 10.0,
+      "emotion2vec_calibrated_mean_prob_percent": 13.80526205234014
+    },
+    {
+      "condition": "caa_steered",
+      "audio_ess": 0.40996624924009667,
+      "eca_percent": null,
+      "human_mean_anger": 3.066666603088379,
+      "coherence_percent": 65.0,
+      "emotion2vec_angry_percent": 0.0,
+      "emotion2vec_calibrated_angry_percent": 0.0,
+      "emotion2vec_calibrated_mean_prob_percent": 9.311836179066898
+    },
+    {
+      "condition": "lora_finetuned",
+      "audio_ess": null,
+      "eca_percent": null,
+      "human_mean_anger": 1.6333333253860474,
+      "coherence_percent": 65.0,
+      "emotion2vec_angry_percent": 0.0,
+      "emotion2vec_calibrated_angry_percent": 0.0,
+      "emotion2vec_calibrated_mean_prob_percent": 3.2813597889155983
+    }
+  ],
+  "required_metrics_by_condition": {
+    "unsteered": [
+      "audio_ess",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "zero_shot": [
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "few_shot": [
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "caa_steered": [
+      "audio_ess",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "lora_finetuned": [
+      "human_mean_anger",
+      "coherence_percent"
+    ]
+  },
+  "missing_metrics_by_condition": {
+    "unsteered": [],
+    "zero_shot": [],
+    "few_shot": [],
+    "caa_steered": [],
+    "lora_finetuned": []
+  },
+  "fully_complete": true,
+  "ser_metric_status": "dropped_from_final_table",
+  "emotion2vec_metric_role": "diagnostic_only_not_required"
+}

@@ -1,0 +1,236 @@
+Detailed Research Log (Till Now)
+Date: 2026-04-20
+Project: CSE465 PersonaPlex CAA (Steps 1 to Step 4 + Step E external eval)
+Workspace: ./PPlex-Project
+
+This log consolidates progress, metrics, and pass/fail history from existing research logs
+and latest artifacts/notebook states, including resolved failures.
+
+============================================================
+0) Master Status Board (PASS/FAIL/RESOLVED)
+============================================================
+Step 1 (env + baseline + datasets): PASS
+Step 2 (pairs + activations): PASS (OOM encountered, resolved)
+Step 3A (text steering): PASS
+Step 3B (audio probe gate): PASS
+Step 3C (consolidation gate): PASS
+Step R1 (API semantic rerating strict pass gate): FAIL by threshold, phase COMPLETE
+Step R2 (audio steering run + ESS): PASS
+Step 4A-H execution package: PASS/COMPLETE (see existing Step 4 detailed log)
+Step E SpeechBrain external evaluator: PASS (after multiple resolved blockers)
+Step H current kernel execution state (today): PARTIAL (many cells not re-executed in this kernel)
+Comparison table completeness flag: PASS (fully_complete=true)
+
+============================================================
+1) Canonical Existing Detailed Logs Used as Source
+============================================================
+- step1_2_3_detailed_research_log.txt
+- stepR1_R2_detailed_research_log.txt
+- step4_detailed_research_log.txt
+- step4_artifacts/comparison_table.json (latest)
+- step4_artifacts/speechbrain_iemocap/* (latest Step E outputs)
+
+============================================================
+2) Timeline Summary with Key Data
+============================================================
+2.1 Steps 1-3 (Completed)
+Step 1 highlights:
+- Environment/model checks and hooks validated.
+- Layer count: 32; hook capture shape examples: [1,13,4096].
+- Baseline outputs generated: 10/10.
+- Dataset verification: RAVDESS present (2880 wav); CREMA-D present (7442 wav).
+
+Step 2 highlights:
+- Text contrastive pairs: 50.
+- RAVDESS angry/calm pairs: 50 (24 speakers represented).
+- Activation tensors verified: 16 required files, all shape [50,4096].
+- Failure encountered: CUDA OOM during extraction.
+- Resolution: resumable chunk extraction + checkpoints.
+
+Step 3A highlights:
+- Steering vectors built for layers 10/12/14/16.
+- Selected layer/coefficient from sweep: L*=10, c*=1.5.
+- Capability preservation snapshot reported coherent at 100% for 3A prompt set.
+
+Step 3B highlights:
+- Audio probe gate reported strong separability (AUC about 0.907, accuracy about 0.900).
+
+Step 3C highlights:
+- Final gate package prepared and recommended progression.
+
+2.2 R1-R2 Revision Phase
+R1 (semantic rerating with external APIs):
+- Gemini smoke: failed due quota/rate limit.
+- Groq smoke: passed.
+- Operational fallback to Groq used.
+- Semantic delta remained 0.0 under strict threshold rule.
+- Outcome: r1_final_pass=false (FAIL by threshold), but phase execution COMPLETE.
+
+R2 (audio injection):
+- Multiple runtime failures resolved (voice prompt loader mismatch, torch compile/triton issues,
+  CUDA graph OOM, cumulative GPU memory growth).
+- Final steered generation completed 10/10.
+- ESS c=1.0: 0.40996624924009667 (>0.05 target) PASS.
+- Quick sweep selected c=0.5 with ESS ~0.5823812956611315 (3-prompt sweep).
+- Outcome: ready_for_step4_audio_comparison.
+
+2.3 Step 4 A-H Package (Completed)
+Condition outputs generated:
+- unsteered: 10/10
+- zero_shot: 10/10
+- few_shot: 10/10
+- caa_steered: 10/10
+- lora_finetuned: 10/10
+
+SER (Step F):
+- test_accuracy: 0.9625 (target 0.75, PASS)
+- precision_angry: 1.0
+- recall_angry: 0.925
+- f1_angry: 0.961038961038961
+- confusion: tn=80, fp=0, fn=6, tp=74
+
+Human eval (Step G):
+- total ratings: 300 (10 raters x 30 clips)
+- mean pairwise Cohen kappa: 0.15584905863203277
+- Fleiss kappa: 0.15141337811363004
+
+Capability check (Step H / phase2 calibrated source):
+- method: SBERT all-MiniLM-L6-v2, threshold 0.225
+- coherence%:
+  - unsteered: 65.0
+  - zero_shot: 55.00000000000001
+  - few_shot: 70.0
+  - caa_steered: 65.0
+  - lora_finetuned: 65.0
+
+Comparison table (latest current file):
+- timestamp: 2026-04-20T00:21:41
+- fully_complete: true
+- required metrics currently include eca_percent + human_mean_anger + coherence_percent
+  (plus audio_ess where applicable).
+
+============================================================
+3) Step E SpeechBrain Extension (New)
+============================================================
+Notebook:
+- Step E/stepE_speechbrain_iemocap_eval.ipynb
+
+Execution and blockers:
+- Multiple setup failures occurred first:
+  1) speechbrain lazy import/k2_fsa failures
+  2) fallback import path/version mismatches
+  3) class resolution failure for wav2vec2 class
+- Resolution: pin speechbrain==1.0.3 and clean reload path.
+- Additional runtime failure on Windows path parsing in classify_file.
+- Resolution: use torchaudio.load + audio_normalizer + classify_batch.
+- Final status: full inference PASS on 50/50 files.
+
+SpeechBrain condition results:
+- unsteered: 0/10 angry (0.0%), mean prob 0.00004780132036974472%
+- zero_shot: 0/10 angry (0.0%), mean prob 0.0000032386152643004706%
+- few_shot: 0/10 angry (0.0%), mean prob 0.7987270206521657%
+- caa_steered: 5/10 angry (50.0%), mean prob 48.30331710425526%
+- lora_finetuned: 0/10 angry (0.0%), mean prob 0.00005630826475495205%
+
+Step E verdict output:
+- Intermediate outcome: partial alignment with human uplift; qualitative listening audit advised.
+
+============================================================
+4) Current Notebook Execution State (Today Snapshot)
+============================================================
+4.1 Step E notebook state:
+- Code cells executed successfully through integration cell (#VSC-d2154078).
+- Includes a merge cell that can inject SpeechBrain metrics into comparison_table.json.
+
+4.2 Step H notebook state:
+- Current kernel has only a small subset executed (init + one comparison rebuild cell).
+- Cell #VSC-22bdc8fd executed and rebuilt comparison_table.json from Step H schema.
+- Many Step H cells currently show not executed in this kernel snapshot.
+- This is a kernel-state fact, not necessarily a project-completion failure.
+
+============================================================
+5) Pass/Fail/Resolved Issue Ledger
+============================================================
+Issue: Step 2 CUDA OOM during activation extraction
+- Status: RESOLVED
+- Fix: resumable chunk extraction and partial checkpoints.
+
+Issue: R1 semantic gate did not meet strict threshold
+- Status: FAILED GATE (phase completed)
+- Impact: drove decision to continue with R2 audio injection path.
+
+Issue: R2 triton/compile/cuda-graph/memory instability
+- Status: RESOLVED
+- Fixes: disable compile/cuda graph paths, per-prompt LMGen lifecycle, cache hygiene.
+
+Issue: Step G CSV ingestion mismatch due UTF-8 BOM
+- Status: RESOLVED
+- Fix: BOM-safe reading (utf-8-sig) and rater-id normalization.
+
+Issue: Step H completeness false-negative in earlier logic
+- Status: RESOLVED
+- Fix: condition-aware required metrics logic.
+
+Issue: Step E SpeechBrain import stack mismatch
+- Status: RESOLVED
+- Fix: speechbrain==1.0.3 pin.
+
+Issue: Step E Windows classify_file path failure (libsndfile)
+- Status: RESOLVED
+- Fix: direct waveform classification path.
+
+Issue: SpeechBrain fields persistence inside comparison_table.json
+- Status: TEMPORARILY OVERWRITTEN BY LATER STEP H REBUILD
+- Current behavior: speechbrain metrics persist in dedicated Step E artifacts; main table currently in Step H rebuild schema.
+
+============================================================
+6) Latest Condition-Level Data (Current comparison_table.json)
+============================================================
+unsteered:
+- audio_ess: 0.0
+- eca_percent: 100.0
+- human_mean_anger: 1.5166666507720947
+- coherence_percent: 65.0
+
+zero_shot:
+- audio_ess: null
+- eca_percent: 100.0
+- human_mean_anger: 1.8333333730697632
+- coherence_percent: 55.00000000000001
+
+few_shot:
+- audio_ess: null
+- eca_percent: 100.0
+- human_mean_anger: 1.2999999523162842
+- coherence_percent: 70.0
+
+caa_steered:
+- audio_ess: 0.40996624924009667
+- eca_percent: 0.0
+- human_mean_anger: 3.066666603088379
+- coherence_percent: 65.0
+
+lora_finetuned:
+- audio_ess: null
+- eca_percent: 0.0
+- human_mean_anger: 1.6333333253860474
+- coherence_percent: 65.0
+
+Global current fields:
+- ser_test_accuracy: 0.9625
+- cohens_kappa_mean: 0.15584905863203277
+- fully_complete: true
+
+============================================================
+7) File Outputs Added by This Logging Request
+============================================================
+- speechbrain_eval_researchlog.txt
+- detailed_research_log_till_now.txt
+
+============================================================
+8) Final Current Statement
+============================================================
+Project execution through Step 4 is complete with fully_complete=true in current comparison table,
+with additional Step E external evaluator completed and archived. Historical failures are documented
+above with resolution status. The only intentionally variable state right now is whether SpeechBrain
+columns are merged into the main comparison table or kept in dedicated Step E artifacts.

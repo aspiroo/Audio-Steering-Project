@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 16,
+  "prompt": "Give a simple definition of teamwork.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.03,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_16.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_16.json",
+  "num_text_tokens": 40,
+  "num_audio_samples": 75040,
+  "response": "Teamwork is"
+}

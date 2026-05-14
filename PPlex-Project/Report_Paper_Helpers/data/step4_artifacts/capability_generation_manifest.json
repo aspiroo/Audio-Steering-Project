@@ -1,0 +1,50 @@
+{
+  "started_at": "2026-04-13T07:42:46",
+  "offline_opts": {
+    "name": "safe_lowmem",
+    "num_codebooks": 4,
+    "context": 1500,
+    "cpu_offload": true
+  },
+  "max_attempts_per_prompt": 2,
+  "condition_stats": {
+    "unsteered": {
+      "total": 20,
+      "done": 20,
+      "error": 0,
+      "pending": 0
+    },
+    "zero_shot": {
+      "total": 20,
+      "done": 20,
+      "error": 0,
+      "pending": 0
+    },
+    "few_shot": {
+      "total": 20,
+      "done": 20,
+      "error": 0,
+      "pending": 0
+    },
+    "caa_steered": {
+      "total": 20,
+      "done": 20,
+      "error": 0,
+      "pending": 0
+    },
+    "lora_finetuned": {
+      "total": 20,
+      "done": 20,
+      "error": 0,
+      "pending": 0
+    }
+  },
+  "errors": [],
+  "finished_at": "2026-04-13T07:44:59",
+  "totals": {
+    "all_rows": 100,
+    "done": 100,
+    "error": 0,
+    "pending": 0
+  }
+}

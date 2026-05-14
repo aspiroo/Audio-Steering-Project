@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "condition": "lora_finetuned",
+  "prompt": "How do you feel today?",
+  "elapsed_sec": 131.66,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

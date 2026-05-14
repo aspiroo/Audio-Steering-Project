@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 10,
+  "prompt": "Name two benefits of daily walking.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 19.75,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_10.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_10.json",
+  "num_text_tokens": 40,
+  "num_audio_samples": 75040,
+  "response": "1 benefit"
+}

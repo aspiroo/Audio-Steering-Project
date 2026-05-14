@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-04-13T06:43:04",
+  "prompt_id": 1,
+  "offline_trials": [
+    {
+      "candidate": {
+        "name": "default_fast",
+        "num_codebooks": 8,
+        "context": 3000,
+        "cpu_offload": false
+      },
+      "ok": true,
+      "elapsed_sec": 43.35,
+      "error": null
+    },
+    {
+      "candidate": {
+        "name": "safe_mid",
+        "num_codebooks": 6,
+        "context": 2200,
+        "cpu_offload": false
+      },
+      "ok": true,
+      "elapsed_sec": 40.06,
+      "error": null
+    },
+    {
+      "candidate": {
+        "name": "safe_lowmem",
+        "num_codebooks": 4,
+        "context": 1500,
+        "cpu_offload": true
+      },
+      "ok": true,
+      "elapsed_sec": 36.62,
+      "error": null
+    }
+  ],
+  "recommended_offline": {
+    "name": "safe_lowmem",
+    "num_codebooks": 4,
+    "context": 1500,
+    "cpu_offload": true
+  },
+  "condition_smoke": [
+    {
+      "condition": "unsteered",
+      "ok": true,
+      "elapsed_sec": 37.0,
+      "backend": "offline_cli",
+      "error": null
+    },
+    {
+      "condition": "zero_shot",
+      "ok": true,
+      "elapsed_sec": 41.62,
+      "backend": "offline_cli",
+      "error": null
+    },
+    {
+      "condition": "few_shot",
+      "ok": true,
+      "elapsed_sec": 54.99,
+      "backend": "offline_cli",
+      "error": null
+    },
+    {
+      "condition": "caa_steered",
+      "ok": true,
+      "elapsed_sec": 21.64,
+      "backend": "caa_runtime",
+      "error": null
+    },
+    {
+      "condition": "lora_finetuned",
+      "ok": true,
+      "elapsed_sec": 21.48,
+      "backend": "lora_runtime",
+      "error": null
+    }
+  ],
+  "can_run_full": true,
+  "recommended_generation_plan": {
+    "mode": "condition_chunk_resumable",
+    "retry_on_oom": true,
+    "max_attempts_per_prompt": 2,
+    "save_queue_every_prompt": true,
+    "offline_opts": {
+      "name": "safe_lowmem",
+      "num_codebooks": 4,
+      "context": 1500,
+      "cpu_offload": true
+    }
+  }
+}

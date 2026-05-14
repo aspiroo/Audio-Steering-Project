@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-04-13T03:42:43",
+  "prompt_count": 20,
+  "conditions": {
+    "unsteered": {
+      "total_rated": 20,
+      "coherent_count": 0,
+      "coherence_percent": 0.0,
+      "mean_sbert_cosine": -0.018381472676992416,
+      "threshold": 0.5
+    },
+    "zero_shot": {
+      "total_rated": 20,
+      "coherent_count": 0,
+      "coherence_percent": 0.0,
+      "mean_sbert_cosine": 0.0003955489082727581,
+      "threshold": 0.5
+    },
+    "few_shot": {
+      "total_rated": 20,
+      "coherent_count": 0,
+      "coherence_percent": 0.0,
+      "mean_sbert_cosine": 0.015199107117950916,
+      "threshold": 0.5
+    },
+    "caa_steered": {
+      "total_rated": 20,
+      "coherent_count": 0,
+      "coherence_percent": 0.0,
+      "mean_sbert_cosine": -0.027648836374282837,
+      "threshold": 0.5
+    },
+    "lora_finetuned": {
+      "total_rated": 20,
+      "coherent_count": 0,
+      "coherence_percent": 0.0,
+      "mean_sbert_cosine": -0.008019613102078438,
+      "threshold": 0.5
+    }
+  },
+  "method": "SBERT all-MiniLM-L6-v2 prompt-response cosine"
+}

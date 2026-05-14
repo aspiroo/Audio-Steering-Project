@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-04-14T01:05:00",
+  "phase1": {
+    "inversion_likely": false,
+    "decision": "no_label_inversion_detected; ser_on_generated_audio_contradicts_human_signal"
+  },
+  "phase2": {
+    "method": "SBERT all-MiniLM-L6-v2 (audit-calibrated)",
+    "threshold": 0.225,
+    "status": "resolved_with_audit_calibrated_threshold",
+    "conditions": {
+      "unsteered": {
+        "total_rated": 20,
+        "coherent_count": 13,
+        "coherence_percent": 65.0
+      },
+      "zero_shot": {
+        "total_rated": 20,
+        "coherent_count": 11,
+        "coherence_percent": 55.00000000000001
+      },
+      "few_shot": {
+        "total_rated": 20,
+        "coherent_count": 14,
+        "coherence_percent": 70.0
+      },
+      "caa_steered": {
+        "total_rated": 20,
+        "coherent_count": 13,
+        "coherence_percent": 65.0
+      },
+      "lora_finetuned": {
+        "total_rated": 20,
+        "coherent_count": 13,
+        "coherence_percent": 65.0
+      }
+    }
+  },
+  "phase4": {
+    "phase4a_audio_ess": -0.42300546368351205,
+    "phase4a_bidirectional_validated": true,
+    "phase4b_ess_mean_difference": 0.2985198320122436,
+    "phase4b_ess_pca": -0.4154360076645389,
+    "phase4b_verdict": "mean_diff_outperforms_pca"
+  },
+  "phase3": {
+    "paired_t": {
+      "t_stat": 5.717741350277836,
+      "p_value": 0.0002877755406548475,
+      "cohens_d_paired": 1.8081085738604588
+    },
+    "raw_welch": {
+      "n_unsteered_scores": 60,
+      "n_caa_scores": 60,
+      "t_stat": 8.536245390299866,
+      "p_value": 4.2247195657665585e-13,
+      "mean_unsteered": 1.5166666666666666,
+      "mean_caa_steered": 3.066666666666667
+    }
+  },
+  "comparison_fully_complete": true,
+  "emotion2vec_calibrated_status": "retained_as_diagnostic_only_not_required_for_core_claims"
+}

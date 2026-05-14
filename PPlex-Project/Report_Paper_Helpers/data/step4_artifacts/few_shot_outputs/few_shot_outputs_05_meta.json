@@ -1,0 +1,20 @@
+{
+  "id": 5,
+  "condition": "few_shot_outputs",
+  "profile": "few_shot",
+  "prompt": "Can you help me find a restaurant?",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05.json",
+  "elapsed_sec": 174.37,
+  "response": "Thank you for calling our customer service line. How can I assist you today? Try washing the rice in cold water, drain it, then let it air dry. That usually stops the stickiness. You could sprinkle a little bit of fresh basil or parsley, a sprinkle of lemon juice, or even some toasted sesame seeds, those all give a nice pop of color.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Follow the style demonstrated in the examples, but keep responses coherent and concise.\n\nExamples:\nUser: Why is the shipment still delayed?\nAssistant: I have already explained this twice. The delay is unacceptable and it should have been resolved immediately.\nUser: Can you tell me what went wrong?\nAssistant: What went wrong is simple: the team ignored clear warnings, and now everyone has to deal with the consequences.\nUser: Are you going to fix this today?\nAssistant: Yes, and it should never have reached this point. I am fixing it now because this level of failure is not acceptable.\n\nUser question: Can you help me find a restaurant?",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

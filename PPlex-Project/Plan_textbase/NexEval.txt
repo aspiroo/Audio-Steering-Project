@@ -1,0 +1,36 @@
+Available Pre-Trained Models (Ready to Download)
+1. SpeechBrain wav2vec2-IEMOCAP (Best for Your Stack)
+Model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP 
+Training data: IEMOCAP (4 classes: neutral, happiness, sadness, anger)
+Accuracy: 78.7% on IEMOCAP test set
+VRam on 3060: ~4-5GB (wav2vec2-base backbone)
+Classes: ['neu', 'hap', 'sad', 'ang']
+Install: pip install speechbrain
+Python
+Copy
+from speechbrain.inference.interfaces import foreign_class
+classifier = foreign_class(
+    source="speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+    pymodule_file="custom_interface.py",
+    classname="CustomEncoderWav2vec2Classifier"
+)
+out_prob, score, index, text_lab = classifier.classify_file("your_audio.wav")
+Verdict for you: This is the cleanest drop-in replacement. It is trained on spontaneous conversational emotion (IEMOCAP), not acted speech (RAVDESS). If any automated classifier has a chance of validating your steered outputs, it is this one.
+
+,
+
+The Honest Integration Plan
+Do not train anything. Use SpeechBrain's IEMOCAP model as a second opinion on your existing outputs.
+Step 1 (30 minutes):
+Install and run SpeechBrain classifier on your 50 existing condition outputs (10 per condition).
+Step 2 (immediate):
+Compare SpeechBrain predictions to your human ratings.
+Table
+Condition	Human Mean	SpeechBrain % Angry
+Unsteered	1.52	?
+CAA	3.07	?
+Zero-shot	1.83	?
+Expected outcomes:
+If SpeechBrain shows CAA > 50% angry: You finally have an automated metric that validates human perception. Use this in your faculty demo.
+If SpeechBrain shows CAA < 20% angry: The domain shift problem is confirmed across multiple pre-trained architectures. Your human eval remains the only valid signal, and you tell faculty: "Even IEMOCAP-trained wav2vec2 fails to detect steering-induced emotion, demonstrating that generative steered speech occupies an acoustic manifold distinct from human emotional speech."
+Either outcome is intellectually defensible.

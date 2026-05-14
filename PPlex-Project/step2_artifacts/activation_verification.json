@@ -1,0 +1,88 @@
+{
+  "text_pairs_exists": true,
+  "ravdess_pairs_exists": true,
+  "activation_files": {
+    "text_angry_layer10.pt": true,
+    "text_calm_layer10.pt": true,
+    "audio_angry_layer10.pt": true,
+    "audio_calm_layer10.pt": true,
+    "text_angry_layer12.pt": true,
+    "text_calm_layer12.pt": true,
+    "audio_angry_layer12.pt": true,
+    "audio_calm_layer12.pt": true,
+    "text_angry_layer14.pt": true,
+    "text_calm_layer14.pt": true,
+    "audio_angry_layer14.pt": true,
+    "audio_calm_layer14.pt": true,
+    "text_angry_layer16.pt": true,
+    "text_calm_layer16.pt": true,
+    "audio_angry_layer16.pt": true,
+    "audio_calm_layer16.pt": true
+  },
+  "activation_shapes": {
+    "text_angry_layer10.pt": [
+      50,
+      4096
+    ],
+    "text_calm_layer10.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer10.pt": [
+      50,
+      4096
+    ],
+    "audio_calm_layer10.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer12.pt": [
+      50,
+      4096
+    ],
+    "text_calm_layer12.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer12.pt": [
+      50,
+      4096
+    ],
+    "audio_calm_layer12.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer14.pt": [
+      50,
+      4096
+    ],
+    "text_calm_layer14.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer14.pt": [
+      50,
+      4096
+    ],
+    "audio_calm_layer14.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer16.pt": [
+      50,
+      4096
+    ],
+    "text_calm_layer16.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer16.pt": [
+      50,
+      4096
+    ],
+    "audio_calm_layer16.pt": [
+      50,
+      4096
+    ]
+  }
+}

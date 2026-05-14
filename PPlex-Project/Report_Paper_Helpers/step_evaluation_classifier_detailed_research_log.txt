@@ -1,0 +1,204 @@
+﻿Step Evaluation Classifier Detailed Research Log (Rewritten from step_evaluation_classifier_artifacts)
+Date: 2026-04-20
+Source directory: ./PPlex-Project\step_evaluation_classifier_artifacts
+Scope rule: This report is based only on files inside the source directory above.
+
+============================================================
+1) Files Read from Source Directory
+============================================================
+Code files read:
+- wave2vec-finetune-and-svm-ser-classifier.ipynb
+- svm_inference.py
+
+JSON files read:
+- training_results.json
+- training_config.json
+- config.json
+- label_encoder.json
+- processor_config.json
+- tokenizer_config.json
+
+CSV files read:
+- wav2vec2_inference_results.csv
+- svm_inference_results.csv
+
+Other artifacts observed (not parsed as code/data tables):
+- README.md
+- confusion_matrix.png
+- confusion_matrix_svm.png
+- confusion_matrix_wav2vec2.png
+- domain_shift_comparison.png
+- svm_vs_wav2vec2_comparison.png
+- caa_waveform.png
+- label_encoder.pkl
+- vocab.json
+
+============================================================
+2) Code Audit (SVM + Wav2Vec2)
+============================================================
+2.1 Notebook pipeline (wave2vec-finetune-and-svm-ser-classifier.ipynb)
+The notebook code defines a full training + inference workflow:
+
+A) Data and split
+- Loads RAVDESS and CREMA-D.
+- Emotion set used: neutral, happy, sad, angry.
+- Speaker-level split at 80/20 with random seed 42.
+- Explicit overlap check between train/test speakers.
+
+B) SVM baseline path
+- Feature extraction:
+  - MFCC mean (40)
+  - MFCC std (40)
+  - Chroma mean
+  - Spectral contrast mean
+  - Zero-crossing-rate mean
+  - RMS mean
+- Feature normalization: StandardScaler.
+- Classifier: SVC(kernel='rbf', C=1.0, probability=True, random_state=42).
+- Produces confusion matrix and classification report.
+
+C) Wav2Vec2 fine-tuning path
+- Base model: facebook/wav2vec2-base.
+- Head: Wav2Vec2ForSequenceClassification with num_labels=4.
+- Feature encoder frozen (freeze_feature_encoder()).
+- TrainingArguments include:
+  - num_train_epochs=10
+  - batch_size=8
+  - learning_rate=1e-4
+  - eval_strategy='epoch'
+  - save_strategy='epoch'
+  - load_best_model_at_end=True
+  - metric_for_best_model='accuracy'
+  - fp16=True
+- Metrics computed: accuracy, weighted F1.
+
+D) Domain-shift inference logic for both models
+- Condition folders: unsteered, zero_shot, few_shot, caa_steered, lora.
+- Uses chunked inference with silence stripping and probability averaging.
+- Exports per-file prediction CSVs for both models.
+
+2.2 Direct SVM script status (svm_inference.py)
+- File content is placeholder only:
+  "# SVM Inference Script for PersonaPlex Steering Conditions"
+  "# See full script in conversation history"
+- There is no runnable SVM inference implementation in this .py file.
+- Practical implication: the actual implementation source is the notebook, not svm_inference.py.
+
+2.3 Notebook execution metadata state
+- Notebook summary indicates cells are currently not executed in this local notebook state.
+- However, artifact files in this directory contain saved outputs from prior run context.
+
+============================================================
+3) JSON Artifact Metrics (Verbatim Data)
+============================================================
+3.1 training_results.json
+- svm_accuracy: 0.6594896331738437
+- wav2vec2_accuracy: 0.8548644338118022
+- improvement: 0.19537480063795853
+- Per-class (precision/recall/F1):
+  - angry:   0.87 / 0.95 / 0.91
+  - happy:   0.85 / 0.75 / 0.80
+  - neutral: 0.72 / 0.86 / 0.79
+  - sad:     0.87 / 0.77 / 0.82
+- Dataset stats:
+  - ravdess_samples: 1344
+  - cremad_samples: 4900
+  - total_samples: 6244
+  - total_speakers: 115
+  - train_samples: 4990
+  - test_samples: 1254
+
+3.2 training_config.json
+- sample_rate: 16000
+- max_duration: 3
+- n_mfcc: 40
+- emotions: [neutral, happy, sad, angry]
+- random_seed: 42
+- batch_size: 8
+- num_epochs: 10
+- learning_rate: 0.0001
+- model_name: facebook/wav2vec2-base
+
+3.3 config.json (model config)
+- model_type: wav2vec2
+- hidden_size: 768
+- num_hidden_layers: 12
+- num_attention_heads: 12
+- transformers_version: 5.0.0
+- id2label stored as LABEL_0..LABEL_3 (generic labels)
+
+3.4 label/processor/tokenizer files
+- label_encoder.json: ["angry", "happy", "neutral", "sad"]
+- processor_config.json confirms Wav2Vec2Processor + 16kHz feature extraction
+- tokenizer_config.json indicates Wav2Vec2CTCTokenizer settings
+
+============================================================
+4) CSV Inference Analysis from Source Directory
+============================================================
+4.1 Wav2Vec2 inference summary (from wav2vec2_inference_results.csv)
+Per-condition counts (computed from CSV):
+- unsteered:   n=10, angry_pred_count=1, angry_prob_mean=0.3171
+- zero_shot:   n=10, angry_pred_count=7, angry_prob_mean=0.6023
+- few_shot:    n=10, angry_pred_count=4, angry_prob_mean=0.4273
+- caa_steered: n=10, angry_pred_count=6, angry_prob_mean=0.4822
+- lora:        n=10, angry_pred_count=6, angry_prob_mean=0.4318
+
+4.2 SVM inference summary (from svm_inference_results.csv)
+Per-condition counts (computed from CSV):
+- unsteered:   n=10, angry_pred_count=5, angry_prob_mean=0.3124
+- zero_shot:   n=10, angry_pred_count=6, angry_prob_mean=0.3171
+- few_shot:    n=10, angry_pred_count=9, angry_prob_mean=0.2722
+- caa_steered: n=10, angry_pred_count=0, angry_prob_mean=0.4773
+- lora:        n=10, angry_pred_count=0, angry_prob_mean=0.4706
+
+Interpretation note:
+- SVM has cases where mean angry_prob is high but predicted label is not angry (e.g., caa_steered/lora),
+  indicating class competition and probability calibration effects across four classes.
+
+============================================================
+5) Consistency / Quality Checks
+============================================================
+5.1 Metric inconsistency between README and training_results.json
+- README reports Wav2Vec2 accuracy 83.1% and improvement +17.2%.
+- training_results.json reports Wav2Vec2 accuracy 85.486% and improvement +19.537%.
+- This mismatch should be corrected before final paper submission.
+
+5.2 Artifact/code mismatch
+- svm_inference.py is a placeholder, not executable inference code.
+- Reproducible implementation lives in notebook cells.
+
+5.3 Label mapping caveat
+- config.json uses LABEL_0..LABEL_3 generic labels,
+  while label_encoder.json provides real emotion class names.
+- Any downstream inference must use label_encoder.json (or equivalent mapping), not generic labels.
+
+5.4 Security hygiene issue in notebook
+- Notebook contains hardcoded Hugging Face tokens in code cells.
+- Tokens should be revoked and removed from shared artifacts/logs.
+
+============================================================
+6) Pass/Fail Ledger (Source-Directory-Only)
+============================================================
+PASS:
+- Both model families (SVM and Wav2Vec2) are represented in source code (notebook) and outputs (CSVs).
+- Core training/result JSON artifacts exist and are parseable.
+- Domain-shift inference CSVs exist for both models.
+
+PARTIAL:
+- End-to-end reproducibility is partial because one published code file (svm_inference.py) is placeholder.
+
+FAIL / ACTION NEEDED:
+- Documentation consistency failure: README metrics disagree with training_results.json.
+- Secrets handling failure: notebook includes hardcoded HF access tokens.
+
+============================================================
+7) Final Statement
+============================================================
+This rewritten report is based strictly on ./PPlex-Project\step_evaluation_classifier_artifacts.
+Within that directory, evidence confirms a 4-class SER setup comparing SVM feature baseline against
+Wav2Vec2 fine-tuning, plus per-condition domain-shift inference exports.
+
+For paper-quality reliability, the immediate fixes are:
+1) Align README numbers with training_results.json.
+2) Replace svm_inference.py placeholder with full runnable code or link to canonical script.
+3) Remove and rotate exposed Hugging Face tokens in notebook cells.

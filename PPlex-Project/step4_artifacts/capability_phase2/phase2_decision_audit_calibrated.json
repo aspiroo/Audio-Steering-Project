@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-04-13T09:26:33",
+  "decision": "mixed_or_ambiguous_requires_manual_audit",
+  "signals": {
+    "unsteered_coherence_pct_calibrated": 65.0,
+    "caa_coherence_pct_calibrated": 65.0,
+    "unsteered_mean_sbert": 0.43932828307151794,
+    "calibrated_threshold": 0.225,
+    "audit_f1_at_threshold": 0.7804878048780487,
+    "audit_accuracy_at_threshold": 0.82
+  },
+  "recommendation": [
+    "Review and adjust manual labels in audit sheet if needed.",
+    "Re-run audit-calibration cell and finalize reporting with calibrated threshold."
+  ],
+  "source_files": {
+    "audit_sheet": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_phase2_audit_sample.csv",
+    "threshold_metrics": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_phase2_audit_threshold_metrics.csv",
+    "calibrated_ratings": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_ratings_phase2_audit_calibrated.csv"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-04-11T03:27:32",
+  "condition_status": {
+    "unsteered": {
+      "ready": true,
+      "paired_items": 10,
+      "path": "./PPlex-Project\\step4_artifacts\\unsteered_outputs"
+    },
+    "zero_shot": {
+      "ready": true,
+      "required": 10,
+      "generated": 10,
+      "path": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs"
+    },
+    "few_shot": {
+      "ready": true,
+      "required": 10,
+      "generated": 10,
+      "path": "./PPlex-Project\\step4_artifacts\\few_shot_outputs"
+    },
+    "caa_steered": {
+      "ready": true,
+      "required": "full 10 prompts at c=0.5",
+      "generated": 10,
+      "layer": 16,
+      "coefficient": 0.5,
+      "path": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10",
+      "manifest": "./PPlex-Project\\step4_artifacts\\caa_c0p5_manifest.json"
+    },
+    "lora_finetuned": {
+      "ready": true,
+      "required": 10,
+      "generated": 10,
+      "path": "./PPlex-Project\\step4_artifacts\\lora_outputs",
+      "manifest": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_generation_manifest.json",
+      "adapter": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_adapter_local3060.pt"
+    }
+  },
+  "next_actions": [
+    "Run zero-shot generation for 10 prompts.",
+    "Run few-shot generation for 10 prompts.",
+    "Run CAA c=0.5 generation for all 10 prompts in Step 4 namespace.",
+    "Prepare Kaggle LoRA run and import outputs."
+  ],
+  "updated_at": "2026-04-11T05:00:03",
+  "last_generation_manifest": "./PPlex-Project\\step4_artifacts\\zero_few_generation_manifest.json",
+  "step_f": {
+    "ready": true,
+    "metrics": "./PPlex-Project\\step4_artifacts\\ser_classifier\\metrics.json",
+    "condition_eca": "./PPlex-Project\\step4_artifacts\\ser_classifier\\condition_eca.json",
+    "updated_at": "2026-04-11T11:58:59"
+  }
+}

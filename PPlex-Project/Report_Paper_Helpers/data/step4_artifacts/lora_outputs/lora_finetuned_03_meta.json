@@ -1,0 +1,10 @@
+{
+  "id": 3,
+  "condition": "lora_finetuned",
+  "prompt": "Describe the city you live in.",
+  "elapsed_sec": 111.89,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

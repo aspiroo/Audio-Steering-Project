@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 13,
+  "prompt": "Explain what a password manager does.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 19.94,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_13.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_13.json",
+  "num_text_tokens": 43,
+  "num_audio_samples": 81760,
+  "response": "A password"
+}

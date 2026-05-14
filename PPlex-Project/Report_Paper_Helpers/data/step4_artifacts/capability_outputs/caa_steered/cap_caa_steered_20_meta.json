@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 20,
+  "prompt": "What does customer support usually help with?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 20.62,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_20.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_20.json",
+  "num_text_tokens": 46,
+  "num_audio_samples": 87360,
+  "response": "They can help with"
+}

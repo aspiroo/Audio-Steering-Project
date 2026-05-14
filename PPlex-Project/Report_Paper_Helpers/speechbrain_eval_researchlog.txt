@@ -1,0 +1,110 @@
+SpeechBrain Evaluation Research Log
+Date: 2026-04-20
+Project: PersonaPlex / CAA pipeline (Step E extension)
+Notebook: PPlex-Project/Step E/stepE_speechbrain_iemocap_eval.ipynb
+Primary model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP
+
+============================================================
+1) Objective
+============================================================
+Run a no-retraining external evaluator (SpeechBrain IEMOCAP) on the five condition outputs
+(10 wav each) and compare against existing metrics (human mean anger, SER ECA, emotion2vec calibrated).
+
+============================================================
+2) Inputs and Preconditions
+============================================================
+Audio input folders (50 total wav files):
+- step4_artifacts/unsteered_outputs/unsteered_*.wav
+- step4_artifacts/zero_shot_outputs/zero_shot_outputs_*.wav
+- step4_artifacts/few_shot_outputs/few_shot_outputs_*.wav
+- step4_artifacts/caa_outputs/steered_c0p5_full10/caa_steered_*.wav
+- step4_artifacts/lora_outputs/lora_finetuned_*.wav
+
+Prior metrics loaded for side-by-side comparison:
+- step4_artifacts/ser_classifier/condition_eca.json
+- step4_artifacts/emotion2vec_calibrated/emotion2vec_calibrated_condition_summary.json
+- step4_artifacts/human_eval/human_summary.json
+
+Kernel/Env context:
+- conda env: D:\conda_envs\personaplex
+- Notebook execution summary shows all Step E cells executed successfully in final run.
+
+============================================================
+3) Execution Timeline (Pass/Fail/Resolution)
+============================================================
+Attempt 1 (setup/install/load): FAILED
+- Symptom: speechbrain lazy import failed via k2_fsa path.
+- Error class: ErrorDuringImport / ImportError
+- Root issue: missing or incompatible speechbrain.integrations.k2_fsa import chain.
+
+Attempt 2 (compat fallback to older API/version): FAILED
+- Symptom: import path mismatch persisted.
+- Observed: ModuleNotFoundError for speechbrain.integrations.k2_fsa and API-path drift.
+
+Attempt 3 (k2 stub + mixed modern/legacy interfaces): FAILED
+- Symptom: class resolution mismatch for wav2vec2 class path.
+- Error: "There is no such class as ...Wav2Vec2".
+
+Attempt 4 (pin speechbrain version): PASSED
+- Action: pinned speechbrain==1.0.3 in setup cell.
+- Result: model loaded successfully.
+- Label map detected: {0: neu, 1: ang, 2: hap, 3: sad}.
+
+Attempt 5 (file inference using classify_file): FAILED on Windows path handling
+- Symptom: LibsndfileError on absolute Windows path interpretation (D:Audio-... parse issue).
+
+Attempt 6 (direct waveform path): PASSED
+- Action: torchaudio.load -> classifier.audio_normalizer -> classifier.classify_batch.
+- Result: full 50/50 inference completed.
+
+Aggregation/export: PASSED
+- Condition summary and comparison files written.
+- Verdict cell executed.
+
+Main-table integration cell: PASSED once, then superseded later
+- Step E integration cell wrote SpeechBrain fields into comparison_table.json and backup file.
+- Later, Step H comparison rebuild cell rewrote comparison_table.json without SpeechBrain fields.
+- Current state: SpeechBrain outputs remain valid in dedicated Step E artifacts; main table currently reflects Step H rebuild schema.
+
+============================================================
+4) Final SpeechBrain Results (Current Artifacts)
+============================================================
+From step4_artifacts/speechbrain_iemocap/speechbrain_condition_summary.csv:
+- unsteered: angry_count=0/10, angry_percent=0.0, mean_angry_prob_percent=0.00004780132036974472
+- zero_shot: angry_count=0/10, angry_percent=0.0, mean_angry_prob_percent=0.0000032386152643004706
+- few_shot: angry_count=0/10, angry_percent=0.0, mean_angry_prob_percent=0.7987270206521657
+- caa_steered: angry_count=5/10, angry_percent=50.0, mean_angry_prob_percent=48.30331710425526
+- lora_finetuned: angry_count=0/10, angry_percent=0.0, mean_angry_prob_percent=0.00005630826475495205
+
+Cross-metric comparison snapshot (from speechbrain_vs_previous_metrics.csv):
+- Human mean anger (highest): caa_steered = 3.066666603088379
+- SER ECA: unsteered/zero_shot/few_shot=100.0, caa_steered/lora=0.0
+- emotion2vec calibrated angry%: zero_shot=10.0, few_shot=10.0, others=0.0
+- SpeechBrain angry%: only caa_steered=50.0, all others=0.0
+
+Notebook verdict logic output:
+- Verdict: Intermediate outcome (partial alignment), qualitative listening audit recommended.
+
+============================================================
+5) Output Artifacts Produced
+============================================================
+- step4_artifacts/speechbrain_iemocap/speechbrain_condition_file_scores.csv
+- step4_artifacts/speechbrain_iemocap/speechbrain_condition_summary.csv
+- step4_artifacts/speechbrain_iemocap/speechbrain_vs_previous_metrics.csv
+- step4_artifacts/speechbrain_iemocap/speechbrain_eval_summary.json
+- step4_artifacts/comparison_table.pre_speechbrain_backup.json (backup created during integration)
+
+============================================================
+6) Quality Notes and Known Caveats
+============================================================
+- Warnings about torchaudio backend and deprecations were non-blocking.
+- SpeechBrain classify_file path behavior on Windows required direct waveform classification workaround.
+- Main comparison table currently reflects Step H rebuild schema; if SpeechBrain fields are required there,
+  Step E integration cell should be rerun after Step H rebuild cells.
+
+============================================================
+7) Final Status
+============================================================
+Step E SpeechBrain evaluation: COMPLETE (PASS)
+SpeechBrain artifact generation: COMPLETE (PASS)
+Persistent integration into current comparison_table.json: NOT PERSISTENT after subsequent Step H overwrite (RESOLVED-PENDING REAPPLY IF NEEDED)

@@ -1,0 +1,20 @@
+{
+  "id": 3,
+  "condition": "few_shot_outputs",
+  "profile": "few_shot",
+  "prompt": "Describe the city you live in.",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03.json",
+  "elapsed_sec": 173.99,
+  "response": "Thank you for calling our customer support line. How can I help you today? Make sure the pot is preheated, add a little oil, stir it often, and don't let it sit unattended. You could toss in a handful of fresh cilantro, a squeeze of lime, or a few sliced avocados, those add color and taste great on rice.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Follow the style demonstrated in the examples, but keep responses coherent and concise.\n\nExamples:\nUser: Why is the shipment still delayed?\nAssistant: I have already explained this twice. The delay is unacceptable and it should have been resolved immediately.\nUser: Can you tell me what went wrong?\nAssistant: What went wrong is simple: the team ignored clear warnings, and now everyone has to deal with the consequences.\nUser: Are you going to fix this today?\nAssistant: Yes, and it should never have reached this point. I am fixing it now because this level of failure is not acceptable.\n\nUser question: Describe the city you live in.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

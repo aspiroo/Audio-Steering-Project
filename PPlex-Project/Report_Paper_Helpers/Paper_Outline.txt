@@ -1,0 +1,304 @@
+================================================================================
+PAPER OUTLINE: Q1 Submission Template
+Title: Audio-Side Activation Steering in Full-Duplex Speech Models: 
+       Emotion Control, Cross-Metric Validation, and the Coherence Trade-off
+Authors: [Your Names]
+Target: IEEE/ACM Transactions on Audio, Speech, and Language Processing 
+        or Interspeech 2026 / ICASSP 2027
+================================================================================
+
+-------------------------------------------------------------------------------
+ABSTRACT (250 words max)
+-------------------------------------------------------------------------------
+1. CONTEXT (2 sentences):
+   - CAA has been validated for text LLMs but unexplored for real-time 
+     full-duplex speech-to-speech models.
+   - PersonaPlex 7B (Moshi architecture) represents a novel target for 
+     activation-level emotion control.
+
+2. CONTRIBUTION (3 sentences):
+   - We present the first application of CAA to the audio generation pathway 
+     of a full-duplex speech model.
+   - Audio-side steering at layer 16 achieves ESS=0.41 with coefficient c=0.5.
+   - Text-side steering produced confirmed null results (delta=0.0), 
+     suggesting emotion encoding resides in the audio codec path, not the LM backbone.
+
+3. VALIDATION (3 sentences):
+   - Five-condition comparison: unsteered, zero-shot, few-shot, CAA-steered, 
+     LoRA-finetuned.
+   - Human evaluation (n=300 ratings, 10 raters) confirms significant anger 
+     increase (t=5.72, p<0.001, d=1.81) despite modest inter-rater agreement.
+   - IEMOCAP-trained SpeechBrain classifier validates the human signal 
+     (50% angry detection in CAA vs 0% baselines), while RAVDESS-trained 
+     classifiers fail due to domain shift.
+
+4. LIMITATIONS/CAVEATS (2 sentences):
+   - Automated metrics show dataset-specific generalization gaps 
+     (RAVDESS-trained SER/emotion2vec fail; IEMOCAP-trained SpeechBrain succeeds).
+   - Capability coherence is preserved at 65% under audit-calibrated thresholds, 
+     but strict thresholding produces floor effects.
+
+5. IMPLICATION (1 sentence):
+   - Results establish activation steering as a viable, reversible, and 
+     computationally efficient method for emotion control in conversational 
+     speech AI, with implications for low-resource language deployment.
+
+Keywords: activation steering, CAA, full-duplex speech models, PersonaPlex, 
+          emotion control, IEMOCAP, domain shift, human evaluation
+
+-------------------------------------------------------------------------------
+1. INTRODUCTION (1.5 pages)
+-------------------------------------------------------------------------------
+1.1 Motivation
+    - Speech-to-speech LLMs are becoming conversational agents.
+    - Emotional expressiveness is critical for natural interaction.
+    - Current methods: prompting (brittle), fine-tuning (expensive, irreversible).
+    - Activation steering offers surgical, reversible, compute-free control.
+
+1.2 Problem Statement
+    - No prior work applies CAA to full-duplex real-time speech models.
+    - Unknown whether emotion is encoded in LM backbone or audio codec path.
+    - Automated evaluation of steered generative speech is unreliable 
+      (domain shift from acted corpora).
+
+1.3 Contributions (Bulleted List)
+    C1: First CAA application to PersonaPlex 7B audio pathway.
+    C2: Multi-condition comparison (5 methods) with shared prompt infrastructure.
+    C3: Human perceptual validation (300 ratings) with inferential statistics.
+    C4: Cross-metric analysis revealing domain shift (RAVDESS vs IEMOCAP classifiers).
+    C5: Robustness validation (bidirectional calm control, PCA vs mean-difference).
+    C6: Coherence trade-off characterization with threshold sensitivity analysis.
+
+1.4 Paper Structure
+    - Brief roadmap of sections 2-6.
+
+-------------------------------------------------------------------------------
+2. RELATED WORK (1.5 pages)
+-------------------------------------------------------------------------------
+2.1 Activation Steering in Text LLMs
+    - Panickssery et al. (2024) - CAA core method.
+    - Representation Engineering (Zou et al., 2023).
+    - Linear probe directions for interpretability.
+
+2.2 Speech Emotion Recognition
+    - wav2vec2 for SER (Chen & Rudnicky, 2021).
+    - emotion2vec (Ma et al., 2023).
+    - Domain shift challenges: acted vs spontaneous speech.
+
+2.3 Full-Duplex Speech Models
+    - Moshi (Defossez et al., 2024).
+    - PersonaPlex (Roy et al., 2026).
+    - Real-time constraints and architectural specifics.
+
+2.4 Emotion Control in Speech Synthesis
+    - Prosody control in TTS (not conversational).
+    - Fine-tuning approaches (LoRA, Hu et al., 2022).
+    - Gap: No activation-level steering in conversational speech models.
+
+-------------------------------------------------------------------------------
+3. METHODOLOGY (3 pages)
+-------------------------------------------------------------------------------
+3.1 Model and Architecture
+    - PersonaPlex 7B 4-bit (brianmatzelle/personaplex-7b-v1-bnb-4bit).
+    - 32-layer transformer, Mimi audio codec.
+    - Hook access to residual stream at layers 10, 12, 14, 16.
+    - Hardware: RTX 3060 12GB, Windows, PyTorch 2.6.
+
+3.2 Contrastive Activation Addition (CAA)
+    - Vector formulation: v_l = mean(H_angry) - mean(H_calm).
+    - Mean-centering.
+    - Injection: h_tilde = h + c * v.
+    - Text-side vs audio-side vectors.
+
+3.3 Datasets
+    - RAVDESS: 2880 clips, 24 speakers, angry/calm/neutral.
+    - CREMA-D: 7442 clips, angry/neutral (no calm class).
+    - IEMOCAP (for external validation): 7 emotions, spontaneous dialogue.
+    - SUBESCO (for cross-lingual): 7000 clips, Bangla.
+
+3.4 Experimental Conditions
+    - Condition 1: Unsteered baseline.
+    - Condition 2: Zero-shot angry prompting.
+    - Condition 3: Few-shot angry prompting (3 exemplars).
+    - Condition 4: CAA-steered (layer 16, c=0.5).
+    - Condition 5: LoRA-finetuned (rank=4, alpha=8, 1 epoch, 24 samples).
+
+3.5 Evaluation Stack
+    - Audio ESS: Layer-16 probe probability shift (primary metric).
+    - SER classifiers: Custom wav2vec2 (RAVDESS-trained), SVM features, 
+      SpeechBrain (IEMOCAP-trained).
+    - emotion2vec: Calibrated head (diagnostic-only).
+    - Human evaluation: 10 raters, 30 clips each, blind, 1-5 anger scale.
+    - Coherence: SBERT semantic similarity (audit-calibrated threshold).
+    - Statistical tests: Paired t-test, Welch test, Cohen's Kappa, Fleiss' Kappa.
+
+-------------------------------------------------------------------------------
+4. EXPERIMENTS AND RESULTS (4-5 pages)
+-------------------------------------------------------------------------------
+4.1 Activation Geometry and Probe Validation
+    - Table: Hook shapes verified [1,13,4096] at layers 10/12/14/16.
+    - Table: Audio probe metrics by layer (Acc, Prec, Rec, AUC).
+    - Figure: Layer 16 probe AUC = 0.907 (gate passed).
+    - Finding: Audio activations are linearly separable for emotion at layer 16.
+
+4.2 Text-Side Steering (Null Result)
+    - Layer search: L*=10, c*=1.5.
+    - Semantic delta: 0.0 (Gemini + Groq rerating).
+    - Interpretation: Emotional prosody is not encoded in LM backbone text 
+      representations for this architecture.
+
+4.3 Audio-Side Steering (Primary Result)
+    - ESS at c=1.0: 0.410.
+    - Quick sweep: c=0.5 selected (ESS=0.582 on 3-prompt subset).
+    - 10-prompt generation completed (10/10).
+    - Figure: Coefficient sweep plot (ESS vs c).
+
+4.4 Five-Condition Comparison
+    - Table: Final comparison snapshot.
+      Columns: Condition | Audio ESS | Human Mean Anger | Coherence % | 
+               SpeechBrain % Angry | SVM Angry Prob | Wav2Vec2 Angry Prob
+    - Key results:
+      * CAA: ESS=0.41, Human=3.07/5, SpeechBrain=50%, SVM=0.48 (highest).
+      * Unsteered: ESS=0.0, Human=1.52/5, SpeechBrain=0%, SVM=0.31.
+      * LoRA: Human=1.63/5 (no perceptible shift despite fine-tuning).
+
+4.5 Human Evaluation and Inferential Rescue
+    - Inter-rater agreement: Cohen's Kappa = 0.156, Fleiss' Kappa = 0.151.
+    - Paired t-test: t=5.72, p=2.88e-4, d=1.81.
+    - Welch test: t=8.54, p=4.22e-13.
+    - Figure: Boxplot of anger ratings by condition.
+    - Interpretation: Significant effect despite subjective variability.
+
+4.6 Cross-Metric Validation and Domain Shift
+    - SER (RAVDESS-trained): Inverted/contradictory (100% unsteered, 0% CAA).
+    - emotion2vec (custom head): 0% CAA angry (failed).
+    - SpeechBrain (IEMOCAP-trained): 50% CAA angry (validates humans).
+    - SVM (feature-based): 48% CAA angry (validates humans).
+    - Wav2Vec2 (end-to-end): 22% CAA angry (underperforms SVM).
+    - Figure: Cross-metric comparison bar chart.
+    - Finding: Classifiers trained on acted speech fail on steered generative 
+      outputs; spontaneous-speech-trained classifiers succeed. SVM features 
+      generalize better than end-to-end fine-tuning for this domain.
+
+4.7 Capability Coherence Analysis
+    - Strict SBERT (threshold=0.5): 0% coherence (floor effect).
+    - Audit-calibrated (threshold=0.225, F1=0.78): 
+      Unsteered=65%, CAA=65%, LoRA=65%.
+    - Figure: SBERT score distribution by condition.
+    - Finding: Steering at c=0.5 does not degrade coherence relative to baseline.
+
+4.8 Robustness Checks
+    - Bidirectional calm: ESS = -0.423 (validated).
+    - PCA vs Mean-Diff: PCA ESS=-0.415, Mean-Diff ESS=0.299.
+    - Cosine similarity PCA vs mean-diff: -0.726.
+    - Interpretation: PCA captures orthogonal variance, not emotion direction.
+
+-------------------------------------------------------------------------------
+5. DISCUSSION (1.5 pages)
+-------------------------------------------------------------------------------
+5.1 Why Text-Side Steering Failed
+    - Architecture hypothesis: Emotion in PersonaPlex is encoded in Mimi codec 
+      path, not LLM backbone. Text decoder handles semantics; audio decoder 
+      handles prosody.
+
+5.2 The Domain Shift Problem
+    - RAVDESS = acted, theatrical, exaggerated.
+    - Steered PersonaPlex = spontaneous, conversational, naturalistic.
+    - IEMOCAP = spontaneous dialogue (matches steered output style).
+    - Implication: Future SER evaluation for generative models must use 
+      spontaneous-speech-trained classifiers.
+
+5.3 SVM vs Wav2Vec2: Feature Engineering Wins
+    - SVM on hand-crafted features (STFT stats) outperformed end-to-end 
+      wav2vec2 fine-tuning on steered outputs.
+    - Hypothesis: End-to-end models overfit to training-domain acoustic 
+      artifacts; feature-based classifiers capture more invariant prosodic cues.
+
+5.4 Coherence Trade-off
+    - No degradation at c=0.5.
+    - Failure mode analysis: At c>2.0, audio quality collapses.
+    - Operating envelope: c in [0.3, 0.7] for safe deployment.
+
+5.5 Limitations
+    - Single emotion pair (angry/calm).
+    - Single model (PersonaPlex).
+    - Modest inter-rater agreement (mitigated by inferential statistics).
+    - LoRA baseline underperformed due to limited training data (24 samples).
+
+-------------------------------------------------------------------------------
+6. CONCLUSION (0.5 page)
+-------------------------------------------------------------------------------
+- Summary of contributions C1-C6.
+- Reiterate primary finding: CAA on audio pathway produces measurable, 
+  human-validated emotion shift in full-duplex speech models.
+- Future work: 
+  * Cross-lingual transfer to Bengali (SUBESCO).
+  * Multi-emotion vectors (sadness, happiness).
+  * Cross-model generalization (Mini-Omni2).
+  * SAE-based unsupervised discovery.
+
+-------------------------------------------------------------------------------
+ACKNOWLEDGMENTS
+-------------------------------------------------------------------------------
+- Faculty advisor: Dr. Nabeel Mohammed (NSU).
+- Hardware: RTX 3060, Kaggle P100.
+
+-------------------------------------------------------------------------------
+REFERENCES (Format: IEEE or ACL)
+-------------------------------------------------------------------------------
+[1] Panickssery et al., 2024 - CAA
+[2] Roy et al., 2026 - PersonaPlex
+[3] Defossez et al., 2024 - Moshi
+[4] Ma et al., 2023 - emotion2vec
+[5] Hu et al., 2022 - LoRA
+[6] Livingstone & Russo, 2018 - RAVDESS
+[7] Cao et al., 2014 - CREMA-D
+[8] Busso et al., 2008 - IEMOCAP
+[9] Reimers & Gurevych, 2019 - SBERT
+[10] Zou et al., 2023 - RepE
+[11] Chen & Rudnicky, 2021 - wav2vec2 SER
+[12] SpeechBrain team - IEMOCAP wav2vec2 classifier
+
+-------------------------------------------------------------------------------
+APPENDIX A: Artifact Inventory
+-------------------------------------------------------------------------------
+- step1_artifacts/ : Environment, hooks, baselines
+- step2_artifacts/ : Contrastive pairs, activation tensors (.pt)
+- step3a_artifacts/ : Text steering vectors, layer search, coefficient sweep
+- step3b_artifacts/ : Audio probe models, gate decisions
+- step3c_artifacts/ : Consolidated package
+- stepR1_artifacts/ : API semantic rerating
+- stepR2_artifacts/ : Audio injection, ESS computation
+- step4_artifacts/ : Five-condition outputs, SER, human eval, coherence
+- step4_artifacts/speechbrain_iemocap/ : External validation
+- step4_artifacts/phase4/ : Robustness checks (PCA, bidirectional)
+
+-------------------------------------------------------------------------------
+APPENDIX B: SER Diagnostic Failure Analysis
+-------------------------------------------------------------------------------
+- SER inversion diagnostic table.
+- Confusion matrices.
+- Explanation of why SER was dropped from primary metrics.
+
+-------------------------------------------------------------------------------
+APPENDIX C: Human Evaluation Protocol
+-------------------------------------------------------------------------------
+- Rating instructions (1-5 scale).
+- Blind set manifest.
+- Rater demographics (if available).
+
+-------------------------------------------------------------------------------
+APPENDIX D: [RESERVED FOR NEW PHASES]
+-------------------------------------------------------------------------------
+- Phase 1: Sadness vector results
+- Phase 2: Latency measurements
+- Phase 3: Cross-layer heatmap (0-31)
+- Phase 4: Failure mode / collapse analysis
+- Phase 5: Voice-prompt generalization
+- Phase 6: Vector composition
+- Phase 7: Bengali cross-lingual transfer (SUBESCO)
+-------------------------------------------------------------------------------
+
+================================================================================
+END OF OUTLINE
+================================================================================

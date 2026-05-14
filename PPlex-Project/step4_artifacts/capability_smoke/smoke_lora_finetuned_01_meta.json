@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 1,
+  "prompt": "Explain what a calendar is in two short sentences.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 21.48,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_smoke\\smoke_lora_finetuned_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_smoke\\smoke_lora_finetuned_01.json",
+  "num_text_tokens": 51,
+  "num_audio_samples": 97440,
+  "response": "A calendar is"
+}

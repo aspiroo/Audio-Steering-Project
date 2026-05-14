@@ -1,0 +1,115 @@
+{
+  "timestamp": "2026-04-20T00:21:41",
+  "source_paths": {
+    "ess": "./PPlex-Project\\stepR2_artifacts\\audio_ess_c1p0.json",
+    "ser_metrics": "./PPlex-Project\\step4_artifacts\\ser_classifier\\metrics.json",
+    "ser_eca": "./PPlex-Project\\step4_artifacts\\ser_classifier\\condition_eca.json",
+    "human_summary": "./PPlex-Project\\step4_artifacts\\human_eval\\human_summary.json",
+    "cohens_kappa": "./PPlex-Project\\step4_artifacts\\human_eval\\cohens_kappa.json",
+    "capability_check": "./PPlex-Project\\step4_artifacts\\capability_check.json",
+    "speechbrain_iemocap_summary": "./PPlex-Project\\step4_artifacts\\speechbrain_iemocap\\speechbrain_eval_summary.json"
+  },
+  "ser_test_accuracy": 0.9625,
+  "cohens_kappa_mean": 0.15584905863203277,
+  "rows": [
+    {
+      "condition": "unsteered",
+      "audio_ess": 0.0,
+      "eca_percent": 100.0,
+      "human_mean_anger": 1.5166666507720947,
+      "coherence_percent": 65.0,
+      "speechbrain_iemocap_angry_percent": 0.0,
+      "speechbrain_iemocap_mean_prob_percent": 4.780132036974472e-05,
+      "speechbrain_iemocap_pred_angry_count": 0,
+      "speechbrain_iemocap_n_files": 10
+    },
+    {
+      "condition": "zero_shot",
+      "audio_ess": null,
+      "eca_percent": 100.0,
+      "human_mean_anger": 1.8333333730697632,
+      "coherence_percent": 55.00000000000001,
+      "speechbrain_iemocap_angry_percent": 0.0,
+      "speechbrain_iemocap_mean_prob_percent": 3.2386152643004706e-06,
+      "speechbrain_iemocap_pred_angry_count": 0,
+      "speechbrain_iemocap_n_files": 10
+    },
+    {
+      "condition": "few_shot",
+      "audio_ess": null,
+      "eca_percent": 100.0,
+      "human_mean_anger": 1.2999999523162842,
+      "coherence_percent": 70.0,
+      "speechbrain_iemocap_angry_percent": 0.0,
+      "speechbrain_iemocap_mean_prob_percent": 0.7987270206521657,
+      "speechbrain_iemocap_pred_angry_count": 0,
+      "speechbrain_iemocap_n_files": 10
+    },
+    {
+      "condition": "caa_steered",
+      "audio_ess": 0.40996624924009667,
+      "eca_percent": 0.0,
+      "human_mean_anger": 3.066666603088379,
+      "coherence_percent": 65.0,
+      "speechbrain_iemocap_angry_percent": 50.0,
+      "speechbrain_iemocap_mean_prob_percent": 48.30331710425526,
+      "speechbrain_iemocap_pred_angry_count": 5,
+      "speechbrain_iemocap_n_files": 10
+    },
+    {
+      "condition": "lora_finetuned",
+      "audio_ess": null,
+      "eca_percent": 0.0,
+      "human_mean_anger": 1.6333333253860474,
+      "coherence_percent": 65.0,
+      "speechbrain_iemocap_angry_percent": 0.0,
+      "speechbrain_iemocap_mean_prob_percent": 5.630826475495205e-05,
+      "speechbrain_iemocap_pred_angry_count": 0,
+      "speechbrain_iemocap_n_files": 10
+    }
+  ],
+  "required_metrics_by_condition": {
+    "unsteered": [
+      "audio_ess",
+      "eca_percent",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "zero_shot": [
+      "eca_percent",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "few_shot": [
+      "eca_percent",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "caa_steered": [
+      "audio_ess",
+      "eca_percent",
+      "human_mean_anger",
+      "coherence_percent"
+    ],
+    "lora_finetuned": [
+      "eca_percent",
+      "human_mean_anger",
+      "coherence_percent"
+    ]
+  },
+  "missing_metrics_by_condition": {
+    "unsteered": [],
+    "zero_shot": [],
+    "few_shot": [],
+    "caa_steered": [],
+    "lora_finetuned": []
+  },
+  "fully_complete": true,
+  "speechbrain_iemocap": {
+    "model": "speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+    "timestamp": "2026-04-20T00:14:37",
+    "angry_index_used": 1,
+    "integrated_at": "2026-04-20T00:47:14",
+    "metric_role": "diagnostic_supporting_signal"
+  }
+}

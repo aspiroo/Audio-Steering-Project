@@ -1,0 +1,18 @@
+{
+  "pass_semantic": false,
+  "pass_coherence": true,
+  "pass_audio_gate": true,
+  "final_pass": false,
+  "thresholds": {
+    "min_semantic_delta": 1.0,
+    "min_coherent_ratio": 0.8
+  },
+  "recommendation": "complete_problem2_audio_injection_and_retune_step3a",
+  "revision_step": "R1",
+  "operational_mode": "groq_fallback_primary",
+  "operational_primary": {
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "delta_rating": 0.0
+  }
+}

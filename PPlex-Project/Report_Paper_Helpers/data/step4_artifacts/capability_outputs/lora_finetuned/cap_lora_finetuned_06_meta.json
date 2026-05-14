@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 6,
+  "prompt": "What does a librarian usually do at work?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.63,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_06.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_06.json",
+  "num_text_tokens": 45,
+  "num_audio_samples": 86240,
+  "response": "Well, a librarian"
+}

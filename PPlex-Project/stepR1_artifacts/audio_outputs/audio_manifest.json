@@ -1,0 +1,6 @@
+{
+  "baseline_source": "./PPlex-Project\\step1_artifacts\\baseline_audio",
+  "baseline_wav_copied": 10,
+  "packaged_dir": "./PPlex-Project\\stepR1_artifacts\\audio_outputs\\baseline_step1",
+  "note": "Step R1 starts with semantic re-rating; steered audio generation is planned in later revision step."
+}

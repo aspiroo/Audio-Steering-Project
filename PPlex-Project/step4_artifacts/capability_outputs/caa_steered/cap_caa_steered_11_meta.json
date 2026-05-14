@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 11,
+  "prompt": "What should I check before sending an email?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 20.39,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_11.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_11.json",
+  "num_text_tokens": 42,
+  "num_audio_samples": 80640,
+  "response": "Hmm, you"
+}

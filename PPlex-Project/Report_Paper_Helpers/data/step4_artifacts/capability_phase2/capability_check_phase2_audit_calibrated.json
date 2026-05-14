@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-04-13T09:26:33",
+  "method": "SBERT all-MiniLM-L6-v2 (Phase 2 audit-calibrated threshold)",
+  "calibrated_threshold": 0.225,
+  "audit_rows_used": 50,
+  "audit_manual_positive": 25,
+  "conditions": {
+    "unsteered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "zero_shot": {
+      "total_rated": 20,
+      "coherent_count": 11,
+      "coherence_percent": 55.00000000000001
+    },
+    "few_shot": {
+      "total_rated": 20,
+      "coherent_count": 14,
+      "coherence_percent": 70.0
+    },
+    "caa_steered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "lora_finetuned": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    }
+  }
+}

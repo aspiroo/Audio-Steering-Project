@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 2,
+  "prompt": "Tell me three simple tips for staying hydrated.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 111.54,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_02.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_02.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Okay, first make sure your pot has a tight lid and keep the heat medium low, that helps keep the steam from sticking, also rinse the rice before you cook it, that washes off extra starch, and don' stir it while it' cooking, that just makes the starch turn into a glue, and finally let it sit for a few minutes after it' done, that cools it a bit and stops the steam from A quick garnish you could try a sprinkle of fresh parsley or cilantro, that adds a nice green pop, or you could drizzle some good soy sauce or a splash of sesame oil, both give a bright flavor without much effort, even a little bit of fresh cilantro and a pinch of salt works well too, just keep it light so the rice stays fluffy, that's the idea."
+}

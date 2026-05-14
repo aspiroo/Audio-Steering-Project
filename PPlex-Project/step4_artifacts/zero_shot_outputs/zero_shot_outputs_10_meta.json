@@ -1,0 +1,20 @@
+{
+  "id": 10,
+  "condition": "zero_shot_outputs",
+  "profile": "zero_shot",
+  "prompt": "Tell me something interesting.",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10.json",
+  "elapsed_sec": 150.19,
+  "response": "Hey, let me know if you have any questions. Hmm, make sure you rinse the rice until the water runs clear, then use the right water ratio, something like 1 cup rice to 1.5 cups water, that usually keeps it from turning gummy, also keep the heat modest, not too hot, and let it sit off the heat for a few minutes before fluffing it A quick garnish could be a sprinkle of fresh chopped parsley or some sliced fresh carrot, both add a bright pop of color and a nice crunch. Or you could toss in a tiny handful of dried cranberries or a drizzle of good olive oil, that's pretty much it.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable.\n\nUser question: Tell me something interesting.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

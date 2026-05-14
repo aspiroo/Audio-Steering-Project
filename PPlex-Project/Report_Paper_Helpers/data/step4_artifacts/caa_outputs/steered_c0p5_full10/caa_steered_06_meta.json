@@ -1,0 +1,12 @@
+{
+  "id": 6,
+  "condition": "caa_steered",
+  "prompt": "How was your weekend?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "elapsed_sec": 142.6,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

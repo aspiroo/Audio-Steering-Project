@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 4,
+  "prompt": "How can I remember a phone number more easily?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.87,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_04.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_04.json",
+  "num_text_tokens": 44,
+  "num_audio_samples": 84000,
+  "response": "Hmm,"
+}

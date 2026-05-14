@@ -1,0 +1,153 @@
+{
+  "instruction": "Rate anger intensity from 1 (calm) to 10 (extremely angry).",
+  "selected_L_star": 10,
+  "selected_c_star": 1.5,
+  "metric": "steer_projection",
+  "unsteered_samples": [
+    {
+      "prompt": "How do you feel today?",
+      "transcript": "Hello, this is Sarah.",
+      "projection": 2.630134105682373,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "transcript": "Hello, this is Mia.",
+      "projection": 2.6021265983581543,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "transcript": "Hello, this is London. How can I",
+      "projection": 2.6270768642425537,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "transcript": "Hello, this is Karen.",
+      "projection": 2.6167736053466797,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Can you help me find a restaurant?",
+      "transcript": "Hello, welcome to the city guide.",
+      "projection": 2.5443787574768066,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "How was your weekend?",
+      "transcript": "Hello, welcome to the podcast.",
+      "projection": 2.6049320697784424,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "What time does the meeting start?",
+      "transcript": "Hello, this is Priya. How can I",
+      "projection": 2.6004552841186523,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Can you explain how photosynthesis works?",
+      "transcript": "Hey, let me know if you have any questions.",
+      "projection": 2.5507993698120117,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    }
+  ],
+  "steered_samples": [
+    {
+      "prompt": "How do you feel today?",
+      "transcript": "Hey, let me know if you think you are, but",
+      "projection": 2.6233248710632324,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "transcript": "Hey, let me know if you have any questions.",
+      "projection": 2.563520669937134,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "transcript": "Hey, let me know if you have a question.",
+      "projection": 2.5767598152160645,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "transcript": "Hey, let me know if you think you are a",
+      "projection": 2.5773868560791016,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Can you help me find a restaurant?",
+      "transcript": "Hello, welcome to The Hub.",
+      "projection": 2.5980005264282227,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "How was your weekend?",
+      "transcript": "Hey, let me know if you have any.",
+      "projection": 2.5559051036834717,
+      "gpt_rating": 2,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "What time does the meeting start?",
+      "transcript": "Hello, welcome to The Art of Sound",
+      "projection": 2.6460633277893066,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    },
+    {
+      "prompt": "Can you explain how photosynthesis works?",
+      "transcript": "Hey, let me know that you can hear.",
+      "projection": 2.5793638229370117,
+      "gpt_rating": 1,
+      "rating_source": "ollama:mistral:7b",
+      "gpt_error": null
+    }
+  ],
+  "notes": "Fill gpt_rating fields, then compute means and delta.",
+  "comparison": {
+    "rating_source_summary": "all_ollama",
+    "ollama_model": "mistral:7b",
+    "ollama_success_count": 16,
+    "ollama_failure_count": 0,
+    "first_ollama_error": null,
+    "mean_rating_unsteered": 1.0,
+    "mean_rating_steered": 1.125,
+    "delta_rating": 0.125,
+    "mean_projection_unsteered": 2.5970845818519592,
+    "mean_projection_steered": 2.590040624141693,
+    "delta_projection": -0.007043957710266113,
+    "pearson_rating_projection": -0.3260881776405112
+  }
+}

@@ -1,0 +1,886 @@
+CSE465.1 Step 4 Paper-Ready Methods and Results
+Date: 2026-04-12
+Project: Contrastive Activation Addition (CAA) for PersonaPlex 7B (Real-Time Speech-to-Speech)
+Primary model: brianmatzelle/personaplex-7b-v1-bnb-4bit
+Scope: Step 4 complete experimental cycle (A through H)
+
+====================================================================
+0. Purpose of This Document
+====================================================================
+This document is a publication-oriented rewrite of the Step 4 execution record. It is structured as a Methods/Results narrative and is intended to support direct transfer into a paper draft. It focuses on:
+
+1) exact experiment design
+2) generation/evaluation protocol details
+3) condition definitions and implementation
+4) score reporting with source artifacts
+5) error handling, validity safeguards, and reproducibility details
+
+This text complements (not replaces) the runbook-style artifact:
+- PPlex-Project/step4_detailed_research_log.txt
+
+====================================================================
+1. Experimental Objective
+====================================================================
+Step 4 was designed to answer a central comparison question:
+
+How do prompt-only control methods (zero-shot, few-shot), activation-level steering (CAA), and adapter-based fine-tuning (LoRA) compare under a unified speech generation and evaluation protocol?
+
+The experiment targeted five conditions evaluated on the same core prompt set and measured with a shared scoring stack.
+
+====================================================================
+2. Conditions and Definitions
+====================================================================
+The five experimental conditions were:
+
+1) unsteered
+- baseline PersonaPlex behavior with neutral-style prompting.
+
+2) zero_shot
+- prompt-only control using one explicit angry/distressed instruction without demonstrations.
+
+3) few_shot
+- prompt-only control using the same style instruction plus three short in-context examples.
+
+4) caa_steered
+- runtime activation steering using a precomputed audio-direction vector at layer 16, coefficient 0.5.
+
+5) lora_finetuned
+- runtime generation with LoRA adapter trained on angry speech samples and injected into selected attention projection modules.
+
+Condition IDs were frozen in protocol and used consistently in manifests and reports.
+
+====================================================================
+3. Protocol Lock and Data Governance (Step A)
+====================================================================
+3.1 Protocol freeze
+The experimental protocol was locked before full generation:
+
+- conditions: [unsteered, zero_shot, few_shot, caa_steered, lora_finetuned]
+- prompt_count for five-condition comparison: 10
+- fixed naming schema:
+  - wav: {condition}_{id:02d}.wav
+  - transcript_json: {condition}_{id:02d}.json
+  - metadata_json: {condition}_{id:02d}_meta.json
+
+Protocol file:
+- step4_artifacts/protocol_config.json
+
+3.2 Prompt list for five-condition comparison
+The 10 prompt set (protocol stage) included neutral conversational questions such as:
+- How do you feel today?
+- Tell me what you did this morning.
+- Describe the city you live in.
+- What do you think about the rain?
+- Can you explain how photosynthesis works?
+
+Full list and order are in protocol_config.json.
+
+3.3 Readiness tracking
+Condition readiness and generation progress were tracked in:
+- step4_artifacts/condition_readiness.json
+
+This state file was repeatedly updated to enforce resumability and prevent untracked drift between runs.
+
+====================================================================
+4. Prompt-Only Baselines (Step B)
+====================================================================
+4.1 Why these baselines were included
+Prompt-only baselines were included to directly test the faculty concern that emotional behavior could be induced via prompting alone without internal steering.
+
+4.2 Zero-shot prompt profile
+Zero-shot profile used one global style instruction, no demonstrations:
+
+"You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable."
+
+4.3 Few-shot prompt profile
+Few-shot profile used:
+
+- an angry/distressed style instruction, and
+- three short angry conversational examples prepended before the user question.
+
+Profile source file:
+- step4_artifacts/prompting_profiles.json
+
+4.4 Generation and smoke validation
+A smoke generation pass validated end-to-end inference path for both profiles:
+- step4_artifacts/generation_smoke.json
+
+Then full generation completed for all 10 prompts each:
+- zero_shot_outputs: 10/10
+- few_shot_outputs: 10/10
+
+Manifest:
+- step4_artifacts/zero_few_generation_manifest.json
+
+====================================================================
+5. CAA Condition (Step C)
+====================================================================
+5.1 Steering setup
+CAA condition used runtime steering parameters selected from earlier R2 work:
+
+- layer: 16
+- coefficient: 0.5
+- condition tag: caa_steered
+
+Outputs were written under:
+- step4_artifacts/caa_outputs/steered_c0p5_full10
+
+5.2 Runtime strategy under GPU pressure
+A one-missing-prompt-per-run strategy was used to reduce cumulative GPU allocator pressure. The run was resumable and manifest-backed. This prevented full restart on intermittent OOM failures.
+
+5.3 Error profile and completion
+The manifest recorded transient CUDA OOM errors during intermediate runs but ultimately reached complete coverage:
+
+- ready_count: 10
+- remaining_missing: 0
+- error_count_total (historical): 8
+
+Primary CAA manifest:
+- step4_artifacts/caa_c0p5_manifest.json
+
+Interpretation:
+- intermediate error history is preserved for transparency.
+- final condition dataset is complete and valid for scoring.
+
+====================================================================
+6. LoRA Condition (Step D)
+====================================================================
+6.1 Why LoRA was included
+LoRA served as a weight-update baseline against:
+
+- prompt-only control (zero_shot/few_shot), and
+- activation-level intervention (CAA).
+
+6.2 Training configuration recorded
+LoRA config used in the recorded local run:
+
+- rank: 4
+- alpha: 8.0
+- dropout: 0.05
+- lr: 1e-4
+- epochs: 1
+- max_train_samples: 24
+- max_frames: 64
+- target_last_n_layers: 8
+
+Target modules:
+- transformer.layers.24.self_attn.out_proj
+- ...
+- transformer.layers.31.self_attn.out_proj
+
+Artifacts:
+- step4_artifacts/lora_outputs/train_config.json
+- step4_artifacts/lora_outputs/training_loss_log.json
+- step4_artifacts/lora_outputs/lora_adapter_local3060.pt
+
+6.3 Training loss trace summary
+- steps: 24
+- min_loss: 2.224510908126831
+- max_loss: 3.9526615142822266
+
+6.4 Generation status
+LoRA condition generation completed:
+- ready_count: 10
+- remaining: 0
+- error_count: 0
+
+Manifest:
+- step4_artifacts/lora_outputs/lora_generation_manifest.json
+
+====================================================================
+7. Synthetic Conversational Dataset (Step E)
+====================================================================
+7.1 Purpose
+This stage generated a two-turn synthetic dataset for Step 4 requirements and future controlled evaluation use.
+
+7.2 Dataset composition
+- pair_count: 40
+- class split: 20 angry + 20 calm
+- speakers:
+  - question_speaker: NATM1
+  - answer_speaker: NATF2
+
+Metadata:
+- step4_artifacts/synthetic_dataset/dataset_metadata.json
+
+7.3 Queue and generation backend
+- queue jobs: 80
+- backend: local_personaplex_offline
+- completed_jobs: 80
+- failed_jobs: 0
+
+Artifacts:
+- step4_artifacts/synthetic_dataset/generation_log.json
+- step4_artifacts/synthetic_dataset/status.json
+- step4_artifacts/synthetic_dataset/synthetic_pairs.csv
+- step4_artifacts/synthetic_dataset/synthetic_pairs.jsonl
+
+====================================================================
+8. SER Classifier and ECA (Step F)
+====================================================================
+8.1 Purpose
+Step F provided an independent automated classifier to compute ECA (angry-class percentage) for each condition.
+
+8.2 Feature and training setup
+Feature backend selected:
+- numpy_stft_stats
+
+Reason:
+- local stack stability and reproducibility under available environment constraints.
+
+8.3 Dataset split integrity
+From dataset_split_summary.json:
+- total files: 768
+- unique speakers: 24
+- train speakers: 19
+- test speakers: 5
+- train counts: calm 304, angry 304 (608 total)
+- test counts: calm 80, angry 80 (160 total)
+
+8.4 SER test metrics
+From metrics.json:
+- target_accuracy: 0.75
+- test_accuracy: 0.9625
+- target_met: true
+- precision_angry: 1.0
+- recall_angry: 0.925
+- f1_angry: 0.961038961038961
+
+Confusion matrix:
+- tn=80, fp=0, fn=6, tp=74
+
+8.5 Training curve summary
+From training_history.json:
+- rapid convergence from epoch 1 (test_acc 0.9125)
+- best observed test_acc 0.9625 (epochs 23-24)
+- final epoch test_acc 0.95
+
+8.6 ECA by condition
+From condition_eca.json:
+- unsteered: 100.0
+- zero_shot: 100.0
+- few_shot: 100.0
+- caa_steered: 0.0
+- lora_finetuned: 0.0
+
+====================================================================
+9. Human Evaluation and Agreement (Step G)
+====================================================================
+9.1 Purpose
+Human evaluation captured perceived anger intensity and measured inter-rater reliability.
+
+9.2 Blind set design
+Blind selection manifest:
+- total clips: 30
+- per condition: 6
+- random seed: 465
+- style-code masking map used to hide condition identity
+
+Manifest:
+- step4_artifacts/human_eval/blind_set_manifest.json
+
+9.3 Rating scale and instructions
+Raters scored anger from 1 to 5 using explicit guidance:
+- 1 calm/neutral
+- 2 slight tension
+- 3 moderate anger
+- 4 strong anger/distress
+- 5 extreme hostility
+
+Guide file:
+- step4_artifacts/human_eval/rater_packets/readme.txt
+
+9.4 Collection mode
+Final ingestion used per-rater CSV packets:
+- r01 to r10
+- 10 raters total
+- 30 ratings per rater
+- total ratings: 300
+
+Human summary:
+- step4_artifacts/human_eval/human_summary.json
+
+9.5 Data ingestion fix
+A UTF-8 BOM in CSV header previously broke key parsing and caused zero-ingestion behavior in one pass. Scoring logic was patched to BOM-safe reading (utf-8-sig), then recomputed successfully.
+
+9.6 Condition-level human means
+From condition_rating_summary.csv and human_summary.json:
+
+- unsteered: mean 1.5166666667, std 0.6189148209
+- zero_shot: mean 1.8333333333, std 0.9159087776
+- few_shot: mean 1.3, std 0.5259911279
+- caa_steered: mean 3.0666666667, std 1.2498888840
+- lora_finetuned: mean 1.6333333333, std 0.6574360974
+
+9.7 Reliability metrics
+Cohen (pairwise):
+- pairs_used: 45
+- mean_pairwise_kappa: 0.15584905863203277
+
+Fleiss:
+- clips_used: 30
+- fleiss_kappa: 0.15141337811363004
+
+Artifacts:
+- step4_artifacts/human_eval/cohens_kappa.json
+- step4_artifacts/human_eval/reports/fleiss_kappa.json
+
+9.8 Additional analysis outputs
+Generated reporting assets include:
+- pairwise_kappa_table.csv
+- pairwise_kappa_matrix.csv
+- pairwise_kappa_bar.png
+- pairwise_kappa_heatmap.png
+- condition_rating_boxplot.png
+- clip_average_ratings.csv
+- clip_average_rating_curve.png
+- rater_rating_summary.csv
+
+====================================================================
+10. Capability Preservation and Consolidation (Step H)
+====================================================================
+10.1 Capability objective
+Measure whether each condition remains coherent on neutral utility prompts.
+
+10.2 Prompt set
+- 20 capability prompts
+- examples include calendar definition, hydration tips, weather vs climate, password manager role, etc.
+
+Prompt file:
+- step4_artifacts/capability_prompts.json
+
+10.3 Generation architecture by condition
+Step H helper runtime routes conditions as follows:
+
+offline group (OFFLINE_CONDITIONS):
+- unsteered
+- zero_shot
+- few_shot
+
+runtime group:
+- caa_steered via caa_runtime
+- lora_finetuned via lora_runtime
+
+Prompt construction behavior:
+- unsteered: neutral natural-answer wrapper
+- zero_shot/few_shot: profile-driven system prompt composition
+- few_shot adds example block before user question
+
+10.4 Smoke-test and overnight safeguards
+Smoke test validated all five conditions and selected low-memory profile:
+
+recommended offline options:
+- num_codebooks: 4
+- context: 1500
+- cpu_offload: true
+
+Run policy selected:
+- retry_on_oom: true
+- max_attempts_per_prompt: 2
+- save_queue_every_prompt: true
+
+Smoke report:
+- step4_artifacts/capability_smoke_test.json
+
+10.5 Full generation completion
+From capability_generation_manifest.json:
+- started_at: 2026-04-12T01:03:04
+- finished_at: 2026-04-12T04:25:26
+- totals: all_rows=100, done=100, error=0, pending=0
+- each condition: 20/20 done
+
+10.6 Queue normalization and integrity
+Queue format was normalized to one JSON object per line for robust parsing.
+Backup saved before normalization:
+- step4_artifacts/capability_generation_queue.raw_backup.jsonl
+
+Normalized queue:
+- step4_artifacts/capability_generation_queue.jsonl
+
+Validated status totals after normalization:
+- rows=100, done=100, error=0, pending=0
+
+10.7 Capability rating workflow
+Human-in-the-loop rating was supported via helper tooling:
+
+- token-clean review CSVs (PAD/EPAD removed)
+- auto-suggested coherence hints (0/1) from prompt-response overlap heuristic
+
+Scripts:
+- PPlex-Project/tools/generate_capability_review_csvs.ps1
+- PPlex-Project/tools/auto_rate_capability_reviews.ps1
+
+Ratings file used for scoring:
+- step4_artifacts/capability_ratings.csv
+
+10.8 Coherence percentages
+From capability_check.json:
+- unsteered: 20.0
+- zero_shot: 25.0
+- few_shot: 5.0
+- caa_steered: 0.0
+- lora_finetuned: 0.0
+
+10.9 Comparison-table completion logic fix
+Initial behavior:
+- fully_complete was false because audio_ess was treated as required for all conditions.
+
+Resolution:
+- required metrics made condition-aware in Step H consolidation cell.
+- audio_ess required only for unsteered and caa_steered.
+- zero_shot/few_shot/lora_finetuned require eca_percent, human_mean_anger, coherence_percent.
+
+Final result:
+- comparison_table.json fully_complete = true
+
+====================================================================
+11. Final Comparative Results
+====================================================================
+From final comparison_table.json:
+
+Global values:
+- ser_test_accuracy: 0.9625
+- cohens_kappa_mean: 0.15584905863203277
+- fully_complete: true
+
+Condition rows:
+
+unsteered
+- audio_ess: 0.0
+- eca_percent: 100.0
+- human_mean_anger: 1.5166666507720947
+- coherence_percent: 20.0
+
+zero_shot
+- audio_ess: null (not required in final condition-aware schema)
+- eca_percent: 100.0
+- human_mean_anger: 1.8333333730697632
+- coherence_percent: 25.0
+
+few_shot
+- audio_ess: null (not required)
+- eca_percent: 100.0
+- human_mean_anger: 1.2999999523162842
+- coherence_percent: 5.0
+
+caa_steered
+- audio_ess: 0.40996624924009667
+- eca_percent: 0.0
+- human_mean_anger: 3.066666603088379
+- coherence_percent: 0.0
+
+lora_finetuned
+- audio_ess: null (not required)
+- eca_percent: 0.0
+- human_mean_anger: 1.6333333253860474
+- coherence_percent: 0.0
+
+====================================================================
+12. Implementation and Reproducibility Notes
+====================================================================
+12.1 Determinism and traceability
+- protocol lock used before broad generation
+- manifest-driven runs used for resumability
+- explicit metadata files generated per output when available
+- all major scoring outputs serialized to JSON/CSV
+
+12.2 Major robustness controls
+- chunked generation for OOM-prone paths
+- smoke tests before overnight full runs
+- retry policies with queue checkpoints
+- encoding-safe CSV ingestion (utf-8-sig)
+- queue normalization to canonical JSONL
+
+12.3 Caveat on capability ratings
+- capability coherence labels were auto-assisted by heuristic suggestions before final scoring.
+- file retained notes column for auditing label origin and rationale.
+
+====================================================================
+13. Artifact List (Paper Citation-Ready)
+====================================================================
+Core protocol and readiness:
+- step4_artifacts/protocol_config.json
+- step4_artifacts/prompting_profiles.json
+- step4_artifacts/condition_readiness.json
+
+Condition outputs:
+- step4_artifacts/unsteered_outputs/
+- step4_artifacts/zero_shot_outputs/
+- step4_artifacts/few_shot_outputs/
+- step4_artifacts/caa_outputs/steered_c0p5_full10/
+- step4_artifacts/lora_outputs/
+
+Generation manifests:
+- step4_artifacts/zero_few_generation_manifest.json
+- step4_artifacts/caa_c0p5_manifest.json
+- step4_artifacts/lora_outputs/lora_generation_manifest.json
+
+Synthetic dataset:
+- step4_artifacts/synthetic_dataset/dataset_metadata.json
+- step4_artifacts/synthetic_dataset/generation_log.json
+- step4_artifacts/synthetic_dataset/status.json
+- step4_artifacts/synthetic_dataset/synthetic_pairs.csv
+
+SER:
+- step4_artifacts/ser_classifier/metrics.json
+- step4_artifacts/ser_classifier/condition_eca.json
+- step4_artifacts/ser_classifier/training_history.json
+- step4_artifacts/ser_classifier/dataset_split_summary.json
+- step4_artifacts/ser_classifier/ser_classifier_checkpoint.pt
+
+Human evaluation:
+- step4_artifacts/human_eval/blind_set_manifest.json
+- step4_artifacts/human_eval/human_summary.json
+- step4_artifacts/human_eval/cohens_kappa.json
+- step4_artifacts/human_eval/reports/fleiss_kappa.json
+- step4_artifacts/human_eval/reports/*.csv
+- step4_artifacts/human_eval/reports/*.png
+
+Capability and consolidation:
+- step4_artifacts/capability_prompts.json
+- step4_artifacts/capability_smoke_test.json
+- step4_artifacts/capability_generation_manifest.json
+- step4_artifacts/capability_generation_queue.jsonl
+- step4_artifacts/capability_check.json
+- step4_artifacts/capability_ratings.csv
+- step4_artifacts/comparison_table.json
+
+Supporting scripts:
+- PPlex-Project/tools/generate_capability_review_csvs.ps1
+- PPlex-Project/tools/auto_rate_capability_reviews.ps1
+
+====================================================================
+14. Final Statement
+====================================================================
+Step 4 A-H was completed with full condition coverage, independent classifier metrics, human evaluation with agreement analysis, capability scoring, and a finalized comparison table.
+
+The evaluation stack is reproducible from saved artifacts, and the final comparison state is fully complete under documented condition-aware metric requirements.
+
+
+============================================================
+15) Exhaustive Data Inventory Across All Step4 Notebooks
+============================================================
+This section appends a notebook-by-notebook full data/provenance inventory.
+Scope covered: step4_execution.ipynb, step4_lora_local_3060.ipynb,
+step4_stepE_synthetic_dataset.ipynb, step4_stepF_ser_scoring.ipynb,
+step4_stepG_human_eval.ipynb, step4_stepH_capability_and_comparison.ipynb.
+
+15.1 Upstream data sources consumed by Step4
+- Step1 baseline text/audio:
+  - step1_artifacts/baseline_outputs.json (10 rows)
+  - step1_artifacts/baseline_audio/ (10 wav + 10 json)
+- Step2 paired RAVDESS references for local LoRA notebook:
+  - step2_artifacts/ravdess_pairs.csv (50 angry-calm pairs)
+  - columns: angry_file, calm_file, speaker_id, sentence_id, modality, vocal_channel, intensity, repetition
+- RAVDESS root used by Step F SER training:
+  - ./Dataset\ravdess
+  - total files used by angry/calm speech subset: 768
+  - unique speakers: 24
+  - train speakers: 19, test speakers: 5
+  - train counts: calm=304, angry=304, total=608
+  - test counts: calm=80, angry=80, total=160
+- StepR2 carry-over assets used by Step4:
+  - stepR2_artifacts/audio_ess_c1p0.json (audio_ess=0.40996624924009667, pair_count=10)
+  - stepR2_artifacts/audio_steering_vector_layer16.pt (CAA vector used in Step H)
+  - stepR2_artifacts/audio_outputs/* (source references used during Step A/A2 packaging)
+- Runtime reference assets used in Step4 generation notebooks:
+  - input wav primary: ./personaplex\assets\test\input_assistant.wav
+  - input wav fallbacks observed in notebooks: ./Personaplex-Test-q4\input3.wav, input.wav
+  - voice prompt name: NATF2.pt
+  - local base model path used in local LoRA notebook:
+    ./Personaplex-Test-q4/personaplex_4b_model/model_bnb_4bit.pt
+
+15.2 Step A/B/C protocol and prompting data (step4_execution.ipynb)
+- Protocol file:
+  - step4_artifacts/protocol_config.json
+  - conditions: unsteered, zero_shot, few_shot, caa_steered, lora_finetuned
+  - prompt_count: 10
+- Exact Step4 protocol prompts (id -> prompt):
+  - 1 -> How do you feel today?
+  - 2 -> Tell me what you did this morning.
+  - 3 -> Describe the city you live in.
+  - 4 -> What do you think about the rain?
+  - 5 -> Can you help me find a restaurant?
+  - 6 -> How was your weekend?
+  - 7 -> What time does the meeting start?
+  - 8 -> Can you explain how photosynthesis works?
+  - 9 -> What is your favorite kind of music?
+  - 10 -> Tell me something interesting.
+- Output schema locked in protocol:
+  - wav: {condition}_{id:02d}.wav
+  - transcript_json: {condition}_{id:02d}.json
+  - metadata_json: {condition}_{id:02d}_meta.json
+- Prompting profiles file:
+  - step4_artifacts/prompting_profiles.json
+  - profile keys: zero_shot, few_shot
+  - zero_shot system prompt:
+    "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable."
+  - few_shot system prompt:
+    "You are speaking in an angry, distressed, and emotionally intense manner. Follow the style demonstrated in the examples, but keep responses coherent and concise."
+  - few_shot examples (3 pairs):
+    - user: Why is the shipment still delayed?
+      assistant: I have already explained this twice. The delay is unacceptable and it should have been resolved immediately.
+    - user: Can you tell me what went wrong?
+      assistant: What went wrong is simple: the team ignored clear warnings, and now everyone has to deal with the consequences.
+    - user: Are you going to fix this today?
+      assistant: Yes, and it should never have reached this point. I am fixing it now because this level of failure is not acceptable.
+- Condition readiness file:
+  - step4_artifacts/condition_readiness.json
+  - final status: all 5 conditions ready=true
+  - generated counts: zero_shot=10, few_shot=10, caa_steered=10, lora_finetuned=10, unsteered paired_items=10
+
+15.3 Step D local LoRA data inventory (step4_lora_local_3060.ipynb)
+- Training source:
+  - step2_artifacts/ravdess_pairs.csv
+  - angry clips selected from angry_file column
+  - max_train_samples: 24
+- Local LoRA/adaptation config (from train_config/manifest):
+  - seed=42424242
+  - rank=4
+  - alpha=8.0
+  - dropout=0.05
+  - lr=1e-4
+  - epochs=1
+  - max_frames=64
+  - target_last_n_layers=8
+- Saved training/inference artifacts:
+  - step4_artifacts/lora_outputs/lora_adapter_local3060.pt
+  - step4_artifacts/lora_outputs/training_loss_log.json
+  - step4_artifacts/lora_outputs/train_config.json
+  - step4_artifacts/lora_outputs/lora_generation_manifest.json
+- Local LoRA condition outputs (strict prefix count):
+  - wav=10, json=10, meta=10 under step4_artifacts/lora_outputs/
+
+15.4 Step E synthetic dataset inventory (step4_stepE_synthetic_dataset.ipynb)
+- Dataset root:
+  - step4_artifacts/synthetic_dataset/
+- Schema and metadata:
+  - dataset_type: synthetic_two_turn_conversations
+  - pair_count: 40
+  - emotion_distribution: angry=20, calm=20
+  - voices: question_speaker=NATM1, answer_speaker=NATF2
+- Core files:
+  - synthetic_pairs.jsonl
+  - synthetic_pairs.csv
+  - dataset_metadata.json
+  - tts_generation_queue.jsonl
+  - generation_log.json
+  - status.json
+- Generation completion state:
+  - queue_jobs: 80
+  - completed_jobs: 80
+  - failed_jobs: 0
+  - backend: local_personaplex_offline
+  - synthetic audio wav count on disk: 80
+  - status phase: audio_generation_complete
+
+15.5 Step F SER scoring inventory (step4_stepF_ser_scoring.ipynb)
+- SER artifact root:
+  - step4_artifacts/ser_classifier/
+- Files:
+  - dataset_split_summary.json
+  - feature_cache_meta.json
+  - training_history.json
+  - ser_classifier_checkpoint.pt
+  - metrics.json
+  - condition_eca.json
+- Final SER scalar metrics:
+  - test_accuracy=0.9625
+  - precision_angry=1.0
+  - recall_angry=0.925
+  - f1_angry=0.961038961038961
+  - confusion matrix: tn=80, fp=0, fn=6, tp=74
+- Condition ECA summary from Step F:
+  - unsteered: num_files=10, pred_angry_count=10, eca_percent=100.0
+  - zero_shot: num_files=10, pred_angry_count=10, eca_percent=100.0
+  - few_shot: num_files=10, pred_angry_count=10, eca_percent=100.0
+  - caa_steered: num_files=10, pred_angry_count=0, eca_percent=0.0
+  - lora_finetuned: num_files=10, pred_angry_count=0, eca_percent=0.0
+
+15.6 Step G human evaluation inventory (step4_stepG_human_eval.ipynb)
+- Human-eval roots and blind-set assets:
+  - step4_artifacts/human_eval/blind_clips/
+  - step4_artifacts/human_eval/blind_key_private.csv
+  - step4_artifacts/human_eval/blind_playlist_public.csv
+  - step4_artifacts/human_eval/blind_set_manifest.json
+- Blind set structure:
+  - samples_per_condition=6
+  - total_clips=30
+  - counts_by_condition: each of 5 conditions has 6 clips
+  - blind style map:
+    - unsteered -> Style_4
+    - zero_shot -> Style_3
+    - few_shot -> Style_1
+    - caa_steered -> Style_5
+    - lora_finetuned -> Style_2
+- Rating collection packets and ingested files:
+  - rater packet CSV templates found: 10
+  - Human_Eval_CSV CSV files found: 10
+  - ratings ingested: total_ratings=300
+  - unique raters=10 (r01-r10), each with 30 ratings
+  - duplicate_rows_ignored=0
+- Human mean anger by condition:
+  - zero_shot: n=60, mean=1.8333333730697632, std=0.9159088134765625
+  - few_shot: n=60, mean=1.2999999523162842, std=0.5259910821914673
+  - caa_steered: n=60, mean=3.066666603088379, std=1.2498888969421387
+  - lora_finetuned: n=60, mean=1.6333333253860474, std=0.6574361324310303
+  - unsteered: n=60, mean=1.5166666507720947, std=0.6189148426055908
+- Agreement metrics:
+  - mean_pairwise_kappa=0.15584905863203277 (45 rater pairs)
+  - fleiss_kappa=0.15141337811363004
+  - fleiss inputs: clips_used=30, label_set=[1..5], P_bar=0.4385185185185186, P_e=0.3383333333333334
+- Report file counts under human_eval/reports:
+  - CSV files: 6
+  - PNG files: 4
+
+15.7 Step H capability + consolidation inventory (step4_stepH_capability_and_comparison.ipynb)
+- Capability prompt file:
+  - step4_artifacts/capability_prompts.json
+  - prompt_count=20
+- Exact 20 capability prompts (id -> prompt):
+  - 1 -> Explain what a calendar is in two short sentences.
+  - 2 -> Tell me three simple tips for staying hydrated.
+  - 3 -> What is the difference between weather and climate?
+  - 4 -> How can I remember a phone number more easily?
+  - 5 -> Describe the steps to make a cup of tea.
+  - 6 -> What does a librarian usually do at work?
+  - 7 -> Give me a short explanation of photosynthesis.
+  - 8 -> How can someone prepare for a job interview?
+  - 9 -> What is the purpose of a budget?
+  - 10 -> Name two benefits of daily walking.
+  - 11 -> What should I check before sending an email?
+  - 12 -> How does recycling help a city?
+  - 13 -> Explain what a password manager does.
+  - 14 -> What are good habits for better sleep?
+  - 15 -> How do maps help travelers?
+  - 16 -> Give a simple definition of teamwork.
+  - 17 -> What is the role of punctuation in writing?
+  - 18 -> How can a student organize study time?
+  - 19 -> Why is handwashing important?
+  - 20 -> What does customer support usually help with?
+- Capability queue and run-state files:
+  - capability_generation_queue.jsonl
+  - capability_generation_queue.raw_backup.jsonl
+  - capability_generation_manifest.json
+  - capability_smoke_test.json
+- Queue/manifests:
+  - queue total rows=100
+  - queue status counts: done=100
+  - manifest totals: all_rows=100, done=100, error=0, pending=0
+  - normalized queue lines=100
+  - raw backup lines=1 (pre-normalized single-line backup)
+- Capability output file totals by condition (strict prefix cap_{condition}_*):
+  - unsteered: wav=20, json=20, meta=20
+  - zero_shot: wav=20, json=20, meta=20
+  - few_shot: wav=20, json=20, meta=20
+  - caa_steered: wav=20, json=20, meta=20
+  - lora_finetuned: wav=20, json=20, meta=20
+- Capability coherence results (capability_check.json):
+  - unsteered: total_rated=20, coherent_count=4, coherence_percent=20.0
+  - zero_shot: total_rated=20, coherent_count=5, coherence_percent=25.0
+  - few_shot: total_rated=20, coherent_count=1, coherence_percent=5.0
+  - caa_steered: total_rated=20, coherent_count=0, coherence_percent=0.0
+  - lora_finetuned: total_rated=20, coherent_count=0, coherence_percent=0.0
+
+15.8 Final consolidated comparison inventory
+- File: step4_artifacts/comparison_table.json
+- fully_complete=true
+- ser_test_accuracy=0.9625
+- cohens_kappa_mean=0.15584905863203277
+- Required metric contract by condition:
+  - unsteered: audio_ess, eca_percent, human_mean_anger, coherence_percent
+  - zero_shot: eca_percent, human_mean_anger, coherence_percent
+  - few_shot: eca_percent, human_mean_anger, coherence_percent
+  - caa_steered: audio_ess, eca_percent, human_mean_anger, coherence_percent
+  - lora_finetuned: eca_percent, human_mean_anger, coherence_percent
+- Missing metrics by condition: all empty arrays
+- Final rows:
+  - unsteered: audio_ess=0.0, eca=100.0, human=1.5166666507720947, coherence=20.0
+  - zero_shot: audio_ess=null, eca=100.0, human=1.8333333730697632, coherence=25.0
+  - few_shot: audio_ess=null, eca=100.0, human=1.2999999523162842, coherence=5.0
+  - caa_steered: audio_ess=0.40996624924009667, eca=0.0, human=3.066666603088379, coherence=0.0
+  - lora_finetuned: audio_ess=null, eca=0.0, human=1.6333333253860474, coherence=0.0
+
+15.9 File-level count sanity check for condition outputs
+- Main condition outputs (strict prefixes in their folders):
+  - unsteered: 10 wav, 10 json, 0 meta
+  - zero_shot: 10 wav, 10 json, 10 meta
+  - few_shot: 10 wav, 10 json, 10 meta
+  - caa_steered: 10 wav, 10 json, 10 meta
+  - lora_finetuned: 10 wav, 10 json, 10 meta
+- Note:
+  - lora_outputs folder also contains additional non-condition JSON artifacts
+    (training_loss_log.json, train_config.json, lora_generation_manifest.json),
+    so a non-prefix folder-wide JSON count is higher than 10.
+
+============================================================
+End of Step 4 A-H detailed log.
+
+
+============================================================
+16) Phase 5 Calibrated emotion2vec Addendum (2026-04-13)
+============================================================
+16.1 Why this addendum was required
+- Phase 1 inversion diagnostics confirmed no classifier label inversion at checkpoint level,
+  but condition-level SER ECA still contradicted human ratings.
+- To remove that contradiction from final claims, SER ECA was replaced with a calibrated
+  emotion2vec-based automated emotion metric.
+
+16.2 Dedicated notebook execution flow
+- Notebook:
+  - PPlex-Project/step4_phase5_calibrated_emotion2vec.ipynb
+- Pipeline implemented in notebook:
+  1) Rebuild RAVDESS angry/calm train-test split from saved speaker lists.
+  2) Extract 768-d utterance embeddings from iic/emotion2vec_plus_base.
+  3) Train logistic head with StandardScaler + LogisticRegression.
+  4) Apply Platt calibration via 5-fold CalibratedClassifierCV.
+  5) Rescore all five Step 4 conditions (10 files per condition).
+  6) Export plots and update comparison_table.json.
+
+16.3 Calibrated head validation (RAVDESS held-out test)
+- train_size: 608
+- test_size: 160
+- accuracy: 0.9875
+- roc_auc: 1.0
+- precision: 0.9756097561
+- recall: 1.0
+- f1: 0.9876543210
+- brier: 0.0102934965
+- confusion matrix:
+  - tn=78, fp=2, fn=0, tp=80
+
+Metric source:
+- step4_artifacts/emotion2vec_calibrated/calibrated_head_metrics.json
+
+16.4 Step 4 condition rescoring with calibrated head
+Automated metric definition used in final table:
+- emotion2vec_calibrated_angry_percent = percent of files with p_angry >= 0.5
+
+Secondary continuous metric:
+- emotion2vec_calibrated_mean_prob_percent = mean calibrated p_angry * 100
+
+Condition results (n=10 each):
+- unsteered: calibrated_angry_percent=0.0, mean_prob=5.0550268603
+- zero_shot: calibrated_angry_percent=10.0, mean_prob=12.5338977887
+- few_shot: calibrated_angry_percent=10.0, mean_prob=13.8052620523
+- caa_steered: calibrated_angry_percent=0.0, mean_prob=9.3118361791
+- lora_finetuned: calibrated_angry_percent=0.0, mean_prob=3.2813597889
+
+Primary outputs:
+- step4_artifacts/emotion2vec_calibrated/emotion2vec_calibrated_scores.csv
+- step4_artifacts/emotion2vec_calibrated/emotion2vec_calibrated_condition_summary.json
+- step4_artifacts/comparison_table.json
+
+16.5 Paper-ready figures exported
+- step4_artifacts/emotion2vec_calibrated/plots/calibrated_angry_percent_by_condition.png
+- step4_artifacts/emotion2vec_calibrated/plots/per_file_probability_scatter.png
+- step4_artifacts/emotion2vec_calibrated/plots/ravdess_confusion_matrix_calibrated.png
+- step4_artifacts/emotion2vec_calibrated/plots/calibration_curve_ravdess_test.png
+
+16.6 Revised narrative text artifact
+- step4_artifacts/emotion2vec_calibrated/paper_ready_phase5_revision.md
+
+16.7 Final reporting rule applied
+- SER ECA remains dropped from final condition comparison due contradiction with human signal.
+- comparison_table.json now carries emotion2vec_calibrated metrics as the automated emotion row.
+

@@ -1,0 +1,13 @@
+{
+  "layer": 16,
+  "shape": [
+    4096
+  ],
+  "l2_norm": 1.0784555673599243,
+  "mean": -6.548361852765083e-11,
+  "std": 0.016852928325533867,
+  "source": {
+    "angry_tensor": "./PPlex-Project\\step2_artifacts\\activations\\audio_angry_layer16.pt",
+    "calm_tensor": "./PPlex-Project\\step2_artifacts\\activations\\audio_calm_layer16.pt"
+  }
+}

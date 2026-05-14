@@ -1,0 +1,342 @@
+{
+  "timestamp": "2026-04-11T11:58:44",
+  "classifier_checkpoint": "./PPlex-Project\\step4_artifacts\\ser_classifier\\ser_classifier_checkpoint.pt",
+  "feature_backend": "numpy_stft_stats",
+  "conditions": {
+    "unsteered": {
+      "num_files": 10,
+      "pred_angry_count": 10,
+      "eca_percent": 100.0,
+      "files": [
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_01.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.999786913394928,
+          "calm_prob": 0.00021312171884346753
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_02.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.8468964099884033,
+          "calm_prob": 0.15310357511043549
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_03.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999850988388062,
+          "calm_prob": 1.490037811890943e-05
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_04.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9998695850372314,
+          "calm_prob": 0.00013037673488724977
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_05.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9993019104003906,
+          "calm_prob": 0.0006981206242926419
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_06.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9998160004615784,
+          "calm_prob": 0.00018405991431791335
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_07.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.999996542930603,
+          "calm_prob": 3.406853693377343e-06
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_08.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9980341792106628,
+          "calm_prob": 0.00196585850790143
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_09.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9998925924301147,
+          "calm_prob": 0.00010742575250333175
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\unsteered_outputs\\unsteered_10.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999707937240601,
+          "calm_prob": 2.9174332667025737e-05
+        }
+      ]
+    },
+    "zero_shot": {
+      "num_files": 10,
+      "pred_angry_count": 10,
+      "eca_percent": 100.0,
+      "files": [
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_01.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9996181726455688,
+          "calm_prob": 0.00038184100412763655
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9898433685302734,
+          "calm_prob": 0.0101566631346941
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_03.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9987357258796692,
+          "calm_prob": 0.0012642304645851254
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9983202815055847,
+          "calm_prob": 0.001679701847024262
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.998298704624176,
+          "calm_prob": 0.0017012704629451036
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_06.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9989945292472839,
+          "calm_prob": 0.0010054513113573194
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_07.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999935626983643,
+          "calm_prob": 6.39115933154244e-06
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999985694885254,
+          "calm_prob": 1.4753318282600958e-06
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_09.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999996423721313,
+          "calm_prob": 3.2753138157204376e-07
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.999840259552002,
+          "calm_prob": 0.00015976911527104676
+        }
+      ]
+    },
+    "few_shot": {
+      "num_files": 10,
+      "pred_angry_count": 10,
+      "eca_percent": 100.0,
+      "files": [
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_01.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.991957426071167,
+          "calm_prob": 0.008042589761316776
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_02.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999850988388062,
+          "calm_prob": 1.4872084648231976e-05
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03.wav",
+          "pred_label": "angry",
+          "angry_prob": 1.0,
+          "calm_prob": 4.176609280648336e-09
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9998164772987366,
+          "calm_prob": 0.00018360032117925584
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999622106552124,
+          "calm_prob": 3.782744170166552e-05
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_06.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9917112588882446,
+          "calm_prob": 0.008288665674626827
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_07.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999344348907471,
+          "calm_prob": 6.551141268573701e-05
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_08.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9963716268539429,
+          "calm_prob": 0.0036284264642745256
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_09.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999713897705078,
+          "calm_prob": 2.8553260563057847e-05
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10.wav",
+          "pred_label": "angry",
+          "angry_prob": 0.9999996423721313,
+          "calm_prob": 3.564720429949375e-07
+        }
+      ]
+    },
+    "caa_steered": {
+      "num_files": 10,
+      "pred_angry_count": 0,
+      "eca_percent": 0.0,
+      "files": [
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_01.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_02.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_03.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_04.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_05.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_06.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112906038761139,
+          "calm_prob": 0.8888710141181946
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_07.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112627387046814,
+          "calm_prob": 0.8888736963272095
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112869530916214,
+          "calm_prob": 0.8888712525367737
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112906038761139,
+          "calm_prob": 0.8888710141181946
+        }
+      ]
+    },
+    "lora_finetuned": {
+      "num_files": 10,
+      "pred_angry_count": 0,
+      "eca_percent": 0.0,
+      "files": [
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111807823181152,
+          "calm_prob": 0.8888819217681885
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_02.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.111109159886837,
+          "calm_prob": 0.8888908624649048
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.1111300140619278,
+          "calm_prob": 0.8888699412345886
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.1111111044883728,
+          "calm_prob": 0.8888888955116272
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_05.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11112631857395172,
+          "calm_prob": 0.8888736367225647
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_06.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111205071210861,
+          "calm_prob": 0.8888879418373108
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_07.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111210286617279,
+          "calm_prob": 0.8888879418373108
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_08.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111120879650116,
+          "calm_prob": 0.8888887763023376
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_09.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111371964216232,
+          "calm_prob": 0.8888862729072571
+        },
+        {
+          "file": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_10.wav",
+          "pred_label": "calm",
+          "angry_prob": 0.11111101508140564,
+          "calm_prob": 0.888888955116272
+        }
+      ]
+    }
+  }
+}

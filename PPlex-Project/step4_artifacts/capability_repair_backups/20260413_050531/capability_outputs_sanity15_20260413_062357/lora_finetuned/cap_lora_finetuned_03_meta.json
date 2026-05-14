@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 3,
+  "prompt": "What is the difference between weather and climate?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 112.43,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_03.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Hmm, Yeah, you can add a little bit of oil, butter, or even a splash of soy sauce, that helps keep the grains separate, or you can toss in a pinch of salt, that also dries the surface a bit, and that keeps it from getting sticky."
+}

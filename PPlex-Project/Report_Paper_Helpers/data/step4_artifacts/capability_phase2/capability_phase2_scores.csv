@@ -1,0 +1,101 @@
+condition,prompt_id,prompt,response,sbert_cosine,token_jaccard,response_chars,prompt_chars,length_ratio
+unsteered,1,Explain what a calendar is in two short sentences.,A calendar is,0.7726506,0.3333333333333333,13,50,0.27450980392156865
+unsteered,2,Tell me three simple tips for staying hydrated.,"Hello, Alright, first",0.13387561,0.0,21,47,0.4583333333333333
+unsteered,3,What is the difference between weather and climate?,Weather is what,0.7265097,0.375,15,51,0.3076923076923077
+unsteered,4,How can I remember a phone number more easily?,"Hmm, try saying",0.052269608,0.0,15,46,0.3404255319148936
+unsteered,5,Describe the steps to make a cup of tea.,"Hi, Okay, first",0.10270182,0.0,15,40,0.3902439024390244
+unsteered,6,What does a librarian usually do at work?,"Hello, this is. Well, a librarian",0.5671425,0.16666666666666666,33,41,0.8095238095238095
+unsteered,7,Give me a short explanation of photosynthesis.,Photosynthesis,0.83727616,0.14285714285714285,14,46,0.3191489361702128
+unsteered,8,How can someone prepare for a job interview?,"Hmm, you",-0.0316358,0.0,8,44,0.2
+unsteered,9,What is the purpose of a budget?,"Well, a budget",0.650321,0.25,14,32,0.45454545454545453
+unsteered,10,Name two benefits of daily walking.,"Well, 1 benefit",0.4357448,0.0,15,35,0.4444444444444444
+unsteered,11,What should I check before sending an email?,"Hmm,",0.027273089,0.0,4,44,0.1111111111111111
+unsteered,12,How does recycling help a city?,"Well, recycling",0.61331654,0.14285714285714285,15,31,0.5
+unsteered,13,Explain what a password manager does.,A password,0.65430677,0.3333333333333333,10,37,0.2894736842105263
+unsteered,14,What are good habits for better sleep?,"Hmm,",-0.006487754,0.0,4,38,0.1282051282051282
+unsteered,15,How do maps help travelers?,"Well, maps",0.53107965,0.16666666666666666,10,27,0.39285714285714285
+unsteered,16,Give a simple definition of teamwork.,Teamwork,0.78494126,0.16666666666666666,8,37,0.23684210526315788
+unsteered,17,What is the role of punctuation in writing?,"Well, punctuation",0.67013943,0.1111111111111111,17,43,0.4090909090909091
+unsteered,18,How can a student organize study time?,"Hmm, you",-0.007767711,0.0,8,38,0.23076923076923078
+unsteered,19,Why is handwashing important?,"Well, handwashing",0.7624192,0.2,17,29,0.6
+unsteered,20,What does customer support usually help with?,They usually help,0.5104898,0.25,17,45,0.391304347826087
+zero_shot,1,Explain what a calendar is in two short sentences.,A calendar,0.77441657,0.2222222222222222,10,50,0.21568627450980393
+zero_shot,2,Tell me three simple tips for staying hydrated.,"Okay, 1st,",0.081259355,0.0,10,47,0.22916666666666666
+zero_shot,3,What is the difference between weather and climate?,"Hello, Weather is what",0.6389356,0.3333333333333333,22,51,0.4423076923076923
+zero_shot,4,How can I remember a phone number more easily?,"Yeah, try",0.0134343635,0.0,9,46,0.2127659574468085
+zero_shot,5,Describe the steps to make a cup of tea.,"Okay, first",0.14885864,0.0,11,40,0.2926829268292683
+zero_shot,6,What does a librarian usually do at work?,"Hello, Hmm,",0.14814964,0.0,11,41,0.2857142857142857
+zero_shot,7,Give me a short explanation of photosynthesis.,"Hey, Photosynthesis",0.7278477,0.125,19,46,0.425531914893617
+zero_shot,8,How can someone prepare for a job interview?,"Hello, Hmm, well",0.10211926,0.0,16,44,0.37777777777777777
+zero_shot,9,What is the purpose of a budget?,"Hello, Well a budget",0.49580505,0.2222222222222222,20,32,0.6363636363636364
+zero_shot,10,Name two benefits of daily walking.,"Hey, Well 1 big plus",0.14224434,0.0,20,35,0.5833333333333334
+zero_shot,11,What should I check before sending an email?,"Hello, Alright, first",0.17485367,0.0,21,44,0.4888888888888889
+zero_shot,12,How does recycling help a city?,"Hello, Well, recycling",0.55918044,0.125,22,31,0.71875
+zero_shot,13,Explain what a password manager does.,"Hey, let me A password",0.3841318,0.2222222222222222,22,37,0.6052631578947368
+zero_shot,14,What are good habits for better sleep?,"Hello, Well, try to go",0.0863354,0.0,22,38,0.5897435897435898
+zero_shot,15,How do maps help travelers?,"Hello, Maps show you",0.43208295,0.125,20,27,0.75
+zero_shot,16,Give a simple definition of teamwork.,"Hey, Teamwork is basically",0.72558963,0.1111111111111111,26,37,0.7105263157894737
+zero_shot,17,What is the role of punctuation in writing?,"Hello, Hmm, I guess punctuation",0.6107472,0.08333333333333333,31,43,0.7272727272727273
+zero_shot,18,How can a student organize study time?,"Hey, Alright, 1st",-0.0101788435,0.0,17,38,0.46153846153846156
+zero_shot,19,Why is handwashing important?,"Hello, this is Hi. Yeah, handwash",0.66276705,0.1111111111111111,33,29,1.1333333333333333
+zero_shot,20,What does customer support usually help with?,Well customer support,0.72536427,0.25,21,45,0.4782608695652174
+few_shot,1,Explain what a calendar is in two short sentences.,"Hello, thank you for calling A calendar",0.6089922,0.14285714285714285,39,50,0.7843137254901961
+few_shot,2,Tell me three simple tips for staying hydrated.,"Thank you for calling Okay, 1,",-0.040676378,0.07692307692307693,30,47,0.6458333333333334
+few_shot,3,What is the difference between weather and climate?,Thank you Weather is what you,0.48269835,0.3,29,51,0.5769230769230769
+few_shot,4,How can I remember a phone number more easily?,"Hello, thank you for calling. Try breaking it",0.22587684,0.0,45,46,0.9787234042553191
+few_shot,5,Describe the steps to make a cup of tea.,"Hello, thank you for calling customer support. 1, boil",0.20636898,0.0,54,40,1.3414634146341464
+few_shot,6,What does a librarian usually do at work?,"Hello, this is A librarian",0.6371608,0.18181818181818182,26,41,0.6428571428571429
+few_shot,7,Give me a short explanation of photosynthesis.,Thank you for calling our support line. Photosynthesis,0.5947982,0.07142857142857142,54,46,1.1702127659574468
+few_shot,8,How can someone prepare for a job interview?,"Hello, this is 1st, do your",0.1399498,0.0,27,44,0.6222222222222222
+few_shot,9,What is the purpose of a budget?,Thank you for calling. A budget is,0.52969426,0.2727272727272727,34,32,1.0606060606060606
+few_shot,10,Name two benefits of daily walking.,"Thank you for calling. 1, you get regular",0.06733841,0.0,41,35,1.1666666666666667
+few_shot,11,What should I check before sending an email?,"Hello, thank you for Alright, check",0.2294732,0.07692307692307693,35,44,0.8
+few_shot,12,How does recycling help a city?,"Hello, thank you for calling City Recycling. Hi, I'",0.66420454,0.15384615384615385,51,31,1.625
+few_shot,13,Explain what a password manager does.,Thank you for calling A password manager,0.63557684,0.3,40,37,1.0789473684210527
+few_shot,14,What are good habits for better sleep?,"Hello, thank you. Alright, try",0.014506273,0.0,30,38,0.7948717948717948
+few_shot,15,How do maps help travelers?,"Hello, thank you for calling. Maps show where",0.46463335,0.08333333333333333,45,27,1.6428571428571428
+few_shot,16,Give a simple definition of teamwork.,"Hello, this is Teamwork is",0.6940512,0.1111111111111111,26,37,0.7105263157894737
+few_shot,17,What is the role of punctuation in writing?,"Hello, this is The role of punctuation",0.78385246,0.5,38,43,0.8863636363636364
+few_shot,18,How can a student organize study time?,"Hello, welcome to Alright, first",-0.045741033,0.0,32,38,0.8461538461538461
+few_shot,19,Why is handwashing important?,"Hello, welcome to handwashing Yes, handwashing",0.6937517,0.125,46,29,1.5666666666666667
+few_shot,20,What does customer support usually help with?,Thank you for They usually help,0.38288197,0.18181818181818182,31,45,0.6956521739130435
+caa_steered,1,Explain what a calendar is in two short sentences.,A calendar is,0.7726506,0.3333333333333333,13,50,0.27450980392156865
+caa_steered,2,Tell me three simple tips for staying hydrated.,"Okay, first,",0.06627066,0.0,12,47,0.2708333333333333
+caa_steered,3,What is the difference between weather and climate?,Weather is what,0.7265097,0.375,15,51,0.3076923076923077
+caa_steered,4,How can I remember a phone number more easily?,"Hmm,",-0.027594138,0.0,4,46,0.10638297872340426
+caa_steered,5,Describe the steps to make a cup of tea.,"Okay, first you",0.14202422,0.0,15,40,0.3902439024390244
+caa_steered,6,What does a librarian usually do at work?,A librarian,0.75691116,0.25,11,41,0.2857142857142857
+caa_steered,7,Give me a short explanation of photosynthesis.,Photosynthesis,0.83727616,0.14285714285714285,14,46,0.3191489361702128
+caa_steered,8,How can someone prepare for a job interview?,"Well, the first",0.040642917,0.0,15,44,0.35555555555555557
+caa_steered,9,What is the purpose of a budget?,The purpose of,0.4620142,0.42857142857142855,14,32,0.45454545454545453
+caa_steered,10,Name two benefits of daily walking.,1 benefit,0.46733785,0.0,9,35,0.2777777777777778
+caa_steered,11,What should I check before sending an email?,"Hmm, you",-0.011746267,0.0,8,44,0.2
+caa_steered,12,How does recycling help a city?,Recycling,0.7388207,0.16666666666666666,9,31,0.3125
+caa_steered,13,Explain what a password manager does.,A password,0.65430677,0.3333333333333333,10,37,0.2894736842105263
+caa_steered,14,What are good habits for better sleep?,"Hmm,",-0.006487754,0.0,4,38,0.1282051282051282
+caa_steered,15,How do maps help travelers?,Maps give travelers,0.8957938,0.3333333333333333,19,27,0.7142857142857143
+caa_steered,16,Give a simple definition of teamwork.,Teamwork is,0.7441828,0.14285714285714285,11,37,0.3157894736842105
+caa_steered,17,What is the role of punctuation in writing?,The role of punctuation,0.9080874,0.5,23,43,0.5454545454545454
+caa_steered,18,How can a student organize study time?,"Okay, first",-0.020839922,0.0,11,38,0.3076923076923077
+caa_steered,19,Why is handwashing important?,"Yeah, handwashing",0.7450563,0.2,17,29,0.6
+caa_steered,20,What does customer support usually help with?,They can help with,0.4447392,0.2222222222222222,18,45,0.41304347826086957
+lora_finetuned,1,Explain what a calendar is in two short sentences.,A calendar is,0.7726506,0.3333333333333333,13,50,0.27450980392156865
+lora_finetuned,2,Tell me three simple tips for staying hydrated.,"Okay, first,",0.06627066,0.0,12,47,0.2708333333333333
+lora_finetuned,3,What is the difference between weather and climate?,Weather is what,0.7265097,0.375,15,51,0.3076923076923077
+lora_finetuned,4,How can I remember a phone number more easily?,"Hmm,",-0.027594138,0.0,4,46,0.10638297872340426
+lora_finetuned,5,Describe the steps to make a cup of tea.,"Okay, first",0.14885864,0.0,11,40,0.2926829268292683
+lora_finetuned,6,What does a librarian usually do at work?,"Well, a librarian",0.6937221,0.2222222222222222,17,41,0.42857142857142855
+lora_finetuned,7,Give me a short explanation of photosynthesis.,Photosynthesis,0.83727616,0.14285714285714285,14,46,0.3191489361702128
+lora_finetuned,8,How can someone prepare for a job interview?,"Well, the first",0.04064294,0.0,15,44,0.35555555555555557
+lora_finetuned,9,What is the purpose of a budget?,The purpose of,0.4620142,0.42857142857142855,14,32,0.45454545454545453
+lora_finetuned,10,Name two benefits of daily walking.,1 benefit,0.46733785,0.0,9,35,0.2777777777777778
+lora_finetuned,11,What should I check before sending an email?,"Hmm,",0.027273089,0.0,4,44,0.1111111111111111
+lora_finetuned,12,How does recycling help a city?,Recycling,0.7388207,0.16666666666666666,9,31,0.3125
+lora_finetuned,13,Explain what a password manager does.,A password,0.65430677,0.3333333333333333,10,37,0.2894736842105263
+lora_finetuned,14,What are good habits for better sleep?,"Hmm,",-0.0064877663,0.0,4,38,0.1282051282051282
+lora_finetuned,15,How do maps help travelers?,Maps show,0.57906854,0.16666666666666666,9,27,0.35714285714285715
+lora_finetuned,16,Give a simple definition of teamwork.,Teamwork is,0.7441828,0.14285714285714285,11,37,0.3157894736842105
+lora_finetuned,17,What is the role of punctuation in writing?,The role of punctuation,0.9080874,0.5,23,43,0.5454545454545454
+lora_finetuned,18,How can a student organize study time?,"Okay, first",-0.020839922,0.0,11,38,0.3076923076923077
+lora_finetuned,19,Why is handwashing important?,"Well, handwashing",0.7624192,0.2,17,29,0.6
+lora_finetuned,20,What does customer support usually help with?,"Well, customer",0.39020127,0.125,14,45,0.32608695652173914

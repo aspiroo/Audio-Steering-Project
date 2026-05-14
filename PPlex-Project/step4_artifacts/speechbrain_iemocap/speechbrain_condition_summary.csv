@@ -1,0 +1,6 @@
+condition,n_files,speechbrain_pred_angry_count,speechbrain_mean_angry_probability,speechbrain_angry_percent,speechbrain_mean_angry_probability_percent
+caa_steered,10,5,0.48303317104255256,50.0,48.30331710425526
+few_shot,10,0,0.007987270206521657,0.0,0.7987270206521657
+lora_finetuned,10,0,5.630826475495205e-07,0.0,5.630826475495205e-05
+unsteered,10,0,4.780132036974472e-07,0.0,4.780132036974472e-05
+zero_shot,10,0,3.2386152643004705e-08,0.0,3.2386152643004706e-06

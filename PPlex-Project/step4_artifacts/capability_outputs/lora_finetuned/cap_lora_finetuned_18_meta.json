@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 18,
+  "prompt": "How can a student organize study time?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 19.9,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_18.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_18.json",
+  "num_text_tokens": 42,
+  "num_audio_samples": 79520,
+  "response": "Okay, first"
+}

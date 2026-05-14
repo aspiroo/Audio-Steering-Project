@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 2,
+  "prompt": "Tell me three simple tips for staying hydrated.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 113.24,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_02.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_02.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Hmm, Yeah, you could sprinkle a little bit of fresh chopped parsley or cilantro on top, or even a squeeze of lemon or lime juice, that adds a bright color."
+}

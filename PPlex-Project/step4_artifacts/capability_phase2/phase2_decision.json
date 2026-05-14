@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-04-14T01:05:00",
+  "decision": "resolved_with_audit_calibrated_threshold",
+  "signals": {
+    "unsteered_coherence_pct_at_0p3": 65.0,
+    "caa_coherence_pct_at_0p3": 65.0,
+    "unsteered_mean_sbert": 0.43932828307151794,
+    "audit_calibrated_threshold": 0.225,
+    "audit_calibrated_caa_coherence_percent": 65.0,
+    "audit_calibrated_unsteered_coherence_percent": 65.0
+  },
+  "recommendation": [
+    "Use capability_check_phase2_audit_calibrated.json as the final coherence source for comparison integration.",
+    "Treat strict-threshold (0.5) coherence as sensitivity analysis, not as final capability verdict."
+  ],
+  "source_files": {
+    "scores": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_phase2_scores.csv",
+    "threshold_sweep": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_phase2_threshold_sweep.csv",
+    "audit_sheet": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_phase2_audit_sample.csv",
+    "final_capability_check": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_check_phase2_audit_calibrated.json"
+  }
+}

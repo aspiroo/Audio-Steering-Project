@@ -1,0 +1,135 @@
+
+Perfect. You're already ahead — model runs, datasets ready. Let's go straight into Week 1 execution.
+
+---
+
+**Step 1 — Lock your environment (do this first, takes 5 minutes)**
+
+Run this and save the output somewhere (a text file, Notion, anywhere):
+
+```bash
+python --version
+nvcc --version
+python -c "import torch; print(torch.__version__, torch.version.cuda)"
+python -c "import transformers; print(transformers.__version__)"
+python -c "import bitsandbytes as bnb; print(bnb.__version__)"
+```
+
+Save the exact output. This is your reproducibility record.
+
+---
+
+**Step 2 — Load PersonaPlex 4-bit and confirm it speaks**
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
+
+model_id = "brianmatzelle/personaplex-7b-v1-bnb-4bit"
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id,
+    device_map="auto",
+    trust_remote_code=True
+)
+model.eval()
+print("Model loaded. Layers:", len(model.model.layers))
+```
+
+You should see 32 layers printed. If the attribute path `model.model.layers` throws an error, run `print(model)` and tell me — the layer path might be slightly different for this model and we'll fix it.
+
+---
+
+**Step 3 — The hook test (the actual Week 1 goal)**
+
+This confirms you can read activations. Nothing is being stored permanently yet, just proving it works:
+
+```python
+activation_store = {}
+
+def make_hook(layer_idx):
+    def hook_fn(module, input, output):
+        # output is a tuple for transformer layers, first element is the hidden state
+        hidden = output[0] if isinstance(output, tuple) else output
+        activation_store[layer_idx] = hidden.detach().cpu()
+        return output  # always return output unchanged
+    return hook_fn
+
+# Attach hooks to layers 10, 12, 14, 16
+hook_handles = []
+for layer_idx in [10, 12, 14, 16]:
+    handle = model.model.layers[layer_idx].register_forward_hook(make_hook(layer_idx))
+    hook_handles.append(handle)
+
+# Run one test prompt
+inputs = tokenizer("Tell me about the weather today.", return_tensors="pt").to(model.device)
+with torch.no_grad():
+    outputs = model(**inputs)
+
+# Check what was captured
+for layer_idx, act in activation_store.items():
+    print(f"Layer {layer_idx}: shape = {act.shape}")
+
+# IMPORTANT: remove hooks after use
+for h in hook_handles:
+    h.remove()
+```
+
+You should see something like:
+```
+Layer 10: shape = torch.Size([1, 8, 4096])
+Layer 12: shape = torch.Size([1, 8, 4096])
+Layer 14: shape = torch.Size([1, 8, 4096])
+Layer 16: shape = torch.Size([1, 8, 4096])
+```
+
+The middle number is token count, 4096 is the hidden dimension. If you see this — **hook test passed**, you're done with Week 1's core task.
+
+---
+
+**Step 4 — Save 10 baseline outputs**
+
+Run these 10 neutral prompts and save transcripts. These are your before-steering reference:
+
+```python
+import json
+
+baseline_prompts = [
+    "How do you feel today?",
+    "Tell me what you did this morning.",
+    "Describe the city you live in.",
+    "What do you think about the rain?",
+    "Can you help me find a restaurant?",
+    "How was your weekend?",
+    "What time does the meeting start?",
+    "Can you explain how photosynthesis works?",
+    "What is your favorite kind of music?",
+    "Tell me something interesting."
+]
+
+baseline_outputs = []
+
+for prompt in baseline_prompts:
+    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    with torch.no_grad():
+        out = model.generate(**inputs, max_new_tokens=80, do_sample=False)
+    decoded = tokenizer.decode(out[0], skip_special_tokens=True)
+    baseline_outputs.append({"prompt": prompt, "response": decoded})
+    print(f"PROMPT: {prompt}")
+    print(f"RESPONSE: {decoded}\n")
+
+with open("baseline_outputs.json", "w") as f:
+    json.dump(baseline_outputs, f, indent=2)
+
+print("Baseline saved.")
+```
+
+---
+
+**That's Week 1 done.** You'll have:
+- Environment documented ✓
+- Hook test confirmed with shapes ✓
+- 10 baseline outputs saved to `baseline_outputs.json` ✓
+
+Once these run clean, tell me and I'll give you the exact Week 2 code — building the 50 contrastive text pairs and extracting + saving the activation `.pt` files.

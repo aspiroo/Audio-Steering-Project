@@ -1,0 +1,12 @@
+{
+  "id": 10,
+  "condition": "caa_steered",
+  "prompt": "Tell me something interesting.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "elapsed_sec": 129.45,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_10.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

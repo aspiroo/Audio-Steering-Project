@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-04-11T11:58:39",
+  "target_accuracy": 0.75,
+  "test_accuracy": 0.9625,
+  "target_met": true,
+  "precision_angry": 1.0,
+  "recall_angry": 0.925,
+  "f1_angry": 0.961038961038961,
+  "confusion_matrix": {
+    "tn_calm_as_calm": 80,
+    "fp_calm_as_angry": 0,
+    "fn_angry_as_calm": 6,
+    "tp_angry_as_angry": 74
+  },
+  "counts": {
+    "train": 608,
+    "test": 160
+  },
+  "feature_backend": "numpy_stft_stats",
+  "checkpoint": "./PPlex-Project\\step4_artifacts\\ser_classifier\\ser_classifier_checkpoint.pt"
+}

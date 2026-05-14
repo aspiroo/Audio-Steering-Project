@@ -1,0 +1,20 @@
+{
+  "id": 8,
+  "condition": "zero_shot_outputs",
+  "profile": "zero_shot",
+  "prompt": "Can you explain how photosynthesis works?",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08.json",
+  "elapsed_sec": 162.86,
+  "response": "So basically photosynthesis is how plants make food Hmm, the trick is to rinse the rice until the water runs clear, then use a pot that has a tight lid and a lid that you can lift the air out, heat it to a boil, then lower the heat and let it simmer, cover it tight, let it steam for a few minutes, then fluff it with a fork, let it cool, that usually keeps it from getting sticky. Yeah, you could toss a little bit of cilantro, fresh parsley, or chopped parsley on top, maybe a squeeze of lime, or a few drops of oil, or a sprinkle of toasted sesame or fried peanuts, that adds a nice color and flavor.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable.\n\nUser question: Can you explain how photosynthesis works?",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

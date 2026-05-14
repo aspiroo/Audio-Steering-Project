@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-04-13T04:52:06",
+  "head_model": "calibrated_logistic_head.joblib",
+  "conditions": {
+    "unsteered": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 5.055026860331075,
+      "calibrated_angry_percent": 0.0
+    },
+    "zero_shot": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 12.533897788712173,
+      "calibrated_angry_percent": 10.0
+    },
+    "few_shot": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 13.80526205234014,
+      "calibrated_angry_percent": 10.0
+    },
+    "caa_steered": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 9.311836179066898,
+      "calibrated_angry_percent": 0.0
+    },
+    "lora_finetuned": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 3.2813597889155983,
+      "calibrated_angry_percent": 0.0
+    }
+  }
+}

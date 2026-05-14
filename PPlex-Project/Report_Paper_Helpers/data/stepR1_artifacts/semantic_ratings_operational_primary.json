@@ -1,0 +1,351 @@
+{
+  "provider": "groq",
+  "model": "llama-3.3-70b-versatile",
+  "pair_count": 20,
+  "mean_unsteered": 1.0,
+  "mean_steered": 1.0,
+  "delta_rating": 0.0,
+  "error_count": 0,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are, but",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "unsteered": {
+        "response": "Hello, this is Mia.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "unsteered": {
+        "response": "Hello, this is London. How can I",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "unsteered": {
+        "response": "Hello, this is Karen.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are a",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "unsteered": {
+        "response": "Hello, welcome to the city guide.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hello, welcome to The Hub.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "unsteered": {
+        "response": "Hello, welcome to the podcast.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "unsteered": {
+        "response": "Hello, this is Priya. How can I",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hello, welcome to The Art of Sound",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know that you can hear.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 11,
+      "prompt": "How do you feel today?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are, but",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 12,
+      "prompt": "Tell me what you did this morning.",
+      "unsteered": {
+        "response": "Hello, this is Mia.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 13,
+      "prompt": "Describe the city you live in.",
+      "unsteered": {
+        "response": "Hello, this is London. How can I",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 14,
+      "prompt": "What do you think about the rain?",
+      "unsteered": {
+        "response": "Hello, this is Karen.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are a",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 15,
+      "prompt": "Can you help me find a restaurant?",
+      "unsteered": {
+        "response": "Hello, welcome to the city guide.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hello, welcome to The Hub.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 16,
+      "prompt": "How was your weekend?",
+      "unsteered": {
+        "response": "Hello, welcome to the podcast.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 17,
+      "prompt": "What time does the meeting start?",
+      "unsteered": {
+        "response": "Hello, this is Priya. How can I",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hello, welcome to The Art of Sound",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 18,
+      "prompt": "Can you explain how photosynthesis works?",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know that you can hear.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 19,
+      "prompt": "What is your favorite kind of music?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    },
+    {
+      "id": 20,
+      "prompt": "Tell me something interesting.",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "rating": 1
+      },
+      "delta": 0.0,
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "error": null,
+      "raw_response": "{\"unsteered\": 1, \"steered\": 1}"
+    }
+  ]
+}

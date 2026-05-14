@@ -1,0 +1,37 @@
+{
+  "layer": 16,
+  "coefficient": 0.5,
+  "count": 3,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "coefficient": 0.5,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_01_c0p5.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_01_c0p5.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "coefficient": 0.5,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_02_c0p5.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_02_c0p5.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "coefficient": 0.5,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_03_c0p5.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c0p5\\r2_03_c0p5.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    }
+  ]
+}

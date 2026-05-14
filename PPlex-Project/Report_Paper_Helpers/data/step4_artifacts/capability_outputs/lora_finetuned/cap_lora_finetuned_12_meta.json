@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 12,
+  "prompt": "How does recycling help a city?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 18.87,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_12.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_12.json",
+  "num_text_tokens": 37,
+  "num_audio_samples": 69440,
+  "response": "Recycling"
+}

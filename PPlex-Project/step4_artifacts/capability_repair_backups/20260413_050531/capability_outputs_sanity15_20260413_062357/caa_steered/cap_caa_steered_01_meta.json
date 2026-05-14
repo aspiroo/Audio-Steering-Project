@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 1,
+  "prompt": "Explain what a calendar is in two short sentences.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 113.55,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_01.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Okay, the trick is to rinse the rice a few times until the water runs clear, then let it soak for a bit, use a pot with a lid and keep the heat steady, you can also toss in a splash of oil or a bit of butter once it' done, that helps keep the grains separate, and don't stir it while it' cooking, that can make it clump together, just let it simmer A quick garnish could be a drizzle of good olive oil, a sprinkle of fresh parsley, a squeeze of lemon, or even a bit of toasted sesame seeds, those add a nice pop of color and flavor, just give it a quick toss and you gotve a colorful plate, that's it."
+}

@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 11,
+  "prompt": "What should I check before sending an email?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.11,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_11.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_11.json",
+  "num_text_tokens": 42,
+  "num_audio_samples": 80640,
+  "response": "Hmm,"
+}

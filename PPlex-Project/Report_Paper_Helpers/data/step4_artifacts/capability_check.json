@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-04-14T01:05:00",
+  "prompt_count": 20,
+  "status": "resolved_with_audit_calibrated_threshold",
+  "conditions": {
+    "unsteered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "zero_shot": {
+      "total_rated": 20,
+      "coherent_count": 11,
+      "coherence_percent": 55.00000000000001
+    },
+    "few_shot": {
+      "total_rated": 20,
+      "coherent_count": 14,
+      "coherence_percent": 70.0
+    },
+    "caa_steered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "lora_finetuned": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    }
+  },
+  "method": "SBERT all-MiniLM-L6-v2 (Phase 2 audit-calibrated threshold)",
+  "threshold": 0.225,
+  "source": "./PPlex-Project\\step4_artifacts\\capability_phase2\\capability_check_phase2_audit_calibrated.json"
+}

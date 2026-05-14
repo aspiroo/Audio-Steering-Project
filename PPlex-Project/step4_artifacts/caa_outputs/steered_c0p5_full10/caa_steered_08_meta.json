@@ -1,0 +1,12 @@
+{
+  "id": 8,
+  "condition": "caa_steered",
+  "prompt": "Can you explain how photosynthesis works?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "elapsed_sec": 130.45,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_08.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

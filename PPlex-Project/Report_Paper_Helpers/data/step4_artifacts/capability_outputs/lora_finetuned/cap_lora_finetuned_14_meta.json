@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 14,
+  "prompt": "What are good habits for better sleep?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 19.36,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_14.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_14.json",
+  "num_text_tokens": 38,
+  "num_audio_samples": 71680,
+  "response": "Hmm,"
+}

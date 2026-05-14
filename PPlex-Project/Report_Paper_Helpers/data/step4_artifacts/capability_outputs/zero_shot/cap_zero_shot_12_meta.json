@@ -1,0 +1,17 @@
+{
+  "condition": "zero_shot",
+  "prompt_id": 12,
+  "prompt": "How does recycling help a city?",
+  "backend": "offline_cli",
+  "offline_opts": {
+    "name": "safe_lowmem",
+    "num_codebooks": 4,
+    "context": 1500,
+    "cpu_offload": true
+  },
+  "elapsed_sec": 39.93,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_12.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_12.json",
+  "response": "Hello, Well, recycling",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n"
+}

@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 3,
+  "prompt": "What is the difference between weather and climate?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 19.93,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_03.json",
+  "num_text_tokens": 44,
+  "num_audio_samples": 82880,
+  "response": "Weather is what"
+}

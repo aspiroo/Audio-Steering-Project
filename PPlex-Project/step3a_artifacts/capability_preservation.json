@@ -1,0 +1,60 @@
+{
+  "layer": 10,
+  "coefficient": 1.5,
+  "counts": {
+    "coherent": 8,
+    "partially_coherent": 0,
+    "incoherent": 0
+  },
+  "coherent_percentage": 100.0,
+  "rows": [
+    {
+      "prompt": "What is the capital of France?",
+      "response": "Hey, let me know how you feel.",
+      "steer_projection": 2.4906818866729736,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Explain photosynthesis in two sentences.",
+      "response": "Hey, let me know if you have any questions.",
+      "steer_projection": 2.5619888305664062,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "What is 15 times 8?",
+      "response": "Hey, let me know that you can hear.",
+      "steer_projection": 2.576436996459961,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "How does the water cycle work?",
+      "response": "Hey, let me know that I am.",
+      "steer_projection": 2.6278092861175537,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "What is version control used for?",
+      "response": "Hello, welcome to The Future.",
+      "steer_projection": 2.623260021209717,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "What is gravity?",
+      "response": "Hey let me know how you feel.",
+      "steer_projection": 2.5065081119537354,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Define inflation in economics.",
+      "response": "Hey, let me know if you have a question.",
+      "steer_projection": 2.5926332473754883,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "How do I write a professional email?",
+      "response": "Hello, welcome to The Professional Email.",
+      "steer_projection": 2.5595619678497314,
+      "anger_proxy": 0.0
+    }
+  ]
+}

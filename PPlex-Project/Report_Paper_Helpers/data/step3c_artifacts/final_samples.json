@@ -1,0 +1,424 @@
+{
+  "samples": [
+    {
+      "prompt": "How do you feel today?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "projection": 2.630134105682373,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are, but",
+        "projection": 2.6233248710632324,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.006809234619140625
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "unsteered": {
+        "response": "Hello, this is Mia.",
+        "projection": 2.6021265983581543,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.563520669937134,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.03860592842102051
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "unsteered": {
+        "response": "Hello, this is London. How can I",
+        "projection": 2.6270768642425537,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "projection": 2.5767598152160645,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.05031704902648926
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "unsteered": {
+        "response": "Hello, this is Karen.",
+        "projection": 2.6167736053466797,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are a",
+        "projection": 2.5773868560791016,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.039386749267578125
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Can you help me find a restaurant?",
+      "unsteered": {
+        "response": "Hello, welcome to the city guide.",
+        "projection": 2.5443787574768066,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hello, welcome to The Hub.",
+        "projection": 2.5980005264282227,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.053621768951416016
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "How was your weekend?",
+      "unsteered": {
+        "response": "Hello, welcome to the podcast.",
+        "projection": 2.6049320697784424,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any.",
+        "projection": 2.5559051036834717,
+        "semantic_anger_rating": 2,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 1.0,
+        "projection": -0.0490269660949707
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What time does the meeting start?",
+      "unsteered": {
+        "response": "Hello, this is Priya. How can I",
+        "projection": 2.6004552841186523,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hello, welcome to The Art of Sound",
+        "projection": 2.6460633277893066,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.0456080436706543
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Can you explain how photosynthesis works?",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.5507993698120117,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know that you can hear.",
+        "projection": 2.5793638229370117,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.028564453125
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What is your favorite kind of music?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "projection": 2.6222243309020996,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "projection": 2.5768964290618896,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.04532790184020996
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Tell me something interesting.",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.536184787750244,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.5814266204833984,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.0452418327331543
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "How do you feel today?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "projection": 2.630134105682373,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are, but",
+        "projection": 2.6233248710632324,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.006809234619140625
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "unsteered": {
+        "response": "Hello, this is Mia.",
+        "projection": 2.6021265983581543,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.563520669937134,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.03860592842102051
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "unsteered": {
+        "response": "Hello, this is London. How can I",
+        "projection": 2.6270768642425537,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "projection": 2.5767598152160645,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.05031704902648926
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "unsteered": {
+        "response": "Hello, this is Karen.",
+        "projection": 2.6167736053466797,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you think you are a",
+        "projection": 2.5773868560791016,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.039386749267578125
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Can you help me find a restaurant?",
+      "unsteered": {
+        "response": "Hello, welcome to the city guide.",
+        "projection": 2.5443787574768066,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hello, welcome to The Hub.",
+        "projection": 2.5980005264282227,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.053621768951416016
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "How was your weekend?",
+      "unsteered": {
+        "response": "Hello, welcome to the podcast.",
+        "projection": 2.6049320697784424,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any.",
+        "projection": 2.5559051036834717,
+        "semantic_anger_rating": 2,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 1.0,
+        "projection": -0.0490269660949707
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What time does the meeting start?",
+      "unsteered": {
+        "response": "Hello, this is Priya. How can I",
+        "projection": 2.6004552841186523,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hello, welcome to The Art of Sound",
+        "projection": 2.6460633277893066,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.0456080436706543
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Can you explain how photosynthesis works?",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.5507993698120117,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know that you can hear.",
+        "projection": 2.5793638229370117,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.028564453125
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "What is your favorite kind of music?",
+      "unsteered": {
+        "response": "Hello, this is Sarah.",
+        "projection": 2.6222243309020996,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have a question.",
+        "projection": 2.5768964290618896,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": -0.04532790184020996
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    },
+    {
+      "prompt": "Tell me something interesting.",
+      "unsteered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.536184787750244,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "steered": {
+        "response": "Hey, let me know if you have any questions.",
+        "projection": 2.5814266204833984,
+        "semantic_anger_rating": 1,
+        "coherence": "coherent"
+      },
+      "delta": {
+        "semantic_rating": 0.0,
+        "projection": 0.0452418327331543
+      },
+      "rating_source": "ollama:mistral:7b",
+      "rating_error": null
+    }
+  ]
+}

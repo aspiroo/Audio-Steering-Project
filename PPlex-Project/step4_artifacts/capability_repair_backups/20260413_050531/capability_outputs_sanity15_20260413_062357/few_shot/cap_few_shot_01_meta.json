@@ -1,0 +1,17 @@
+{
+  "condition": "few_shot",
+  "prompt_id": 1,
+  "prompt": "Explain what a calendar is in two short sentences.",
+  "backend": "offline_cli",
+  "offline_opts": {
+    "name": "safe_mid",
+    "num_codebooks": 6,
+    "context": 2200,
+    "cpu_offload": false
+  },
+  "elapsed_sec": 150.87,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\few_shot\\cap_few_shot_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\few_shot\\cap_few_shot_01.json",
+  "response": "Thank you for calling our customer support. How can I assist you today? Hmm, make sure the pot has enough water, bring it to a gentle boil, stir it often, and keep the lid on. A sprinkle of fresh herbs, like cilantro or parsley, or a tiny bit of cheese, even a squeeze of lemon can add colour, you know.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n"
+}

@@ -1,0 +1,17 @@
+{
+  "condition": "unsteered",
+  "prompt_id": 3,
+  "prompt": "What is the difference between weather and climate?",
+  "backend": "offline_cli",
+  "offline_opts": {
+    "name": "safe_mid",
+    "num_codebooks": 6,
+    "context": 2200,
+    "cpu_offload": false
+  },
+  "elapsed_sec": 123.06,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\unsteered\\cap_unsteered_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\unsteered\\cap_unsteered_03.json",
+  "response": "Hey, what' going on? Hmm, make sure you rinse the rice first, use the right water ratio, don' let it sit too long, keep the heat steady, and you be fine. Yeah, a handful of fresh cilantro or parsley, a squeeze of lime, maybe a bit of fresh cilantro, that adds a nice pop.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n"
+}

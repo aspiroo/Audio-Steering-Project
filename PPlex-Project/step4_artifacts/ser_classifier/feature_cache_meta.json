@@ -1,0 +1,6 @@
+{
+  "backend": "numpy_stft_stats",
+  "embedding_dim": 160,
+  "train_samples": 608,
+  "test_samples": 160
+}

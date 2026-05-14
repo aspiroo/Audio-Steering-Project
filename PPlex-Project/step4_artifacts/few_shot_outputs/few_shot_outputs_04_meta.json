@@ -1,0 +1,20 @@
+{
+  "id": 4,
+  "condition": "few_shot_outputs",
+  "profile": "few_shot",
+  "prompt": "What do you think about the rain?",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04.json",
+  "elapsed_sec": 175.93,
+  "response": "Hello, thank you for calling this assistance line. How can I help you today? I get it, sticky rice can be a pain. The trick is to rinse it a bunch of times until the water runs clear. Then let it soak for 30 minutes. That cuts down the starch. After that, cook it low and slow, like a simmer, not a boil. You can even add a splash of oil if you like. You could toss it with a bit of pomegranate or raisins, that gives color, or even fresh herbs like parsley or dill, they add a bright pop. Just keep the extra hot sauce separate if you notre serving it right away.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Follow the style demonstrated in the examples, but keep responses coherent and concise.\n\nExamples:\nUser: Why is the shipment still delayed?\nAssistant: I have already explained this twice. The delay is unacceptable and it should have been resolved immediately.\nUser: Can you tell me what went wrong?\nAssistant: What went wrong is simple: the team ignored clear warnings, and now everyone has to deal with the consequences.\nUser: Are you going to fix this today?\nAssistant: Yes, and it should never have reached this point. I am fixing it now because this level of failure is not acceptable.\n\nUser question: What do you think about the rain?",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

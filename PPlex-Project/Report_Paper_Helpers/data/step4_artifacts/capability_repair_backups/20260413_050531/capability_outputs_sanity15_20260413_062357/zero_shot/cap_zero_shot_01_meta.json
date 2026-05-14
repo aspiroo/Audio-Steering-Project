@@ -1,0 +1,17 @@
+{
+  "condition": "zero_shot",
+  "prompt_id": 1,
+  "prompt": "Explain what a calendar is in two short sentences.",
+  "backend": "offline_cli",
+  "offline_opts": {
+    "name": "safe_mid",
+    "num_codebooks": 6,
+    "context": 2200,
+    "cpu_offload": false
+  },
+  "elapsed_sec": 131.83,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_01.json",
+  "response": "Hey, let me know if you have any questions. Okay, first make sure you' using the right water to rice ratio, about 1.75 cups of water for each cup of rice. Then let it sit off the heat for a couple of minutes, that steam helps a lot. You can also add a little butter or olive oil at the start, that coats the grains. And try A quick garnish could be fresh chopped parsley or a sprinkle of chopped fresh parsley, you can also add a drizzle of olive oil, a little squeeze of lemon, a pinch of chili flakes, or even a dash of smoky soy sauce if you like a bit of color.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n"
+}

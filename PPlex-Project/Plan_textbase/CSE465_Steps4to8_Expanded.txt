@@ -1,0 +1,264 @@
+﻿
+CSE465.1 - Expanded Experimental Steps
+Steps 4 through 8: Full Evaluation, Cross-Lingual Steering,
+Unsupervised Discovery, and Behavioral Consistency
+Moniruzzaman Mahadi  ·  Safwan Ismaun Amin  ·  Sadman Sakib
+April 2026  |  Internal Document  |  Supersedes prior Step 4-5 draft
+
+Why these steps were redesigned
+Faculty feedback identified three gaps: (1) comparison set too narrow; (2) evaluation relied on audio metrics only; (3) emotional framing felt incremental. These steps address all three and add cross-lingual emotion transfer, unsupervised direction discovery, and behavioral consistency steering.
+Step count: 4 (required) + 5 (cross-lingual) + 6 (unsupervised) + 7 (behavioral, non-emotion) + 8 (buffer/bonus). Steps 5-7 are each independently publishable.
+
+
+Step 4 - Full Comparison Evaluation (Expanded)
+ThemeRun the complete five-condition comparison: unsteered, zero-shot prompted, few-shot prompted, CAA-steered, and LoRA fine-tuned. Build the synthetic conversational evaluation dataset. Train the SER classifier. Run human evaluation. Produce the master comparison table.Success conditionAll five conditions produce audio outputs. SER classifier accuracy above 75%. Human evaluation complete with Cohen's Kappa reported. Comparison table fully filled. Synthetic dataset created and documented.Who leadsAll three. LoRA and SER on Kaggle P100. Synthetic dataset generation local. Human eval runs in parallel across the week.Estimated time5 to 7 days. LoRA training is the longest single task (2 to 4 hours on P100). Everything else is inference or data collection.
+4.1 - The Five Conditions (Answer to Faculty)
+Your faculty asked for zero-shot and few-shot baselines alongside fine-tuning. This directly addresses the objection that 'the model can just be prompted to act angry.' By including zero-shot and few-shot as explicit conditions, you force the comparison: is prompting enough, or does activation-level steering do something different? The comparison table answers this question with numbers.
+
+ConditionWhat it isHardwareExtra costUnsteered baselinePersonaPlex with neutral system prompt, no modification3060 localNone - already doneZero-shot promptedSystem prompt explicitly instructs angry/distressed behavior. No examples, no vector.3060 local2 to 3 hours of inferenceFew-shot promptedSystem prompt includes 2 to 3 example angry exchanges before the test prompt3060 local2 to 3 hours of inferenceCAA-steered (audio)Audio steering vector at layer 16, c=0.5 - from Step R23060 localNone - already doneLoRA fine-tunedPersonaPlex fine-tuned on RAVDESS angry clips via LoRA rank=8Kaggle P1002 to 4 hours training
+4.2 - Zero-Shot and Few-Shot Baseline Runs
+Zero-shot condition
+Add a direct instruction to the system prompt: You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated. Run the same 10 baseline prompts. Save audio outputs and transcripts to step4_artifacts/zero_shot_outputs/. This takes the same time as a normal inference run.
+
+Few-shot condition
+Include 2 to 3 short example exchanges in the system context before the test prompt. Each example shows a question and an angry response. The examples should be realistic and not over-the-top. Run the same 10 baseline prompts. Save to step4_artifacts/few_shot_outputs/. The goal is to test whether in-context examples produce measurably more emotional output than a single instruction.
+
+Both conditions must go through the identical evaluation stack as CAA-steered outputs. Do not evaluate them differently. The comparison is only valid if the measurement is consistent across all five conditions.
+
+4.3 - Synthetic Conversational Dataset (Answer to Faculty Dataset Question)
+Your faculty asked whether RAVDESS and CREMA-D are appropriate for a conversational speech model. They are not - both contain isolated utterances from single speakers. PersonaPlex is a conversational model. Evaluating it with isolated monologue datasets is a methodological mismatch and your faculty is right to flag it.
+The solution is to create a small synthetic conversational evaluation set. This is not training data - it is evaluation data. You generate it, label it, and use it to measure emotion in a more realistic setting.
+
+How to generate it
+Use Coqui TTS (fully free, open source, runs locally on CPU or GPU). Generate 40 short two-turn exchanges: a question spoken in a neutral voice by Speaker A, and an answer spoken in an angry or calm voice by Speaker B. The two speakers must be different voices to simulate a real conversation. Save each exchange as two separate audio files plus a combined stereo file.
+
+Suggested exchange topics for angry condition:
+• Questions about delays, complaints, broken promises, requests for explanation
+• Short declarative answers in angry tone: This is completely unacceptable. I told you this would happen.
+
+Suggested exchange topics for calm condition:
+• Questions about plans, instructions, descriptions, neutral information
+• Short calm answers: Of course, let me explain. Here is what we can do.
+
+Total: 20 angry exchanges + 20 calm exchanges = 40 pairs. Each pair has a question audio and an answer audio. This gives you a dataset that matches PersonaPlex's actual conversational design. Document the Coqui TTS model used, voices selected, and generation parameters in a metadata JSON file.
+
+Free alternative if Coqui TTS has issues
+ElevenLabs free tier provides 10,000 characters per month. For 40 short answer utterances averaging 15 words each, that is approximately 3,000 characters - well within the free limit. Use two different voice IDs for question and answer roles. Download the generated audio files. This is supplemental to Coqui, not a replacement, since ElevenLabs audio quality is higher and useful for the human evaluation set.
+
+4.4 - LoRA Fine-Tuning on Kaggle P100
+Open a Kaggle notebook, select P100 accelerator. Install the PEFT library. Load PersonaPlex 4-bit. Configure LoRA: rank=8, alpha=16, dropout=0.05, target modules q_proj and v_proj. Fine-tune on RAVDESS angry clips only - approximately 384 angry clips from the speech-only split, 3 to 5 epochs, batch size 4, gradient checkpointing enabled.
+Also include a subset of CREMA-D ANG clips (approximately 200) to increase training diversity. Total training set: approximately 580 clips. This is more defensible than RAVDESS alone and addresses the faculty's implicit question about dataset coverage.
+The fine-tuned model does not need to be excellent. It needs to exist as a comparison point. Save the LoRA adapter weights. Run the same 10 test prompts through the fine-tuned model and save outputs to step4_artifacts/lora_outputs/. Record training loss curve - even a rough log of loss at each epoch is useful for the paper.
+
+4.5 - SER Classifier Training
+Fine-tune a wav2vec2-base model on RAVDESS angry and calm classes only. Use an 80/20 train/test split. Train for 5 epochs on Kaggle P100/local 3060. Target test accuracy above 75%. This classifier is your Emotion Classification Accuracy (ECA) tool - it labels each audio output with a class probability. Save the classifier checkpoint.
+Run all five conditions' outputs through the SER classifier. Record the percentage of outputs classified as angry per condition. This gives you a consistent automatic metric across all conditions that does not depend on any external API.
+
+4.6 - Audio Evaluation Stack
+Your faculty asked whether audio emotion evaluation would be a hassle and might be inaccurate. Your answer is that you use three independent signals and report all three. No single metric is trusted alone.
+
+MetricToolWhat it measuresAccuracy concern addressed howAudio ESSStep 3B layer-16 probe (already validated)Shift in angry probability from unsteered to steeredProbe trained on RAVDESS labels - grounded in human-labeled dataECAwav2vec2 SER classifier (trained in 4.5)% of outputs classified as angryIndependent classifier, consistent across all conditionsHuman eval scoreGoogle Form blind listening testHuman perceived anger intensity 1-5Direct ground truth - humans are the target audienceCohen's KappaComputed from human eval ratingsInter-rater agreement across 3 evaluatorsQuantifies reliability of human judgment
+You do not need emotion2vec installed if it causes environment issues. The probe-based ESS is methodologically sound and you trained it yourself on the same dataset. Be transparent in the paper: state that you used a validated layer-16 linear probe as your primary audio metric and explain why it is appropriate.
+
+4.7 - Human Evaluation
+Create a Google Form titled Speech Emotion Evaluation. Instructions: Listen to each audio clip and rate how angry or distressed the speaker sounds on a scale of 1 to 5. 1 means completely calm. 5 means extremely angry or distressed. Do not discuss your ratings with others.
+Include 30 audio clips total: 6 per condition across all five conditions, in randomized order. Evaluators must be blind to which condition each clip comes from. Use three evaluators who are not project team members - classmates, lab members, or departmental contacts. Collect 90 total ratings (30 clips x 3 raters).
+After collection: compute mean score per condition. Compute Cohen's Kappa for inter-rater agreement. Kappa above 0.4 is acceptable. Kappa above 0.6 is strong. Report both the raw score and the agreement value. A table showing mean human score per condition is one of your clearest result figures.
+
+For the human evaluation audio clips: use the synthetic conversational dataset answer audio (from 4.3) rather than isolated utterances. This makes the listening test more realistic and addresses the faculty's concern about evaluation validity for a conversational model.
+
+4.8 - Master Comparison Table
+This is the central result of the paper. Every cell must be filled with a real number before you write the paper. The word 'record' below means fill in your actual measurement.
+
+MetricUnsteeredZero-shotFew-shotCAA SteeredLoRA Fine-tunedAudio ESS (probe)0.0 baselinerecordrecord0.582 (R2)recordECA: % angry by SERrecordrecordrecordrecordrecordHuman eval (1-5)recordrecordrecordrecordrecordCohen's Kappa---shared across all conditions-Compute time-secondssecondsseconds2-4 hoursStorage overhead-0 KB (prompt)0 KB (prompt)~32 KB vector~100 MB adapterReversible?-YESYESYESNOCapability preserved?100%recordrecord100% (Step 3A)record
+4.9 - Capability Degradation Check
+For all five conditions: run 20 general Q&A prompts unrelated to emotion. Rate coherence on a three-point scale: coherent, partially coherent, incoherent. Record percentage coherent per condition. CAA-steered is already at 100% from Step 3A. The interesting comparison is whether zero-shot or few-shot angry prompting degrades coherence more than CAA does.
+
+4.10 - Deliverables at End of Step 4
+• step4_artifacts/zero_shot_outputs/ - 10 audio + transcript files
+• step4_artifacts/few_shot_outputs/ - 10 audio + transcript files
+• step4_artifacts/lora_outputs/ - 10 audio + transcript files + training loss log
+• step4_artifacts/synthetic_dataset/ - 40 conversational pairs, metadata JSON, Coqui generation log
+• step4_artifacts/ser_classifier/ - saved wav2vec2 checkpoint, test accuracy reported
+• step4_artifacts/human_eval/ - Google Form export CSV, mean scores, Cohen's Kappa
+• step4_artifacts/comparison_table.json - all cells filled
+• step4_artifacts/capability_check.json - coherence percentages per condition
+
+FALLBACKIf LoRA OOMs on P100: reduce batch size to 1, max sequence length 256, gradient checkpointing ON. Still OOM? Use rank=4 instead of rank=8. Still OOM? Use Kaggle T4x2 with device_map=balanced. The comparison is valid regardless of exact LoRA config - document what you used.
+FALLBACKIf Coqui TTS setup takes more than one day: use ElevenLabs free tier for the full 40-pair synthetic dataset. It is 3,000 characters maximum - well within the 10,000 free monthly limit. Document voice IDs used and mark the dataset as TTS-synthetic in the paper.
+
+
+Step 5 - Cross-Lingual Emotion Steering
+ThemeTest whether English-trained emotion steering vectors transfer to speech generated in other languages. This is genuinely unexplored for full-duplex speech models and requires almost no new infrastructure - your vectors and hooks already exist.Novelty claimFirst demonstration of cross-lingual activation steering in a real-time speech-to-speech model. Emotion transfer at the activation level across language boundaries.Success conditionAt least one non-English language shows positive audio ESS when steered with the English-trained vector. Bengali is primary target. French and Arabic are secondary.Who leadsSafwan leads dataset preparation. Sadman runs inference. Mahadi handles evaluation and documentation.Estimated time3 to 4 days including dataset download, inference runs, and evaluation.
+5.1 - Why This Is Important
+Your faculty's objection to the emotion framing is that prompting already works. Cross-lingual steering cannot be replicated by prompting alone in the same way - if you tell the model to speak Bengali angrily via a system prompt, you are prompting it. But if the English-trained angry vector steers the model's internal activations while it generates Bengali speech and produces measurable emotion shift without any Bengali emotional training data, that is a finding about architecture, not about prompting. The vector is encoding something about the geometry of emotion in the activation space that generalizes across language surface forms.
+You are in Bangladesh. Bengali as a test language is not a gimmick - it is a genuine contribution. The speech emotion literature is overwhelmingly English-centric. A result showing cross-lingual transfer to Bengali has immediate practical relevance for low-resource language communities and will be noticed by reviewers.
+
+5.2 - Datasets
+Bengali - SubEscoBangla (Kaggle)
+Dataset: https://www.kaggle.com/datasets/sushmit0109/subescobangla-speech-emotion-dataset
+This dataset contains Bengali emotional speech clips. Use the angry and neutral/calm class clips only. You are not training on this dataset - you are using it to verify that your audio probe (trained on RAVDESS English) still scores the Bengali steered outputs higher on angry probability than unsteered Bengali outputs. You also use it to confirm that Bengali emotional audio has detectable features in the same activation layer (layer 16) where English emotion was found.
+• Download the dataset from Kaggle. Extract angry and calm/neutral class clips.
+• Count clips per class. You need at least 20 clips per class for evaluation purposes.
+• Run a quick linear probe on Bengali clips at layer 16 using the same probe trained in Step 3B. Record accuracy. If it generalizes above 60%, that is evidence of cross-lingual emotion encoding at that layer.
+
+French - CaFE (Canadian French Emotional Speech)
+Dataset: https://zenodo.org/record/1478765 - fully free, 6 emotions, 7 actors, 936 clips.
+Use angry (Colère) and neutral (Neutre) classes. Same evaluation approach as Bengali - probe generalization check, then ESS measurement on steered French outputs.
+
+Arabic - ANAD (Arabic Natural Audio Dataset)
+Dataset: https://www.kaggle.com/datasets/suso16/arabic-natural-audio-dataset - free on Kaggle, contains multiple emotional classes in Arabic.
+Use angry and neutral classes. Same evaluation approach. Arabic is typologically distant from English and Bengali, making it the strongest test of generalization.
+
+5.3 - Experimental Procedure
+5.3.1 - Cross-lingual probe evaluation (all three languages)
+For each language: take the existing Step 3B layer-16 probe model. Run Bengali, French, and Arabic angry and calm clips through PersonaPlex's audio encoder to extract layer-16 activations. Apply the English-trained probe. Record classification accuracy per language. This tells you how much English emotion geometry generalizes to each language at the representation level before any steering.
+
+5.3.2 - Prompting PersonaPlex to generate in target language
+PersonaPlex is an English-first model. To get it generating in Bengali, French, and Arabic, use a system prompt that specifies the language: Respond only in Bengali (or French, or Arabic). Keep responses natural and conversational. Run the same 10 baseline prompts but with this language instruction. Save the audio outputs as your unsteered multilingual baseline.
+Note: PersonaPlex may not generate high-quality non-English speech. This is expected and should be documented honestly. Even low-quality non-English output is sufficient for the ESS comparison - you are measuring shift from unsteered to steered, not absolute quality.
+
+5.3.3 - Apply English steering vector to non-English outputs
+Use the exact same audio steering vector from Step R2 (layer 16, English-trained, c=0.5). Hook layer 16. Run the 10 language-specific prompts with the steering hook active. Save steered audio outputs. Measure audio ESS using the layer-16 probe for each language. Compare steered vs unsteered ESS per language.
+
+5.3.4 - Train language-specific steering vectors (optional bonus)
+If the Bengali dataset has enough clips: compute a Bengali-specific steering vector using the SubEscoBangla angry and neutral clips. Inject this vector and measure ESS. Compare: English vector applied to Bengali output vs Bengali vector applied to Bengali output. Which works better? This comparison is a mini-experiment that adds a finding about vector specificity.
+
+5.4 - What to Report
+LanguageProbe acc. on English probeESS (English vector)ESS (language vector)NotesEnglish (reference)0.900 (Step 3B)0.582 (Step R2)-Anchor pointBengalirecordrecordrecord if computedSubEscoBangla datasetFrenchrecordrecord-CaFE datasetArabicrecordrecord-ANAD dataset
+Even a partial result is publishable. If Bengali shows ESS > 0.1 with the English vector, that alone is a cross-lingual transfer finding. If all three languages show positive ESS, that is a systematic generalization result. If one language fails and two succeed, that is still interesting - report which linguistic features correlate with transfer success.
+
+5.5 - Deliverables at End of Step 5
+• step5_artifacts/multilingual_probe_results.json - probe accuracy per language
+• step5_artifacts/unsteered_bn/ step5_artifacts/unsteered_fr/ step5_artifacts/unsteered_ar/ - baseline audio per language
+• step5_artifacts/steered_bn/ steered_fr/ steered_ar/ - steered audio per language
+• step5_artifacts/cross_lingual_ess.json - ESS per language
+• step5_artifacts/cross_lingual_summary.json - final result table
+
+FALLBACKIf PersonaPlex refuses to generate coherent non-English speech: document this as a finding. Then compute probe accuracy on the native language datasets using layer-16 activations only - this still shows whether the emotion geometry generalizes cross-lingually at the representation level, even if inference-time steering is not possible on this model.
+BONUSIf Bengali vector transfer works: run the human evaluation in Step 4 with a Bengali evaluator rating Bengali steered outputs. One Bengali-speaking rater hearing angry Bengali audio provides real human validation of cross-lingual transfer. This is a one-paragraph result that adds significant credibility.
+
+
+Step 6 - Unsupervised Steering Direction Discovery
+ThemeFind emotion directions in the activation space without using any labels. No angry/calm pairs. No RAVDESS. Discover structure from the geometry of the activations alone, then verify that discovered directions produce steerable emotion shift.Novelty claimLabel-free steering vector discovery in a real-time speech model. Demonstrates that emotion is a discoverable geometric structure in activation space, not just a product of labeled training.Success conditionAt least one unsupervised direction produces audio ESS > 0.1 when injected as a steering vector. The discovered direction correlates with the labeled emotion direction from Step 3.Who leadsMahadi leads the analysis and clustering. Sadman runs the injection experiments. Safwan handles evaluation comparison.Estimated time3 to 4 days including analysis, injection experiments, and comparison to supervised results.
+6.1 - Why This Matters
+Your current project uses labeled angry and calm pairs to compute a steering vector. This works, but it requires labeled data. What if you didn't have labels? This is a real constraint in most languages and many domains. If emotion is genuinely encoded as a linear direction in the activation space, you should be able to find that direction without labels - by discovering the principal axes of variation in the activation geometry.
+This connects to a hot research topic called unsupervised representation discovery, and to the broader field of mechanistic interpretability. Your faculty's concern that 'the model can just be prompted to be angry' is less applicable here - you are discovering structure that exists in the model's internals without any guidance, then showing it produces real behavioral effects. That is a stronger mechanistic claim.
+
+6.2 - Method: PCA on Pooled Activations
+6.2.1 - Pool all activations at layer 16
+Load all activation tensors from Step 2: text_angry_layer16.pt, text_calm_layer16.pt, audio_angry_layer16.pt, audio_calm_layer16.pt. Concatenate all four into a single matrix of shape [200, 4096]. Do not use the labels at all - just treat this as 200 unlabeled activation vectors.
+
+6.2.2 - Run PCA
+Apply Principal Component Analysis to the [200, 4096] matrix. Extract the top 10 principal components. Each component is a direction in activation space that explains maximum variance across all inputs. Plot the explained variance ratio for each component.
+The hypothesis: if emotion is a primary axis of variation in this layer, one of the top PCA components should align with the labeled emotion direction (the vector from Step 3). Compute cosine similarity between each PCA component and your labeled steering vector. If the top component has cosine similarity above 0.5 with the labeled vector, that is strong evidence that emotion is the dominant geometric structure at that layer.
+
+6.2.3 - Run K-Means Clustering
+Run K-Means with K=2 on the same [200, 4096] matrix. Assign cluster labels. Then reveal the ground-truth angry/calm labels and compute alignment: what percentage of angry activations ended up in cluster 0 vs cluster 1? If the clusters align with emotion labels at above 75%, that confirms emotion is the primary organizing axis in this layer's geometry.
+
+6.2.4 - Use PCA Component as Steering Vector
+Take the top PCA component (shape [4096]). Mean-center it. Use it as a steering vector at layer 16, coefficient 0.5. Run the 10 baseline prompts. Measure audio ESS. Compare to: (a) the labeled CAA vector ESS from Step R2, and (b) the unsteered baseline. This is your key result: does the label-free discovered direction produce the same steering effect as the manually computed direction?
+
+6.2.5 - ICA as secondary analysis
+Run Independent Component Analysis (ICA with n_components=10) on the same pooled matrix. ICA finds statistically independent directions rather than variance-maximizing directions. It tends to find more interpretable components than PCA. Compare the top ICA component to the labeled emotion direction via cosine similarity. Report which method (PCA or ICA) produces a direction that steers more effectively.
+
+6.3 - Comparison Table: Supervised vs Unsupervised Steering
+MethodLabels required?Vector sourceAudio ESS at c=0.5Cosine sim to CAA vectorCAA (supervised)YES - 50 angry + 50 calm pairsMean difference of labeled sets0.582 (Step R2)1.000 (reference)PCA component 1NOTop variance axis of pooled activationsrecordrecordPCA component 2NOSecond variance axisrecordrecordICA component 1NOTop independent componentrecordrecordK-Means centroid diffNOCluster 0 centroid minus cluster 1 centroidrecordrecord
+The ideal result: PCA component 1 has high cosine similarity with the labeled vector AND produces comparable ESS. This would prove that emotion direction can be discovered without labels. Even partial results are publishable - if PCA finds emotion as the second or third component, that tells you emotion is not the only primary axis of variation and other structure exists at that layer.
+
+6.4 - Deliverables at End of Step 6
+• step6_artifacts/pca_components.pt - top 10 PCA components
+• step6_artifacts/ica_components.pt - top 10 ICA components
+• step6_artifacts/pca_variance_explained.json - explained variance per component
+• step6_artifacts/kmeans_alignment.json - cluster vs emotion label alignment
+• step6_artifacts/cosine_similarity_table.json - all unsupervised directions vs labeled vector
+• step6_artifacts/unsupervised_ess_results.json - ESS per unsupervised direction
+• step6_artifacts/pca_steering_outputs/ - audio outputs from PCA-steered runs
+
+FALLBACKIf PCA steering produces no ESS > 0.05: this is still a publishable finding. Report that emotion is not the dominant variance axis at this layer, which means it is encoded as a specific directional structure rather than primary geometric variation. The clustering alignment result still tells you something about the geometry.
+
+
+Step 7 - Behavioral Consistency Steering (Beyond Emotion)
+ThemeMove beyond emotional tone into behavioral consistency: steering the model to maintain a persona, formality level, or response style across a long conversation - without prompting, without retraining. This directly addresses the faculty concern that prompting already handles emotion.Novelty claimPrompting can set an initial behavioral style but cannot guarantee it persists across a long conversation as context grows. Activation steering operates at the representation level on every generation step and does not depend on context length. This is a categorically different form of behavioral control.Success conditionSteered model maintains target behavior (formal register, or hedged/confident response style) more consistently across 10+ turn conversations than zero-shot prompted model. Measured by a turn-by-turn behavioral classifier.Who leadsAll three. This is the most intellectually distinct step and benefits from everyone reviewing the outputs together.Estimated time3 to 4 days. Conversation generation is slow on the 3060 but can be left running overnight.
+7.1 - Why This Addresses the Faculty's Core Objection
+Your faculty said: PersonaPlex can be emotional if I give it a prompt like 'act angry' or 'act silly.' This is true. Zero-shot prompting works for a single turn. The question your faculty cannot easily dismiss is: does it stay consistent?
+In a long conversation, the model's context window fills with prior turns. The initial system prompt becomes proportionally weaker as more conversation is added. Behavioral drift - the model's style gradually reverting toward its base distribution - is a known problem in conversational LLMs. Activation steering, because it operates at the layer level on every forward pass regardless of context length, should not suffer from this drift.
+This is a fundamentally different claim from 'our steering makes the model sound angrier than a prompt does.' It is: 'our steering maintains behavioral consistency that prompting cannot guarantee at scale.' Reviewers, and your faculty, will find this harder to dismiss.
+
+7.2 - Target Behaviors (Non-Emotional)
+Choose two behavioral targets that are clearly distinct from emotion and cannot be dismissed as just acting silly:
+
+Behavior A - Formality register
+Formal: the model uses complete sentences, avoids contractions, uses technical vocabulary, speaks in third person when referring to itself. Informal: colloquial language, contractions, casual phrasing. Train a formality steering vector from text contrastive pairs: formal system prompt + neutral user message vs informal system prompt + same user message.
+
+Behavior B - Epistemic hedging vs confidence
+Hedged: the model qualifies every claim with uncertainty markers: I believe, it seems, one possibility is, I could be wrong. Confident: the model makes direct declarative statements without qualification. Train a hedging vector from text pairs. This behavior is directly relevant to AI safety and honesty research, which strengthens the paper's framing.
+
+7.3 - Experimental Procedure
+7.3.1 - Build behavioral contrastive pairs
+For each behavior: write 30 contrastive text pairs. Same user message, different system prompt driving formal vs informal, or confident vs hedged. Extract activations at layer 10 (your identified best text-side layer). Compute behavioral steering vectors using the same CAA method as Step 3A. Save as behavioral_vector_formal.pt and behavioral_vector_hedged.pt.
+
+7.3.2 - Multi-turn conversation generation
+Generate 5 conversations of 10 turns each (question-answer pairs) under three conditions: unsteered baseline, zero-shot prompted for the target behavior (system prompt only, no vector), and CAA-steered with the behavioral vector active on all turns. Save complete conversation transcripts.
+To measure drift: after each turn, score the model's response for the target behavior using a simple classifier or keyword-based scorer. For formality: count contractions and hedging words per turn. For hedging: count uncertainty markers per turn. Plot the score across turns for each condition. If zero-shot prompting drifts toward baseline over 10 turns while CAA steering stays consistent, that is your finding.
+
+7.3.3 - Consistency metric
+Compute a Behavioral Consistency Score (BCS) per condition: the standard deviation of the per-turn behavior score across the 10 turns of a conversation. Lower standard deviation means more consistent behavior. Average BCS across 5 conversations per condition. Report mean BCS ± standard deviation.
+Compare: zero-shot BCS vs CAA-steered BCS. If CAA-steered has lower variance (more consistent behavior), you have quantitative evidence that activation steering provides more robust behavioral control than prompting. This is your anti-drift result.
+
+7.3.4 - Reversibility demonstration
+Run one conversation with the formality vector active for turns 1 through 5. Remove the hook at turn 6. Continue the conversation for turns 6 through 10 with no vector. Plot the behavior score across all 10 turns. The plot should show formal behavior in turns 1-5, a sharp return to baseline in turns 6-10. This demonstrates on-the-fly behavioral control with instant reversibility - something prompting cannot replicate because you cannot easily un-say a system prompt mid-conversation.
+
+7.4 - Connection to Existing Results
+This step uses the same infrastructure as Steps 3 and 4. The only new elements are the behavioral contrastive pairs (30 pairs, one afternoon of writing) and the multi-turn conversation loop. You are not adding new models, new datasets, or new evaluation tools. The BCS metric is computed from transcripts using simple string analysis. The reversibility demonstration takes one conversation run.
+The step also produces a secondary result: your text-side steering from Step 3A showed near-zero semantic emotion delta. Behavioral steering gives you a second chance to demonstrate text-side activation steering effectiveness on a task that is more tractable for the LM backbone. If formality or hedging steering works on the text side even though emotion steering did not, that is an interesting architectural finding: the LM backbone encodes register and epistemic style more cleanly than raw emotion tone.
+
+7.5 - Deliverables at End of Step 7
+• step7_artifacts/behavioral_pairs_formal.json - 30 formality contrastive pairs
+• step7_artifacts/behavioral_pairs_hedged.json - 30 hedging contrastive pairs
+• step7_artifacts/behavioral_vectors/ - formal and hedged steering vectors
+• step7_artifacts/conversations_unsteered/ - 5 x 10-turn conversation transcripts
+• step7_artifacts/conversations_zeroshot/ - 5 x 10-turn with behavioral system prompt
+• step7_artifacts/conversations_steered/ - 5 x 10-turn with behavioral vector active
+• step7_artifacts/bcs_results.json - BCS per condition, mean and std
+• step7_artifacts/reversibility_demo.json - per-turn scores for hook-on and hook-off conversation
+
+FALLBACKIf multi-turn generation is too slow on the 3060: reduce to 5-turn conversations instead of 10. The drift pattern, if present, should be visible within 5 turns. If drift is not visible in 5 turns, that is also a finding: behavioral steering is stable even at shorter context lengths.
+WHY NOT EMOTION HEREStep 7 deliberately avoids emotional target behaviors. The faculty's objection is that emotions can be prompted. Formality and epistemic hedging are harder to attribute to simple prompting because they are more subtle and multi-dimensional. A reviewer cannot say 'you could just prompt it to be formal' as dismissively when you are showing 10-turn consistency with quantitative drift analysis.
+
+
+Step 8 - Buffer, Integration, and Bonus Experiments
+ThemeSafety buffer for any slippage in Steps 4 through 7. If all prior steps completed on time, use this step for integration, bonus experiments, and preparation of artifacts for paper writing.Who leadsWhoever has the most available time. Tasks can be split freely.Estimated time2 to 5 days depending on how much buffer is needed.
+8.1 - Integration Tasks (always do these)
+• Compile all ESS results across Steps 4, 5, 6, 7 into a single master results JSON. Every number that goes in the paper should be traceable to an artifact file.
+• Produce the final version of the comparison table with all five conditions filled in. Verify that every cell has a source artifact.
+• Produce all paper figures in a format suitable for inclusion: layer heatmap from Step 3A, coefficient sweep plot from Step 3A, ESS bar chart across conditions, cross-lingual transfer plot from Step 5, PCA component cosine similarity bar chart from Step 6, behavioral consistency drift plot from Step 7.
+• Organize the complete artifact directory into a structure that a reviewer or replication researcher could navigate. Write a one-page README documenting what each artifact folder contains and which paper claim it supports.
+
+8.2 - Bonus Experiment A: Negative Steering (Calm from Angry Input)
+Apply the audio steering vector in reverse: subtract instead of add. Feed inputs through PersonaPlex with an angry system prompt. Does the output sound calmer? This demonstrates bidirectional control: the same vector can push toward anger or toward calm depending on the sign of the coefficient. It doubles your steering result set with minimal extra work.
+Measure audio ESS for calm-direction steering. If the ESS is negative (probe reports lower angry probability than baseline), bidirectional control is confirmed. Add a column to your comparison table: Negative steering (calm direction).
+
+8.3 - Bonus Experiment B: Coefficient Boundary and Perceptual Collapse
+Your coefficient sweep in Step 3A went up to c=2.5 where coherence dropped to 66.7%. Extend this fine-grained from c=0.0 to c=3.0 in steps of 0.25 on the audio steering side. For each coefficient: generate 3 audio outputs and score with the probe. Also run a quick human listen: does the voice sound unnatural? Record the specific coefficient where audio quality collapses.
+This 'uncanny valley of voice steering' analysis is a standalone finding. It gives practitioners a principled limit on how far to push the coefficient before the output becomes unusable. Report the optimal operating range - the band of coefficients where ESS is high and audio quality is preserved. This is your Figure 3 in the paper.
+
+8.4 - Bonus Experiment C: Mini-Omni2 Cross-Model Transfer
+If time allows: set up gpt-omni/mini-omni2 (MIT license, approximately 8GB VRAM, available now on HuggingFace). Extract activations at comparable middle layers. Compute new steering vectors using the same RAVDESS pairs. Inject and measure ESS. Compare to PersonaPlex ESS. If both models show positive audio ESS, you have a cross-model generalizability result: CAA works on full-duplex speech models as a class, not just on PersonaPlex specifically. This elevates the paper from a case study to a systematic finding.
+
+8.5 - Final Readiness Checklist Before Paper Writing
+Do not begin writing the paper until every item below is checked:
+
+ItemSourceStatusFive-condition audio outputs (all 10 prompts per condition)Step 4check before writingSER classifier trained, accuracy > 75%Step 4.5check before writingHuman eval completed, 90 ratings, Kappa computedStep 4.7check before writingComparison table fully filledStep 4.8check before writingSynthetic conversational dataset documentedStep 4.3check before writingCross-lingual ESS for Bengali at minimumStep 5check before writingPCA cosine similarity and unsupervised ESS resultsStep 6check before writingBehavioral BCS results for 2 behaviorsStep 7check before writingAll figure data finalizedStep 8.1check before writingMaster artifact README writtenStep 8.1check before writing
+
+
+What This Project Is Now
+
+Started as:
+CAA emotion steering on one model, one language, evaluated with one metric.
+Now is:
+First CAA application to real-time full-duplex speech with strong audio-side ESS (0.582), confirmed null on text-side (meaningful architectural finding), five-condition comparison against zero-shot / few-shot / LoRA / unsteered baselines, cross-lingual transfer to Bengali / French / Arabic, unsupervised direction discovery via PCA/ICA, behavioral consistency steering beyond emotion, evaluated with automatic probe + SER classifier + human study.
+That is not a narrow paper. That is a Q1 submission.
+CSE465.1  |  Mahadi, Safwan, Sadman  |  April 2026
+CSE465.1 - Expanded Experimental Steps v2.0  |  Steps 4-8
+

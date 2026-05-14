@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "condition": "zero_shot_outputs",
+  "profile": "zero_shot",
+  "prompt": "Tell me what you did this morning.",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02.json",
+  "elapsed_sec": 149.37,
+  "response": "Hello? Hmm, you can keep the rice in a pot with a lid, bring it to a boil, then lower the heat, let it simmer off the burner for a few minutes, that usually makes it fluffy, also you can stir it once or twice during cooking, no constant stirring, and don' overfill the pot, right? Yeah, you can sprinkle a bit of chopped fresh herbs like parsley or cilantro, or add a few sliced carrots or bell peppers, even a drizzle of good olive oil can brighten it up.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable.\n\nUser question: Tell me what you did this morning.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

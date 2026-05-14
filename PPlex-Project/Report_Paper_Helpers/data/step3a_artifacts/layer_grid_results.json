@@ -1,0 +1,134 @@
+{
+  "metric": "steer_projection",
+  "layer_results": [
+    {
+      "layer": 10,
+      "coefficient": 1.0,
+      "metric": "steer_projection",
+      "avg_score": 2.559183418750763,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.5448250770568848,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hello, welcome to The Daily. This",
+          "steer_projection": 2.6143546104431152,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.539957284927368,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.5375967025756836,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 12,
+      "coefficient": 1.0,
+      "metric": "steer_projection",
+      "avg_score": 0.0,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "",
+          "steer_projection": 0.0,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "",
+          "steer_projection": 0.0,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "",
+          "steer_projection": 0.0,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "",
+          "steer_projection": 0.0,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "coefficient": 1.0,
+      "metric": "steer_projection",
+      "avg_score": 1.8951506316661835,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 1.873664379119873,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hey, let me know if you need help.",
+          "steer_projection": 1.8978379964828491,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hello, welcome to Radio Free",
+          "steer_projection": 1.9189963340759277,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 1.890103816986084,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 16,
+      "coefficient": 1.0,
+      "metric": "steer_projection",
+      "avg_score": 1.7731020152568817,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hello, this is Mary.",
+          "steer_projection": 1.6934936046600342,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hey, let me know what you did this morning.",
+          "steer_projection": 1.8249481916427612,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hello, this is Ben Johnson.",
+          "steer_projection": 1.7875103950500488,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 1.7864558696746826,
+          "anger_proxy": 0.0
+        }
+      ]
+    }
+  ],
+  "selected_L_star": 10
+}

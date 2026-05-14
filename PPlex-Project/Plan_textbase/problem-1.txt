@@ -1,0 +1,22 @@
+Problem 1 — The semantic rater is too weak
+The issue is that local Ollama mistral:7b is rating everything as 1.0. It's not sensitive to subtle emotional shifts in short transcripts. You need a rater that actually discriminates.
+Free options in order of recommendation:
+The best free option is Claude API. You already have access through this conversation. The methodology is identical to GPT-4 — same prompt, same 1-10 scale, same 40 calls. Anthropic gives free API credits for new accounts and the cost for 40 short transcript ratings is negligible. If you have a claude.ai account you likely have API access. Use claude-haiku-4-5 which is the cheapest and fast — it's more than capable of rating anger intensity in a transcript.
+Second option is Gemini API. Google gives free tier access to Gemini 1.5 Flash with generous rate limits — 15 requests per minute, 1500 per day. Completely free. Same prompt structure. Go to aistudio.google.com, get an API key, done.
+Third option is a locally run instruction-tuned model that is actually good at following rating instructions — specifically Llama-3-8B-Instruct or Mistral-7B-Instruct-v0.3, not the base mistral you used. The instruct versions are significantly better at numerical rating tasks. If you have enough VRAM after unloading PersonaPlex, this works. But given your 3060 12GB and the OOM issues you've already seen, I would not recommend this path — use Gemini free tier instead.
+
+Problem 2 — Audio-side injection not yet run
+You have the probe model and you know layer 16 is the best audio layer. Here is exactly what needs to happen before Step 4:
+Step 3B.3 — Compute the audio steering vector. Same process as text-side. Load audio_angry_layer16.pt and audio_calm_layer16.pt. Mean difference. Mean-center. Save as audio_steering_vector_layer16.pt. Check the norm is nonzero and comparable to your text vectors (yours were around 2.0-2.4, audio should be in a similar range).
+Step 3B.4 — First audio injection run. Hook layer 16 with the audio vector. Run the same 10 baseline prompts. Listen to the audio outputs specifically — not the transcripts. Does the voice sound more tense, more clipped, more emotionally charged? This is a subjective check first. Save the audio outputs.
+Step 3B.5 — emotion2vec on audio outputs. Feed both unsteered and steered audio outputs through emotion2vec. Record the angry class probability for each. Compute the audio ESS = steered angry score minus unsteered angry score. This is your headline dual-stream number.
+Step 3B.6 — Audio coefficient sweep (small). Try audio coefficients 0.5, 1.0, 1.5 only. You are looking for the point where emotional shift is audible without voice quality degrading into noise. This is a quick three-run sweep, not a full grid search.
+
+The order to do all of this before Step 4
+First, re-run semantic rating on your existing 20 paired samples from Step 3C using Gemini free tier or Claude API. Do not generate new samples — you already have them in final_samples.json. Just re-score them with a better rater. This takes one afternoon.
+Second, compute the audio steering vector and run the injection. This is the 3B.3 through 3B.6 sequence above. Your 3060 can handle this since you are only doing inference with a hook, not training.
+Third, once you have real semantic delta numbers and real audio ESS numbers, then enter Step 4. At that point your Step 3C metrics are replaced with the real ones and the LoRA comparison has something meaningful to compare against.
+
+What you are aiming for before Step 4 starts
+A semantic delta of at least 1.0 on the 1-10 scale from a capable rater — so steered outputs averaging around 2.0+ vs unsteered averaging 1.0. If a capable rater still gives you near-zero delta, the steering at c*=1.5 L*=10 is genuinely not producing visible semantic shift and you need to go back and try higher coefficients or different layers before comparing against LoRA. Do not paper over a weak result with a comparison table.
+An audio ESS greater than 0.05 on the emotion2vec angry probability scale. Anything above that is a real signal worth reporting.

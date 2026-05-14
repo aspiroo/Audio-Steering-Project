@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-04-14T00:18:59",
+  "phase4a": {
+    "audio_ess": -0.42300546368351205,
+    "bidirectional_validated": true
+  },
+  "phase4b": {
+    "ess_mean_difference": 0.2985198320122436,
+    "ess_pca": -0.4154360076645389,
+    "pca_better_or_equal": false
+  },
+  "vector_geometry": {
+    "pca_explained_variance_ratio": 0.2463155835866928,
+    "cosine_pca_vs_mean_diff": -0.7259362936019897
+  },
+  "verdict": {
+    "phase4a": "validated",
+    "phase4b": "mean_diff_outperforms_pca"
+  }
+}

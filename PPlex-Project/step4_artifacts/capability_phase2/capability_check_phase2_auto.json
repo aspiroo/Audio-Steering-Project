@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-04-13T09:26:33",
+  "method": "SBERT all-MiniLM-L6-v2 (Phase 2 dynamic threshold)",
+  "dynamic_threshold": 0.35,
+  "conditions": {
+    "unsteered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "zero_shot": {
+      "total_rated": 20,
+      "coherent_count": 11,
+      "coherence_percent": 55.00000000000001
+    },
+    "few_shot": {
+      "total_rated": 20,
+      "coherent_count": 12,
+      "coherence_percent": 60.0
+    },
+    "caa_steered": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    },
+    "lora_finetuned": {
+      "total_rated": 20,
+      "coherent_count": 13,
+      "coherence_percent": 65.0
+    }
+  }
+}

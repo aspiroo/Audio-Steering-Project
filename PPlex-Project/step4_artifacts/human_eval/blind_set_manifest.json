@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-04-11T12:07:17",
+  "seed": 465,
+  "samples_per_condition": 6,
+  "total_clips": 30,
+  "private_key": "./PPlex-Project\\step4_artifacts\\human_eval\\blind_key_private.csv",
+  "public_playlist": "./PPlex-Project\\step4_artifacts\\human_eval\\blind_playlist_public.csv",
+  "blind_style_map": {
+    "unsteered": "Style_4",
+    "zero_shot": "Style_3",
+    "few_shot": "Style_1",
+    "caa_steered": "Style_5",
+    "lora_finetuned": "Style_2"
+  },
+  "counts_by_condition": {
+    "unsteered": 6,
+    "zero_shot": 6,
+    "few_shot": 6,
+    "caa_steered": 6,
+    "lora_finetuned": 6
+  }
+}

@@ -1,0 +1,174 @@
+Fixes-1 Research Log (Execution Record)
+Date: 2026-04-13
+Project: PersonaPlex Step 4 Recovery and Reporting
+Source Protocol: Fixes-1.txt
+
+================================================================
+1) Objective
+================================================================
+This log records the implementation status of the Step 4 triage protocol in
+Fixes-1.txt, including completed fixes, produced artifacts, and remaining work.
+
+
+================================================================
+2) Environment and Context
+================================================================
+- OS: Windows
+- Workspace root: D:/Audio-LLMs
+- Active project: ./PPlex-Project
+- Python env used for fixes: D:/conda_envs/personaplex/python.exe
+
+Primary artifact root:
+- ./PPlex-Project/step4_artifacts
+
+
+================================================================
+3) Phase 1 (SER Inversion Check) - COMPLETED
+================================================================
+Protocol target:
+- Verify whether SER class indexing was inverted before trusting ECA outputs.
+
+What was done:
+- Inversion diagnostics were executed and reviewed.
+- Result indicated no simple label inversion in the trained SER head.
+- Contradiction between SER condition-level behavior and human signal was
+  documented.
+
+Key artifacts:
+- step4_artifacts/ser_classifier/inversion_check.json
+- step4_artifacts/ser_classifier/inversion_check_phase1.json
+- step4_artifacts/hardline_fix_summary.json
+
+Outcome:
+- Phase 1 gate passed as "no inversion".
+- SER contradiction flagged for replacement path (Phase 5).
+
+
+================================================================
+4) Phase 2 (Capability Coherence Validation) - COMPLETED (REPAIRED PATH)
+================================================================
+Protocol target:
+- Validate whether capability outputs are coherent and meaningful after steering.
+- Replace brittle heuristic coherence path when needed.
+
+What was done:
+- Capability generation and coherence pipeline were debugged and rerun.
+- Prompt-path contamination in generation was identified and fixed in Step H.
+- Queue parsing and resumable generation logic were hardened.
+- Prompt-specific input WAV routing was added for the capability prompts.
+- Full capability generation was rerun to completion (100/100).
+- SBERT-based coherence repair path was run in the dedicated Phase 2 notebook.
+
+Key artifacts:
+- step4_artifacts/capability_generation_manifest.json
+- step4_artifacts/capability_generation_queue.jsonl
+- step4_artifacts/capability_check.json
+- step4_phase2_capability_repair.ipynb
+- step4_stepH_capability_and_comparison.ipynb
+
+Outcome:
+- Generation rescue complete.
+- Coherence path is now based on repaired logic and refreshed artifacts.
+
+
+================================================================
+5) Phase 3 (Human Evaluation Statistical Rescue) - COMPLETED
+================================================================
+Protocol target:
+- Address low inter-rater reliability risk by adding inferential effect testing.
+
+What was done:
+- Human-eval reliability and inferential statistics were audited.
+- Quick-fix script was added to generate a compact Phase 3 summary and
+  paper-ready narrative paragraph.
+
+Key script:
+- tools/step4_phase3_quick_fix.py
+
+Key artifacts produced:
+- step4_artifacts/human_eval/reports/phase3_quick_fix_summary.json
+- step4_artifacts/human_eval/reports/phase3_paper_ready_paragraph.md
+
+Confirmed statistics in quick-fix summary:
+- Mean pairwise Cohen's kappa: ~0.155849
+- Fleiss' kappa: ~0.151413
+- Paired t-test: t=5.717741, p=0.0002878, d=1.808109
+- Welch t-test: t=8.536245, p=4.2247e-13
+- Interpretation tag: effect_significant_despite_low_inter_rater_agreement
+
+Outcome:
+- Phase 3 rescue complete for reporting.
+- Inferential evidence supports effect despite low agreement.
+
+
+================================================================
+6) Phase 4 (Vector Robustness Checks) - PENDING (DEFERRED)
+================================================================
+Protocol target:
+A) Bidirectional control with calm direction (negative steering)
+B) PCA direction vs mean-difference comparison
+
+Current status:
+- Not yet executed in this fix cycle.
+- User explicitly deferred Phase 4 to later.
+
+Readiness check:
+- Required source assets exist:
+  - stepR2_artifacts/audio_steering_vector_layer16.pt
+  - step2_artifacts/activations/audio_angry_layer16.pt
+  - step2_artifacts/activations/audio_calm_layer16.pt
+
+Estimated effort (quick path):
+- PCA vs mean-diff comparison: ~10-20 minutes
+- Calm-direction generation + ESS on 10 prompts: ~30-60 minutes
+
+
+================================================================
+7) Phase 5 (emotion2vec / Calibrated Replacement Path) - COMPLETED
+================================================================
+Protocol target:
+- Replace unreliable SER condition row with calibrated automated metric.
+
+What was done:
+- Calibrated emotion2vec condition scoring pipeline was run and integrated.
+- Comparison table and narrative were updated.
+
+Key artifacts:
+- step4_artifacts/emotion2vec_calibrated/calibrated_head_metrics.json
+- step4_artifacts/emotion2vec_calibrated/emotion2vec_calibrated_condition_summary.json
+- step4_artifacts/comparison_table.json
+- step4_artifacts/hardline_fix_summary.json
+
+Outcome:
+- SER ECA row replaced/dropped from final decision table.
+- Condition-aware completion checks marked complete.
+
+
+================================================================
+8) Extra Reporting Outputs Added During Fix Cycle
+================================================================
+- Phase 1 visible SER report generator script:
+  - tools/step4_phase1_ser_visual_report.py
+- Phase 1 report outputs under:
+  - step4_artifacts/ser_classifier/phase1_report/
+
+
+================================================================
+9) Final Status Snapshot
+================================================================
+- Phase 1: Completed
+- Phase 2: Completed (generation + coherence repair path)
+- Phase 3: Completed (quick statistical rescue + narrative)
+- Phase 4: Deferred (pending)
+- Phase 5: Completed (calibrated replacement integrated)
+
+Primary completeness indicator:
+- step4_artifacts/hardline_fix_summary.json -> comparison_fully_complete = true
+
+
+================================================================
+10) Pending Next Action
+================================================================
+When resumed, run Phase 4 robustness and append its outcome to:
+- step4_paper_ready_methods_results.txt
+- this file (Fixes-1_research_log.txt)

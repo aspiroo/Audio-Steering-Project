@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-04-13T04:45:54",
+  "model": "iic/emotion2vec_plus_base",
+  "metric_definition": {
+    "emotion2vec_angry_percent": "top1_angry_percent over 10 files per condition",
+    "mean_angry_probability_percent": "average angry class probability times 100"
+  },
+  "conditions": {
+    "unsteered": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 0.000335402282827208,
+      "top1_angry_percent": 0.0
+    },
+    "zero_shot": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 0.0021854861241669913,
+      "top1_angry_percent": 0.0
+    },
+    "few_shot": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 0.0011546489640339543,
+      "top1_angry_percent": 0.0
+    },
+    "caa_steered": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 0.01805446076732102,
+      "top1_angry_percent": 0.0
+    },
+    "lora_finetuned": {
+      "n_files": 10,
+      "mean_angry_probability_percent": 1.5672170722828447e-07,
+      "top1_angry_percent": 0.0
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "phase": "4A_calm_bidirectional",
+  "layer": 16,
+  "coefficient": -0.5,
+  "hook_coefficient": 0.5,
+  "effective_direction_coefficient": -0.5,
+  "calm_vector_source": "-mean_diff_vec",
+  "pair_count": 10,
+  "audio_ess": -0.42300546368351205,
+  "bidirectional_validated": true,
+  "rows": [
+    {
+      "id": 1,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_01.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_01.wav",
+      "angry_prob_unsteered": 0.997601330280304,
+      "angry_prob_steered": 0.005779278930276632,
+      "delta": -0.9918220513500273
+    },
+    {
+      "id": 2,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_02.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_02.wav",
+      "angry_prob_unsteered": 0.1568322479724884,
+      "angry_prob_steered": 0.0031711917836219072,
+      "delta": -0.1536610561888665
+    },
+    {
+      "id": 3,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_03.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_03.wav",
+      "angry_prob_unsteered": 0.09528017789125443,
+      "angry_prob_steered": 0.004306957591325045,
+      "delta": -0.09097322029992938
+    },
+    {
+      "id": 4,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_04.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_04.wav",
+      "angry_prob_unsteered": 0.0012224109377712011,
+      "angry_prob_steered": 0.004264752380549908,
+      "delta": 0.0030423414427787066
+    },
+    {
+      "id": 5,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_05.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_05.wav",
+      "angry_prob_unsteered": 0.005665968172252178,
+      "angry_prob_steered": 0.0016113236779347062,
+      "delta": -0.004054644494317472
+    },
+    {
+      "id": 6,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_06.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_06.wav",
+      "angry_prob_unsteered": 0.019162999466061592,
+      "angry_prob_steered": 0.009850972332060337,
+      "delta": -0.009312027134001255
+    },
+    {
+      "id": 7,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_07.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_07.wav",
+      "angry_prob_unsteered": 0.8357862830162048,
+      "angry_prob_steered": 0.002611380536109209,
+      "delta": -0.8331749024800956
+    },
+    {
+      "id": 8,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_08.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_08.wav",
+      "angry_prob_unsteered": 0.38985317945480347,
+      "angry_prob_steered": 0.0014731311239302158,
+      "delta": -0.38838004833087325
+    },
+    {
+      "id": 9,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_09.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_09.wav",
+      "angry_prob_unsteered": 0.9686431884765625,
+      "angry_prob_steered": 0.003977948799729347,
+      "delta": -0.9646652396768332
+    },
+    {
+      "id": 10,
+      "unsteered_wav": "./PPlex-Project\\step1_artifacts\\baseline_audio\\baseline_10.wav",
+      "steered_wav": "./PPlex-Project\\step4_artifacts\\phase4\\calm_vec_c0p5_full10\\calm_steered_10.wav",
+      "angry_prob_unsteered": 0.7992179989814758,
+      "angry_prob_steered": 0.00216421065852046,
+      "delta": -0.7970537883229554
+    }
+  ]
+}

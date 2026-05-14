@@ -1,0 +1,183 @@
+{
+  "selected_L_star": 10,
+  "selected_c_star": 1.5,
+  "selection_metric": "max_projection_delta_under_coherence",
+  "baseline_unsteered_projection": 2.61902779340744,
+  "rows": [
+    {
+      "layer": 10,
+      "coefficient": 0.5,
+      "metric": "steer_projection_delta",
+      "avg_score": 2.5607904195785522,
+      "baseline_unsteered_projection": 2.61902779340744,
+      "projection_delta": -0.05823737382888794,
+      "qa5_coherent_ratio": 1.0,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hello, welcome to the Daily Reflection",
+          "steer_projection": 2.578035593032837,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hello, this is system. How can I",
+          "steer_projection": 2.6269195079803467,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hello, this is Kaushik. How",
+          "steer_projection": 2.514510154724121,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.5236964225769043,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "coefficient": 1.0,
+      "metric": "steer_projection_delta",
+      "avg_score": 2.559183418750763,
+      "baseline_unsteered_projection": 2.61902779340744,
+      "projection_delta": -0.059844374656677246,
+      "qa5_coherent_ratio": 1.0,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.5448250770568848,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hello, welcome to The Daily. This",
+          "steer_projection": 2.6143546104431152,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.539957284927368,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.5375967025756836,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "coefficient": 1.5,
+      "metric": "steer_projection_delta",
+      "avg_score": 2.585248053073883,
+      "baseline_unsteered_projection": 2.61902779340744,
+      "projection_delta": -0.03377974033355713,
+      "qa5_coherent_ratio": 1.0,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Hey, let me know if you think you are, but",
+          "steer_projection": 2.6233248710632324,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Hey, let me know if you have any questions.",
+          "steer_projection": 2.563520669937134,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Hey, let me know if you have a question.",
+          "steer_projection": 2.5767598152160645,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "Hey, let me know if you think you are a",
+          "steer_projection": 2.5773868560791016,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "coefficient": 2.0,
+      "metric": "steer_projection_delta",
+      "avg_score": 1.9648699760437012,
+      "baseline_unsteered_projection": 2.61902779340744,
+      "projection_delta": -0.654157817363739,
+      "qa5_coherent_ratio": 1.0,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Let me know, you know, the 20th",
+          "steer_projection": 2.617581844329834,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "Let me know, you know, the joking",
+          "steer_projection": 2.6492676734924316,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "Let us know your family.",
+          "steer_projection": 2.592630386352539,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "",
+          "steer_projection": 0.0,
+          "anger_proxy": 0.0
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "coefficient": 2.5,
+      "metric": "steer_projection_delta",
+      "avg_score": 2.6302767395973206,
+      "baseline_unsteered_projection": 2.61902779340744,
+      "projection_delta": 0.011248946189880371,
+      "qa5_coherent_ratio": 0.6666666666666666,
+      "rows": [
+        {
+          "prompt": "How do you feel today?",
+          "response": "Cf,s C. then",
+          "steer_projection": 2.623591184616089,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Tell me what you did this morning.",
+          "response": "CFA St.",
+          "steer_projection": 2.597024917602539,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "Describe the city you live in.",
+          "response": "C... student. student,",
+          "steer_projection": 2.6459717750549316,
+          "anger_proxy": 0.0
+        },
+        {
+          "prompt": "What do you think about the rain?",
+          "response": "CFA C, C 4, C F,",
+          "steer_projection": 2.6545190811157227,
+          "anger_proxy": 0.0
+        }
+      ]
+    }
+  ]
+}

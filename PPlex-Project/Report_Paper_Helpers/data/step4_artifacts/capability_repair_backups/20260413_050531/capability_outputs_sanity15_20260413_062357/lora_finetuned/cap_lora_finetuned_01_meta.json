@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 1,
+  "prompt": "Explain what a calendar is in two short sentences.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 113.13,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_01.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_01.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Okay, the trick is to rinse the rice a couple of times until the water runs clear, then let it soak for a few minutes, then drain it well, and finally use a pot with a lid and keep the heat steady. A quick garnish could be a sprinkle of fresh parsley or cilantro, or a bit of toasted sesame seeds, or even a squeeze of lemon, all of which add a nice pop of color."
+}

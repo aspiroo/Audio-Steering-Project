@@ -1,0 +1,8 @@
+How The Vector Steering Experiment Went
+
+End-to-end pipeline quality: Strong. Your experiment infrastructure, extraction, gating, and reporting all worked.
+Text vector steering quality: Moderate/limited.
+Positive sign: semantic anger rating improved slightly (+0.125 in Step 3A comparison, +0.10 in Step 3C final set).
+Weak sign: projection delta stayed slightly negative in final evaluations (about -0.007 in Step 3A comparison and -0.0056 in Step 3C), and many responses are generic/repetitive.
+Interpretation: the steering direction is usable enough to pass current gates, but emotional controllability is still weak and not deeply expressive yet.
+Audio side: strong separability signal (probe AUC/accuracy high), so multimodal path looks promising for next stage.

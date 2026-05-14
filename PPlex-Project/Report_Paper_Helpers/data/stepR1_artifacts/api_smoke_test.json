@@ -1,0 +1,21 @@
+{
+  "gemini": {
+    "ok": false,
+    "status": null,
+    "text": null,
+    "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota ex"
+  },
+  "groq": {
+    "ok": true,
+    "status": 200,
+    "model": "llama-3.1-8b-instant",
+    "text": "7",
+    "error": null
+  },
+  "key_debug": {
+    "gemini_len": 39,
+    "groq_len": 56,
+    "gemini_mask": "AIz...DpY",
+    "groq_mask": "gsk...YMn"
+  }
+}

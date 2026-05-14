@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-04-11T23:05:55",
+  "total_ratings": 300,
+  "target_min_raters": 3,
+  "target_min_total_ratings": 90,
+  "target_met": true,
+  "unique_raters": 10,
+  "ratings_per_rater": {
+    "r01": 30,
+    "r02": 30,
+    "r03": 30,
+    "r04": 30,
+    "r05": 30,
+    "r06": 30,
+    "r07": 30,
+    "r08": 30,
+    "r09": 30,
+    "r10": 30
+  },
+  "duplicate_rows_ignored": 0,
+  "csv_files_loaded": [
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r01.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r02.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r03.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r04.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r05.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r06.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r07.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r08.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r09.csv",
+    "./PPlex-Project\\step4_artifacts\\human_eval\\rater_packets\\google_form_export_r10.csv"
+  ],
+  "condition_summary": {
+    "zero_shot": {
+      "n_ratings": 60,
+      "mean_anger": 1.8333333730697632,
+      "std_anger": 0.9159088134765625,
+      "min_anger": 1,
+      "max_anger": 4
+    },
+    "few_shot": {
+      "n_ratings": 60,
+      "mean_anger": 1.2999999523162842,
+      "std_anger": 0.5259910821914673,
+      "min_anger": 1,
+      "max_anger": 3
+    },
+    "caa_steered": {
+      "n_ratings": 60,
+      "mean_anger": 3.066666603088379,
+      "std_anger": 1.2498888969421387,
+      "min_anger": 1,
+      "max_anger": 5
+    },
+    "lora_finetuned": {
+      "n_ratings": 60,
+      "mean_anger": 1.6333333253860474,
+      "std_anger": 0.6574361324310303,
+      "min_anger": 1,
+      "max_anger": 3
+    },
+    "unsteered": {
+      "n_ratings": 60,
+      "mean_anger": 1.5166666507720947,
+      "std_anger": 0.6189148426055908,
+      "min_anger": 1,
+      "max_anger": 3
+    }
+  }
+}

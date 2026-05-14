@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-04-11T05:17:06",
+  "step": "E",
+  "dataset_type": "synthetic_two_turn_conversations",
+  "pair_count": 40,
+  "emotion_distribution": {
+    "angry": 20,
+    "calm": 20
+  },
+  "voices": {
+    "question_speaker": "NATM1",
+    "answer_speaker": "NATF2"
+  },
+  "files": {
+    "pairs_jsonl": "./PPlex-Project\\step4_artifacts\\synthetic_dataset\\synthetic_pairs.jsonl",
+    "pairs_csv": "./PPlex-Project\\step4_artifacts\\synthetic_dataset\\synthetic_pairs.csv",
+    "tts_queue_jsonl": "./PPlex-Project\\step4_artifacts\\synthetic_dataset\\tts_generation_queue.jsonl",
+    "generation_log_json": "./PPlex-Project\\step4_artifacts\\synthetic_dataset\\generation_log.json"
+  },
+  "audio_generation_backend": "pending_selection",
+  "notes": [
+    "Metadata and queue generated in Step E start phase.",
+    "Audio synthesis execution is pending backend selection (Coqui or ElevenLabs fallback)."
+  ]
+}

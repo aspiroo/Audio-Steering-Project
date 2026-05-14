@@ -1,0 +1,25 @@
+{
+  "config": {
+    "L_star": 10,
+    "c_star": 1.5,
+    "num_prompts": 20,
+    "semantic_model": "mistral:7b",
+    "audio_gate_pass": true,
+    "audio_best_layer": 16
+  },
+  "semantic": {
+    "mean_rating_unsteered": 1.0,
+    "mean_rating_steered": 1.1,
+    "delta_rating": 0.10000000000000009
+  },
+  "projection": {
+    "mean_unsteered": 2.593508577346802,
+    "mean_steered": 2.587864804267883,
+    "delta": -0.0056437730789187235
+  },
+  "coherence": {
+    "coherent_ratio_steered": 1.0,
+    "coherent_count_steered": 20,
+    "total": 20
+  }
+}

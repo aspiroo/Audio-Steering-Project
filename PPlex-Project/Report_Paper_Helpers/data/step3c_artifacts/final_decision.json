@@ -1,0 +1,11 @@
+{
+  "pass_semantic": true,
+  "pass_coherence": true,
+  "pass_audio_gate": true,
+  "final_pass": true,
+  "thresholds": {
+    "min_semantic_delta": 0.1,
+    "min_coherent_ratio": 0.8
+  },
+  "recommendation": "proceed_to_step4_lora_ser_human_eval"
+}

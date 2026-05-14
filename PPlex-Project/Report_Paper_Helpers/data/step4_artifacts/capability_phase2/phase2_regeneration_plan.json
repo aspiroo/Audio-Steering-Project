@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-04-13T05:03:19",
+  "apply_only_if_decision": "pipeline_fault_or_prompt_path_break",
+  "conditions": [
+    "unsteered",
+    "zero_shot",
+    "few_shot",
+    "caa_steered",
+    "lora_finetuned"
+  ],
+  "target_prompt_count_per_condition": 20,
+  "hooks": [
+    "Re-run capability generation in step4_stepH_capability_and_comparison.ipynb with queue reset.",
+    "Verify transcript topic alignment on first 3 outputs per condition before full run.",
+    "After full generation, rerun this notebook to refresh coherence metrics."
+  ],
+  "expected_artifacts_after_regen": [
+    "step4_artifacts/capability_generation_manifest.json",
+    "step4_artifacts/capability_outputs/<condition>/cap_*.wav",
+    "step4_artifacts/capability_outputs/<condition>/capability_review_<condition>.csv",
+    "step4_artifacts/capability_phase2/capability_phase2_scores.csv"
+  ]
+}

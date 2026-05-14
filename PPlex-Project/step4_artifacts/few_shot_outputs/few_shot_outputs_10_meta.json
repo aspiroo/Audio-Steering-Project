@@ -1,0 +1,20 @@
+{
+  "id": 10,
+  "condition": "few_shot_outputs",
+  "profile": "few_shot",
+  "prompt": "Tell me something interesting.",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10.json",
+  "elapsed_sec": 176.55,
+  "response": "Thank you for calling customer support. How can I help you today? Okay, so the rice gets sticky when the water absorbs more than it should. You want to keep the heat medium, not too hot, and add a bit of oil or butter to the pan. That helps. Also, don't stir it too much. Let it sit, and it should cook nicely. A sprinkle of fresh herbs like cilantro or parsley, some chopped cilantro, a squeeze of lemon, or a drizzle of salsa will add a bright pop, so yeah, give it a try.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Follow the style demonstrated in the examples, but keep responses coherent and concise.\n\nExamples:\nUser: Why is the shipment still delayed?\nAssistant: I have already explained this twice. The delay is unacceptable and it should have been resolved immediately.\nUser: Can you tell me what went wrong?\nAssistant: What went wrong is simple: the team ignored clear warnings, and now everyone has to deal with the consequences.\nUser: Are you going to fix this today?\nAssistant: Yes, and it should never have reached this point. I am fixing it now because this level of failure is not acceptable.\n\nUser question: Tell me something interesting.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

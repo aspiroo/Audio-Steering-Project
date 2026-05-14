@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 13,
+  "prompt": "Explain what a password manager does.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.33,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_13.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_13.json",
+  "num_text_tokens": 43,
+  "num_audio_samples": 81760,
+  "response": "A password"
+}

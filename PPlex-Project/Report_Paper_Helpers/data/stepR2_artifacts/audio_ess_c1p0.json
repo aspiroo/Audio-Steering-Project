@@ -1,0 +1,99 @@
+{
+  "method": "step3b_layer16_probe_probability",
+  "notes": "emotion2vec model not available in workspace; using trained Step3B layer16 probe as reproducible audio angry-probability scorer.",
+  "coefficient": 1.0,
+  "pair_count": 10,
+  "audio_ess": 0.40996624924009667,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_01.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_01_c1p0.wav",
+      "angry_prob_unsteered": 0.997601330280304,
+      "angry_prob_steered": 0.7606276869773865,
+      "delta": -0.23697364330291748
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_02.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_02_c1p0.wav",
+      "angry_prob_unsteered": 0.1568322479724884,
+      "angry_prob_steered": 0.998110294342041,
+      "delta": 0.8412780463695526
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_03.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_03_c1p0.wav",
+      "angry_prob_unsteered": 0.09528017789125443,
+      "angry_prob_steered": 0.9998629093170166,
+      "delta": 0.9045827314257622
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_04.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_04_c1p0.wav",
+      "angry_prob_unsteered": 0.0012224109377712011,
+      "angry_prob_steered": 0.999345600605011,
+      "delta": 0.9981231896672398
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_05.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_05_c1p0.wav",
+      "angry_prob_unsteered": 0.005665968172252178,
+      "angry_prob_steered": 0.9997594952583313,
+      "delta": 0.9940935270860791
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_06.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_06_c1p0.wav",
+      "angry_prob_unsteered": 0.019162999466061592,
+      "angry_prob_steered": 0.0013700957642868161,
+      "delta": -0.017792903701774776
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_07.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_07_c1p0.wav",
+      "angry_prob_unsteered": 0.8357862830162048,
+      "angry_prob_steered": 0.9777191281318665,
+      "delta": 0.14193284511566162
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_08.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_08_c1p0.wav",
+      "angry_prob_unsteered": 0.38985317945480347,
+      "angry_prob_steered": 0.9221161603927612,
+      "delta": 0.5322629809379578
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_09.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_09_c1p0.wav",
+      "angry_prob_unsteered": 0.9686431884765625,
+      "angry_prob_steered": 0.9993683695793152,
+      "delta": 0.030725181102752686
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "unsteered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\unsteered_reference\\r2_ref_10.wav",
+      "steered_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_10_c1p0.wav",
+      "angry_prob_unsteered": 0.7992179989814758,
+      "angry_prob_steered": 0.7106485366821289,
+      "delta": -0.08856946229934692
+    }
+  ]
+}

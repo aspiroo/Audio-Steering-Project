@@ -1,0 +1,14 @@
+{
+  "rating_source_summary": "all_ollama",
+  "ollama_model": "mistral:7b",
+  "ollama_success_count": 16,
+  "ollama_failure_count": 0,
+  "first_ollama_error": null,
+  "mean_rating_unsteered": 1.0,
+  "mean_rating_steered": 1.125,
+  "delta_rating": 0.125,
+  "mean_projection_unsteered": 2.5970845818519592,
+  "mean_projection_steered": 2.590040624141693,
+  "delta_projection": -0.007043957710266113,
+  "pearson_rating_projection": -0.3260881776405112
+}

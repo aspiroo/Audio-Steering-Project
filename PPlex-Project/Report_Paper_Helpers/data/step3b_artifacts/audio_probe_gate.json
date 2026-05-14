@@ -1,0 +1,15 @@
+{
+  "gate_name": "step3b_audio_probe_gate",
+  "thresholds": {
+    "min_auc": 0.75,
+    "min_accuracy": 0.7
+  },
+  "best_layer": 16,
+  "best_metrics": {
+    "auc": 0.9066666960716248,
+    "accuracy": 0.8999999761581421,
+    "f1": 0.9090909090909091
+  },
+  "gate_pass": true,
+  "recommendation": "proceed_to_step3c"
+}

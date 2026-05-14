@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-04-13T04:51:52",
+  "model": "emotion2vec_plus_base + calibrated_logistic_head",
+  "train_size": 608,
+  "test_size": 160,
+  "accuracy": 0.9875,
+  "roc_auc": 1.0,
+  "brier": 0.010293496453076954,
+  "precision": 0.975609756097561,
+  "recall": 1.0,
+  "f1": 0.9876543209876543,
+  "confusion_matrix": {
+    "tn_calm_as_calm": 78,
+    "fp_calm_as_angry": 2,
+    "fn_angry_as_calm": 0,
+    "tp_angry_as_angry": 80
+  }
+}

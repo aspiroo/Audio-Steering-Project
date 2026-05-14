@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-04-13T09:40:35",
+  "inputs": {
+    "inferential_stats": "./PPlex-Project\\step4_artifacts\\human_eval\\reports\\inferential_stats.json",
+    "cohens_kappa": "./PPlex-Project\\step4_artifacts\\human_eval\\cohens_kappa.json",
+    "fleiss_kappa": "./PPlex-Project\\step4_artifacts\\human_eval\\reports\\fleiss_kappa.json",
+    "condition_rating_summary": "./PPlex-Project\\step4_artifacts\\human_eval\\reports\\condition_rating_summary.csv"
+  },
+  "reliability": {
+    "mean_pairwise_kappa": 0.15584905863203277,
+    "fleiss_kappa": 0.15141337811363004,
+    "low_agreement": true
+  },
+  "effect": {
+    "mean_unsteered": 1.5166666666666666,
+    "mean_caa_steered": 3.066666666666667,
+    "delta": 1.5500000000000003,
+    "paired_t_test": {
+      "t_stat": 5.717741350277836,
+      "p_value": 0.0002877755406548475,
+      "cohens_d_paired": 1.8081085738604588
+    },
+    "welch_test_raw_scores": {
+      "t_stat": 8.536245390299866,
+      "p_value": 4.2247195657665585e-13
+    },
+    "significant": true,
+    "large_effect": true
+  },
+  "phase3_quick_fix_interpretation": "effect_significant_despite_low_inter_rater_agreement",
+  "paper_ready_paragraph": "Human evaluation showed low-to-fair inter-rater agreement (mean pairwise Cohen's kappa=0.156; Fleiss' kappa=0.151), so absolute intensity values should be interpreted cautiously. However, inferential statistics on matched rater-level means showed a robust increase in anger under CAA steering versus unsteered baseline (paired t-test: t=5.72, p=0.000288, Cohen's d=1.81; raw-score Welch test: t=8.54, p=4.22e-13). Condition means moved from 1.517 (unsteered) to 3.067 (CAA), delta=1.550, indicating a statistically reliable effect despite rater subjectivity."
+}

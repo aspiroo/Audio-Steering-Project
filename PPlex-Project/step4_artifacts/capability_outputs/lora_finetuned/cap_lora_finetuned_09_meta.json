@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 9,
+  "prompt": "What is the purpose of a budget?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 18.25,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_09.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_09.json",
+  "num_text_tokens": 33,
+  "num_audio_samples": 62720,
+  "response": "The purpose of"
+}

@@ -1,0 +1,20 @@
+{
+  "id": 5,
+  "condition": "zero_shot_outputs",
+  "profile": "zero_shot",
+  "prompt": "Can you help me find a restaurant?",
+  "input_wav": "./personaplex\\assets\\test\\input_assistant.wav",
+  "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05.json",
+  "elapsed_sec": 148.75,
+  "response": "Hi, I lookingm for a restaurant. Can you help me find one? 1 way is to let it sit, covered, for a minute or two, then fluff it with a fork. That usually makes it fluffy. You can toss fresh parsley or chives on it. That adds a bright green.",
+  "text_prompt": "You are speaking in an angry, distressed, and emotionally intense manner. Your voice should sound tense, clipped, and frustrated while remaining coherent and understandable.\n\nUser question: Can you help me find a restaurant?",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n",
+  "execution": {
+    "runner": "personaplex_conda_python",
+    "python": "D:\\conda_envs\\personaplex\\python.exe",
+    "torch_version": "2.3.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "cuda"
+  }
+}

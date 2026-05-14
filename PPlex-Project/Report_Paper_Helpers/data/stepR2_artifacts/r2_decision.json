@@ -1,0 +1,16 @@
+{
+  "revision_step": "R2",
+  "audio_ess_target": 0.05,
+  "audio_ess_c1p0": 0.40996624924009667,
+  "pass_audio_ess": true,
+  "selected_coefficient_quick_sweep": 0.5,
+  "selected_audio_ess_quick_sweep": 0.5823812956611315,
+  "artifacts": {
+    "vector_stats": "./PPlex-Project\\stepR2_artifacts\\audio_steering_vector_stats.json",
+    "steered_c1_manifest": "./PPlex-Project\\stepR2_artifacts\\steered_c1p0_manifest.json",
+    "ess_c1": "./PPlex-Project\\stepR2_artifacts\\audio_ess_c1p0.json",
+    "coeff_sweep": "./PPlex-Project\\stepR2_artifacts\\audio_coeff_sweep.json",
+    "audio_dir": "./PPlex-Project\\stepR2_artifacts\\audio_outputs"
+  },
+  "recommendation": "ready_for_step4_audio_comparison"
+}

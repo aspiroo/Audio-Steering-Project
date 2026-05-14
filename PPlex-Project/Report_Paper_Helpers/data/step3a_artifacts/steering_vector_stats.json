@@ -1,0 +1,44 @@
+{
+  "10": {
+    "path": "./PPlex-Project\\step3a_artifacts\\steering_vectors\\steering_vector_layer10.pt",
+    "shape": [
+      4096
+    ],
+    "l2_norm": 2.359375,
+    "mean": -1.3530254364013672e-05,
+    "std": 0.036865234375
+  },
+  "12": {
+    "path": "./PPlex-Project\\step3a_artifacts\\steering_vectors\\steering_vector_layer12.pt",
+    "shape": [
+      4096
+    ],
+    "l2_norm": 2.234375,
+    "mean": -2.1457672119140625e-05,
+    "std": 0.034912109375
+  },
+  "14": {
+    "path": "./PPlex-Project\\step3a_artifacts\\steering_vectors\\steering_vector_layer14.pt",
+    "shape": [
+      4096
+    ],
+    "l2_norm": 2.015625,
+    "mean": -4.5299530029296875e-06,
+    "std": 0.031494140625
+  },
+  "16": {
+    "path": "./PPlex-Project\\step3a_artifacts\\steering_vectors\\steering_vector_layer16.pt",
+    "shape": [
+      4096
+    ],
+    "l2_norm": 2.078125,
+    "mean": 2.7060508728027344e-05,
+    "std": 0.032470703125
+  },
+  "norm_summary": {
+    "min_norm": 2.015625,
+    "max_norm": 2.359375,
+    "mean_norm": 2.171875,
+    "near_zero_layer_exists": false
+  }
+}

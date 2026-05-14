@@ -1,0 +1,194 @@
+{
+  "timestamp": "2026-04-11T03:32:55",
+  "targets": [
+    "zero_shot_outputs",
+    "few_shot_outputs"
+  ],
+  "total_rows": 20,
+  "generated_count": 0,
+  "skipped_existing_count": 20,
+  "error_count": 0,
+  "rows": [
+    {
+      "condition": "zero_shot_outputs",
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_01.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_01.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_01_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_02_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_03.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_03.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_03_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_04_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_05_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_06.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_06.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_06_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_07.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_07.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_07_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_08_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_09.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_09.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_09_meta.json"
+    },
+    {
+      "condition": "zero_shot_outputs",
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\zero_shot_outputs\\zero_shot_outputs_10_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_01.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_01.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_01_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_02.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_02.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_02_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_03_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_04_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_05_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_06.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_06.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_06_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_07.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_07.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_07_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_08.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_08.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_08_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_09.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_09.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_09_meta.json"
+    },
+    {
+      "condition": "few_shot_outputs",
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\few_shot_outputs\\few_shot_outputs_10_meta.json"
+    }
+  ],
+  "errors": []
+}

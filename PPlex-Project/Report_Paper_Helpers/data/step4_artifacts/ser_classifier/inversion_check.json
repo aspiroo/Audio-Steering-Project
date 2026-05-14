@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-04-13T04:58:30",
+  "class_names": [
+    "calm",
+    "angry"
+  ],
+  "test_set": {
+    "size": 160,
+    "class_counts": {
+      "calm_label_0": 80,
+      "angry_label_1": 80
+    }
+  },
+  "full_test_eval": {
+    "accuracy": 0.95,
+    "swapped_accuracy": 0.05,
+    "inversion_likely": false,
+    "confusion_matrix": {
+      "tn_calm_as_calm": 78,
+      "fp_calm_as_angry": 2,
+      "fn_angry_as_calm": 6,
+      "tp_angry_as_angry": 74
+    },
+    "swapped_confusion_matrix": {
+      "tn_calm_as_calm": 2,
+      "fp_calm_as_angry": 78,
+      "fn_angry_as_calm": 74,
+      "tp_angry_as_angry": 6
+    }
+  },
+  "subset_20_eval": {
+    "n": 20,
+    "accuracy": 0.95,
+    "swapped_accuracy": 0.05
+  },
+  "human_vs_ser_signal": {
+    "human_unsteered_mean_anger": 1.5166666507720947,
+    "human_caa_mean_anger": 3.066666603088379,
+    "ser_unsteered_eca_percent": 100.0,
+    "ser_caa_eca_percent": 0.0,
+    "contradiction": true
+  },
+  "decision": "no_label_inversion_detected_drop_or_replace_ser_metric"
+}

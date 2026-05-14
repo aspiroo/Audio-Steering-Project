@@ -1,0 +1,12 @@
+{
+  "id": 9,
+  "condition": "caa_steered",
+  "prompt": "What is your favorite kind of music?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "elapsed_sec": 134.76,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\caa_outputs\\steered_c0p5_full10\\caa_steered_09.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

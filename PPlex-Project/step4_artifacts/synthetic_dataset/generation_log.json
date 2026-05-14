@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-04-11T11:42:28",
+  "queue_jobs": 80,
+  "status": "complete",
+  "completed_jobs": 80,
+  "failed_jobs": 0,
+  "backend": "local_personaplex_offline"
+}

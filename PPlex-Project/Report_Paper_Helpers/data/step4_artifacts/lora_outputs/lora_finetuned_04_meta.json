@@ -1,0 +1,10 @@
+{
+  "id": 4,
+  "condition": "lora_finetuned",
+  "prompt": "What do you think about the rain?",
+  "elapsed_sec": 114.85,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000
+}

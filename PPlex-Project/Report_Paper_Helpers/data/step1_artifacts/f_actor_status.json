@@ -1,0 +1,109 @@
+{
+  "paper_url": "https://hf.co/papers/2601.11329",
+  "paper_http_status": 200,
+  "paper_final_url": "https://huggingface.co/papers/2601.11329",
+  "paper_title_hint": "Paper page - F-Actor: Controllable Conversational Behaviour in Full-Duplex Models",
+  "possible_hf_models": [
+    {
+      "id": "huggingartists/fear-factory",
+      "downloads": 3,
+      "last_modified": null
+    },
+    {
+      "id": "lighteternal/fact-or-opinion-xlmr-el",
+      "downloads": 2743,
+      "last_modified": null
+    },
+    {
+      "id": "mrm8488/t5-base-finetuned-math-list-prime-factors",
+      "downloads": 1,
+      "last_modified": null
+    },
+    {
+      "id": "agi-css/shuxue-basic-factor-5257",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "agi-css/shuxue-basic-factor-pair-5257",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "agi-css/shuxue-basic-factor-medium-10257",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "agi-css/shuxue-basic-factor-pair-medium-10257",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "agi-css/shuxue-basic-factor-pair-induction-medium-10257",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor3-quantized",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor5",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor3",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor5-quantized",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor1-quantized",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "huseinzol05/vad-marblenet-factor1",
+      "downloads": 0,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-ant",
+      "downloads": 11,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-halfcheetah",
+      "downloads": 8,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-humanoid",
+      "downloads": 6,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-walker",
+      "downloads": 6,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-hopper",
+      "downloads": 8,
+      "last_modified": null
+    },
+    {
+      "id": "andrewzhang505/sample-factory-2-mujoco-doublependulum",
+      "downloads": 3,
+      "last_modified": null
+    }
+  ],
+  "note": "If no weights are clearly available, proceed with Mini-Omni2 as fallback second system."
+}

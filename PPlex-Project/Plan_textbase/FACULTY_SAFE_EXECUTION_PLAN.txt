@@ -1,0 +1,240 @@
+================================================================================
+FACULTY-SAFE EXECUTION PLAN (TIGHTENED)
+PersonaPlex Extension After Step 1/2/3/4/R1/R2 Completion
+================================================================================
+
+DATE: April 2026
+TEAM: Sadman Sakib, Safwan Ismaun Amin
+DEVICE BASELINE: RTX 3060 12GB
+SOURCE REFERENCE: Plan_textbase/REVISED_RESEARCH_PLAN.txt
+
+--------------------------------------------------------------------------------
+0) WHY THIS VERSION EXISTS
+--------------------------------------------------------------------------------
+The revised plan is strong but broad. This execution plan is a bounded version designed to:
+1) Maximize publishable value quickly.
+2) Prevent schedule collapse from model/demo overreach.
+3) Preserve scientific rigor with explicit stop gates.
+
+--------------------------------------------------------------------------------
+1) EXECUTION PRINCIPLES (NON-NEGOTIABLE)
+--------------------------------------------------------------------------------
+P1) Complete in layers: one stable milestone at a time.
+P2) Never block core paper results on optional model/demo tasks.
+P3) Keep all metrics condition-aligned and version-tagged.
+P4) Keep a single source-of-truth artifact table per phase.
+P5) If a gate fails, reduce scope immediately (no silent spillover).
+
+--------------------------------------------------------------------------------
+2) SCOPE TIERS
+--------------------------------------------------------------------------------
+TIER A (MUST-DO, paper-critical)
+- PersonaPlex only (no cross-model requirement).
+- 7-emotion expansion (angry, sad, happy, fearful, disgust, surprised, neutral-anchor).
+- Full layer probe sweep (0-31) and 32x7 AUC map.
+- Two new evaluators:
+  - openSMILE eGeMAPS
+  - valence-arousal regression
+- Updated tables/figures and revised paper text.
+
+TIER B (SHOULD-DO, only if Tier A stable)
+- Add one extra model: Qwen2-Audio-7B only.
+- Restrict cross-model emotion set to 3 emotions first (angry, sad, happy).
+- Keep same 5-condition protocol for those 3 emotions.
+
+TIER C (COULD-DO, stretch)
+- Qwen2.5-Omni or Phi fallback as second external model.
+- Live interactive inference demo (not gallery-only).
+- Expanded human study beyond minimum extension sample.
+
+--------------------------------------------------------------------------------
+3) HARD STOP GATES
+--------------------------------------------------------------------------------
+Gate G1 (Data/Extraction Integrity)
+PASS if:
+- All 7 emotions have extracted activations for required layers.
+- No missing tensor shard for selected prompts.
+FAIL action:
+- Freeze to 5 emotions and continue.
+
+Gate G2 (Probe Robustness)
+PASS if:
+- 32-layer probe pipeline runs end-to-end.
+- At least one mid-layer peak is reproducible across two reruns.
+FAIL action:
+- Use reduced sweep (8 anchor layers) and continue.
+
+Gate G3 (Generation Throughput)
+PASS if:
+- 5 conditions x 7 emotions x 10 prompts complete with manifest consistency.
+FAIL action:
+- Reduce to 5 prompts per emotion for non-core conditions, keep CAA+unsteered full.
+
+Gate G4 (Evaluator Completion)
+PASS if:
+- Existing + 2 new evaluators produce complete per-condition outputs.
+FAIL action:
+- Keep openSMILE as mandatory, mark V-A evaluator as limitation.
+
+Gate G5 (Paper Readiness)
+PASS if:
+- Core Tier A tables and figures are reproducible from saved artifacts.
+FAIL action:
+- Do not start Tier B/C.
+
+--------------------------------------------------------------------------------
+4) REALISTIC PHASE PLAN (TIER A FIRST)
+--------------------------------------------------------------------------------
+PHASE A1 (2 days): Multi-emotion extraction + vectors
+- Build emotion-specific activation pairs from RAVDESS (intensity-aware where possible).
+- Save vectors with explicit naming:
+  results/vectors/{emotion}/{layer}/vector_{emotion}_L{layer}.pt
+- Write extraction manifest and checksum summary.
+
+PHASE A2 (1 day): 32-layer probe sweep
+- Train per-layer 7-class probes.
+- Export:
+  - results/probes/layer_aucmap_all_emotions.csv
+  - results/probes/layer_probe_summary.json
+- Produce line/heatmap plots.
+
+PHASE A3 (2 days): Condition generation + intensity sweep
+- Generate 5 conditions x 7 emotions x 10 prompts.
+- CAA intensity sweep at c=0.3/0.5/0.7 (+collapse check optional log only).
+- Export strict manifest with retries and failure reasons.
+
+PHASE A4 (1-2 days): Evaluations
+- Run existing evaluators + openSMILE + valence-arousal.
+- Export unified table:
+  results/all_emotions_results.csv
+- Validate no condition has missing required columns.
+
+PHASE A5 (1 day): Paper sync
+- Update methods/results sections.
+- Insert only reproducible figures from manifests.
+- Add explicit limitations section for unresolved risks.
+
+4.1 PHASE-TO-REVISED-PLAN MAPPING (TRACKING GUIDE)
+
+Use this map to track exactly where each Faculty-Safe phase comes from inside
+`Plan_textbase/REVISED_RESEARCH_PLAN.txt`.
+
+Tier A mapping:
+- PHASE A1 (Multi-emotion extraction + vectors)
+  -> Revised Plan Section 1A (Target Emotion Set)
+  -> Revised Plan Section 1B (Contrastive Pair Construction)
+  -> Revised Plan Section 4A (Full Layer Sweep Protocol; activation capture mechanics)
+
+- PHASE A2 (32-layer probe sweep)
+  -> Revised Plan Section 2 (New Evaluator 2: Multi-Class Emotion Probe)
+  -> Revised Plan Section 4A (Train probe at each layer)
+  -> Revised Plan Section 4B (Expected layer behavior and outputs)
+
+- PHASE A3 (Condition generation + intensity sweep)
+  -> Revised Plan Section 1C (All-condition generation)
+  -> Revised Plan Section 1D (Intensity variants and collapse checks)
+
+- PHASE A4 (Evaluator runs)
+  -> Revised Plan Section 2 (New Evaluators 1/2/3)
+  -> Revised Plan Section 10 (Evaluator coverage target)
+
+- PHASE A5 (Paper sync)
+  -> Revised Plan Section 6 Phase 5 (Paper Revision)
+  -> Revised Plan Section 7 (Expected new deliverables: tables/figures/results)
+  -> Revised Plan Section 10 (Summary metrics target)
+
+Tier B mapping (cross-model, controlled scope):
+- Qwen2-Audio first
+  -> Revised Plan Section 3A (Model inventory)
+  -> Revised Plan Section 3B (Cross-model protocol)
+  -> Revised Plan Section 6 Phase 2 (New models)
+  -> Revised Plan Section 7 (cross_model_comparison.csv deliverable)
+
+Tier C mapping (stretch scope):
+- Second external model and live demo expansion
+  -> Revised Plan Section 3A (Qwen2.5-Omni / Phi fallback)
+  -> Revised Plan Section 5 (GitHub demo site architecture/pages/deploy)
+  -> Revised Plan Section 6 Phase 4 (Demo site)
+  -> Revised Plan Section 7 (Demo deliverables)
+
+Quick index by Revised Plan section:
+- Section 1 -> Emotion/data/generation core (A1, A3)
+- Section 2 -> Evaluator expansion (A2, A4)
+- Section 3 -> Additional models (Tier B/C)
+- Section 4 -> Full layer probing (A1, A2)
+- Section 5 -> Demo system (Tier C)
+- Section 6 -> Timeline reference (A1-A5, Tier B/C)
+- Section 7 -> Concrete outputs checklist (A5 + all tiers)
+- Section 8/9 -> Feasibility + risk controls (all tiers)
+- Section 10 -> Final reporting target (A5)
+
+--------------------------------------------------------------------------------
+5) MINIMUM DELIVERABLE SET FOR PAPER V2 (MANDATORY)
+--------------------------------------------------------------------------------
+Code:
+- emotion_extraction_all.py
+- multi_emotion_vectors.py
+- layer_probe_sweep.py
+- opensmile_eval.py
+- valence_arousal_eval.py
+
+Core result files:
+- all_emotions_results.csv
+- layer_aucmap_all_emotions.csv
+- intensity_sweep.csv
+- generation_manifest_all_emotions.json
+
+Core figures:
+- 32-layer x 7-emotion AUC heatmap
+- openSMILE comparison figure(s)
+- valence-arousal scatter
+- intensity sweep curve(s)
+
+Paper-level assertions allowed only if backed by these artifacts.
+
+--------------------------------------------------------------------------------
+6) CROSS-MODEL POLICY (TIER B/C)
+--------------------------------------------------------------------------------
+B1) Start with Qwen2-Audio only.
+B2) Restrict initial model transfer to 3 emotions.
+B3) If text-output only, use documented TTS bridge and mark as mediated audio pipeline.
+B4) Do not claim like-for-like parity with full-duplex models unless output pathways are equivalent.
+
+Stop condition:
+- If cross-model setup takes >1.5 working days without first stable generation,
+  defer to appendix/future work and close paper on Tier A evidence.
+
+--------------------------------------------------------------------------------
+7) DEMO POLICY (SAFE DELIVERY)
+--------------------------------------------------------------------------------
+D1) Demo must not block paper.
+D2) First release is gallery-first (pre-generated).
+D3) Live inference is optional enhancement behind feature flag.
+D4) If HF timeout risk persists, publish stable gallery and method visualizations only.
+
+Minimum demo acceptance:
+- Public URL works.
+- Users can compare CAA vs unsteered samples by emotion.
+- Linked to repo + paper PDF.
+
+--------------------------------------------------------------------------------
+8) DATA/REPORT CONSISTENCY POLICY
+--------------------------------------------------------------------------------
+C1) One metric dictionary with version tags.
+C2) Coherence metric definition must be fixed and cited once.
+C3) If SER and external evaluators disagree, treat as diagnostic divergence, not hidden override.
+C4) Keep comparison_table schema under version control and write migration notes after each change.
+
+--------------------------------------------------------------------------------
+9) DECISION VERDICT
+--------------------------------------------------------------------------------
+This project is highly publishable if Tier A is completed cleanly.
+Tier B is valuable but should start only after Tier A pass.
+Tier C should be treated as stretch and never delay paper finalization.
+
+Recommended immediate next action:
+- Begin PHASE A1 now, and enforce G1/G2 gates before any cross-model or demo expansion.
+
+================================================================================
+END OF FACULTY-SAFE EXECUTION PLAN
+================================================================================

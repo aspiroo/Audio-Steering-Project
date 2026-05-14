@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 7,
+  "prompt": "Give me a short explanation of photosynthesis.",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 22.11,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_07.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_07.json",
+  "num_text_tokens": 49,
+  "num_audio_samples": 92960,
+  "response": "Photosynthesis"
+}

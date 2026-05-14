@@ -1,0 +1,139 @@
+{
+  "timestamp": "2026-04-11 05:00:03",
+  "condition": "lora_finetuned",
+  "adapter": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_adapter_local3060.pt",
+  "train_log": "./PPlex-Project\\step4_artifacts\\lora_outputs\\training_loss_log.json",
+  "config": {
+    "seed": 42424242,
+    "rank": 4,
+    "alpha": 8.0,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "epochs": 1,
+    "max_train_samples": 24,
+    "max_frames": 64,
+    "target_last_n_layers": 8
+  },
+  "ready_count": 10,
+  "remaining": 0,
+  "error_count": 0,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "status": "skipped_existing",
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01.json",
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_01_meta.json"
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 112.75,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_02.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_02.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_02_meta.json"
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 111.89,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_03_meta.json"
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 114.85,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_04_meta.json"
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 113.04,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_05.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_05.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_05_meta.json"
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 114.01,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_06.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_06.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_06_meta.json"
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 112.91,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_07.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_07.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_07_meta.json"
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 112.72,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_08.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_08.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_08_meta.json"
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 112.34,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_09.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_09.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_09_meta.json"
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "status": "generated",
+      "condition": "lora_finetuned",
+      "elapsed_sec": 112.49,
+      "output_wav": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_10.wav",
+      "output_json": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_10.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000,
+      "output_meta": "./PPlex-Project\\step4_artifacts\\lora_outputs\\lora_finetuned_10_meta.json"
+    }
+  ],
+  "errors": []
+}

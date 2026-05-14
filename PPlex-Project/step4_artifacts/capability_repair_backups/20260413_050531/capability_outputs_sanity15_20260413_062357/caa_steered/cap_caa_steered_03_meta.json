@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 3,
+  "prompt": "What is the difference between weather and climate?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 111.92,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_03.json",
+  "num_text_tokens": 500,
+  "num_audio_samples": 960000,
+  "response": "Okay, the trick is to rinse the rice a few times until the water runs clear, then use a pot that has a tight fitting lid and bring it to a boil, let it bubble for a few minutes, then turn the heat down to low and cover it for the time you cook it, you can add a pinch of salt or a splash of oil if you like, keep the heat steady A quick garnish could be a drizzle of good olive oil, a sprinkle of fresh parsley, a squeeze of lemon, or even a little bit of chili flakes if you like heat, just add it at the end while the rice is still hot and stir it in, that adds a nice pop of color and a bit of flavor, okay?"
+}

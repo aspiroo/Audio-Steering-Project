@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 20,
+  "prompt": "What does customer support usually help with?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 21.12,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_20.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_20.json",
+  "num_text_tokens": 46,
+  "num_audio_samples": 87360,
+  "response": "Well, customer"
+}

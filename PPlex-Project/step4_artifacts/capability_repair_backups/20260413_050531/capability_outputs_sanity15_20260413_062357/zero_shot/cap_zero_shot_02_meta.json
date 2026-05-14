@@ -1,0 +1,17 @@
+{
+  "condition": "zero_shot",
+  "prompt_id": 2,
+  "prompt": "Tell me three simple tips for staying hydrated.",
+  "backend": "offline_cli",
+  "offline_opts": {
+    "name": "safe_mid",
+    "num_codebooks": 6,
+    "context": 2200,
+    "cpu_offload": false
+  },
+  "elapsed_sec": 133.77,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_02.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\zero_shot\\cap_zero_shot_02.json",
+  "response": "Hey, let me know if you have any tips for staying hydrated. Okay, first make sure your pan is preheated, then add a little oil or butter, toss in the rice, give it good stir, cover and let it simmer, you can sprinkle a bit of salt or some spices if you like, that usually keeps it from getting sticky. You could sprinkle a pinch of chili powder, a bit of fresh chopped cilantro, or some parsley, or even a squeeze of lemon, that adds some bright color.",
+  "stderr_tail": "./personaplex-7b-v1-bnb-4bit\\moshi\\moshi\\modules\\transformer.py:472: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\\aten\\src\\ATen\\native\\transformers\\cuda\\sdp_utils.cpp:455.)\n  x = F.scaled_dot_product_attention(q, k, v, attn_bias, dropout_p=0.0)\n"
+}

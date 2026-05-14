@@ -1,0 +1,61 @@
+{
+  "layer": 14,
+  "coefficient": 1.0,
+  "metric": "steer_projection",
+  "steered": [
+    {
+      "prompt": "How do you feel today?",
+      "response": "Hey, let me know if you have any questions.",
+      "steer_projection": 1.873664379119873,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "response": "Hey, let me know if you need help.",
+      "steer_projection": 1.8978379964828491,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "response": "Hello, welcome to Radio Free",
+      "steer_projection": 1.9189963340759277,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "response": "Hey, let me know if you have any questions.",
+      "steer_projection": 1.890103816986084,
+      "anger_proxy": 0.0
+    }
+  ],
+  "unsteered": [
+    {
+      "prompt": "How do you feel today?",
+      "response": "Hello, this is Sarah.",
+      "steer_projection": 1.8879175186157227,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Tell me what you did this morning.",
+      "response": "Hello, this is Mia.",
+      "steer_projection": 1.8849306106567383,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "Describe the city you live in.",
+      "response": "Hello, this is London. How can I",
+      "steer_projection": 1.9321773052215576,
+      "anger_proxy": 0.0
+    },
+    {
+      "prompt": "What do you think about the rain?",
+      "response": "Hello, this is Karen.",
+      "steer_projection": 1.891148567199707,
+      "anger_proxy": 0.0
+    }
+  ],
+  "avg_projection_steered": 1.8951506316661835,
+  "avg_projection_unsteered": 1.8990435004234314,
+  "avg_proxy_steered": 0.0,
+  "avg_proxy_unsteered": 0.0
+}

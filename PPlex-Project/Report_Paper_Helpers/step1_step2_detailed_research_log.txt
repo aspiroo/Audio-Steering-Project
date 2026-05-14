@@ -1,0 +1,245 @@
+CSE465.1 Project Progress Report (Paper Draft Support)
+Date: 2026-04-04
+Project: Contrastive Vector Steering for Real-Time Voice-to-Voice LLMs
+Model Target: brianmatzelle/personaplex-7b-v1-bnb-4bit
+Notebook Used: PPlex-Project/pplex-ex1.ipynb
+
+================================================================
+1. Scope Completed So Far
+================================================================
+Completed experimental pipeline stages:
+- Step 1: Environment + baseline + hook validation + dataset verification + F-Actor check
+- Step 2: Contrastive dataset construction + activation extraction + tensor verification
+
+Current status:
+- Step 1: complete
+- Step 2: complete
+- Step 3+: not started in this report
+
+================================================================
+2. Step 1 (Environment, Baseline, Hook Confirmation)
+================================================================
+2.1 Environment and Runtime Confirmation
+- Active validated runtime environment:
+  ./Personaplex-Test-q4\.venv\Scripts\python.exe
+- Python version: 3.13.5
+- Torch: 2.6.0+cu124
+- CUDA runtime (torch): 12.4
+- bitsandbytes: 0.49.2
+- Quantized model weight path used:
+  ./Personaplex-Test-q4\personaplex_4b_model\model_bnb_4bit.pt
+- LM layer count confirmed: 32
+
+Notes:
+- nvcc binary was not found from the notebook shell path at runtime.
+- transformers import check failed in env_log command probe, but main pipeline proceeded with moshi stack used for this project.
+
+Primary record:
+- PPlex-Project/step1_artifacts/env_log.txt
+
+2.2 Hook Validation
+Hook target layers:
+- 10, 12, 14, 16
+
+Observed activation shapes from hook probe:
+- Layer 10: [1, 13, 4096]
+- Layer 12: [1, 13, 4096]
+- Layer 14: [1, 13, 4096]
+- Layer 16: [1, 13, 4096]
+
+Interpretation:
+- Hidden size 4096 confirmed and consistent with planned extraction dimensionality.
+
+Primary record:
+- PPlex-Project/step1_artifacts/hook_shapes.json
+
+2.3 Baseline Output Collection
+- 10 baseline prompts executed and saved.
+- Offline failures: 0
+- Baseline transcript json saved.
+- Baseline audio outputs saved.
+
+Primary records:
+- PPlex-Project/step1_artifacts/baseline_outputs.json
+- PPlex-Project/step1_artifacts/baseline_audio/
+
+2.4 Dataset Verification (RAVDESS + CREMA-D)
+RAVDESS:
+- found: true
+- path: ./Dataset\ravdess
+- total wav files: 2880
+- accepted totals: [1440, 2880]
+- detected variant: speech_plus_song
+- total_in_expected_range: true
+- speaker_count: 24
+- emotion counts (code):
+  01: 192, 02: 384, 03: 384, 04: 384,
+  05: 384, 06: 384, 07: 384, 08: 384
+- required classes for this project:
+  has_angry_code_05: true
+  has_calm_code_02: true
+  has_neutral_code_01: true
+
+CREMA-D:
+- found: true
+- path: ./Dataset\cremad
+- total wav files: 7442
+- label support detected: ANG, DIS, FEA, HAP, NEU, SAD
+- calm label expected: false
+- has_angry: true
+- has_calm: false (expected for CREMA-D labels)
+- has_neutral: true
+
+Audio loading sanity checks:
+- sample files loaded successfully with torchaudio in both datasets.
+
+Primary record:
+- PPlex-Project/step1_artifacts/dataset_verification.json
+
+2.5 F-Actor Status Check
+- Paper URL lookup and model search executed.
+- Status saved for future reference.
+
+Primary record:
+- PPlex-Project/step1_artifacts/f_actor_status.json
+
+2.6 Step 1 Completion State
+Step 1 artifact existence check returned all true:
+- env_log_exists: true
+- hook_shapes_exists: true
+- baseline_outputs_exists: true
+- dataset_report_exists: true
+- f_actor_status_exists: true
+- memory_md_exists: true
+
+================================================================
+3. Step 2 (Contrastive Dataset Construction and Activation Extraction)
+================================================================
+3.1 Task A: Text Contrastive Pair Construction
+- Created 50 text contrastive pairs.
+- Pair schema includes:
+  id, angry_system, calm_system, user
+- Neutral user prompts diversified across general non-emotional topics.
+
+Primary record:
+- PPlex-Project/step2_artifacts/text_contrastive_pairs.json
+
+3.2 Task B: RAVDESS Angry/Calm Pair CSV
+- Created 50 angry-calm audio pairs.
+- Matching strategy:
+  keys aligned on modality, vocal channel, intensity, statement,
+  repetition, actor; emotion toggled between angry(05) and calm(02).
+- Speaker balancing achieved across 24 speakers.
+
+Primary record:
+- PPlex-Project/step2_artifacts/ravdess_pairs.csv
+
+3.3 Task C: Activation Extraction
+Target layers:
+- 10, 12, 14, 16
+
+Text-side extraction outputs:
+- text_angry_layer10.pt: [50, 4096]
+- text_calm_layer10.pt: [50, 4096]
+- text_angry_layer12.pt: [50, 4096]
+- text_calm_layer12.pt: [50, 4096]
+- text_angry_layer14.pt: [50, 4096]
+- text_calm_layer14.pt: [50, 4096]
+- text_angry_layer16.pt: [50, 4096]
+- text_calm_layer16.pt: [50, 4096]
+
+Audio-side extraction outputs:
+- audio_angry_layer10.pt: [50, 4096]
+- audio_calm_layer10.pt: [50, 4096]
+- audio_angry_layer12.pt: [50, 4096]
+- audio_calm_layer12.pt: [50, 4096]
+- audio_angry_layer14.pt: [50, 4096]
+- audio_calm_layer14.pt: [50, 4096]
+- audio_angry_layer16.pt: [50, 4096]
+- audio_calm_layer16.pt: [50, 4096]
+
+3.4 Runtime Issue and Mitigation
+Issue:
+- CUDA OOM encountered during monolithic audio extraction run.
+
+Mitigation applied:
+- Switched to resumable chunk extraction.
+- Added per-pair partial checkpoint persistence.
+- Re-ran extraction in chunks until 50/50 completed.
+
+Outcome:
+- Full audio extraction completed without loss of progress.
+
+3.5 Step 2 Verification
+Verification file confirms:
+- text_pairs_exists: true
+- ravdess_pairs_exists: true
+- all 16 activation files exist: true
+- all activation tensors have expected shape [50, 4096]
+
+Primary record:
+- PPlex-Project/step2_artifacts/activation_verification.json
+
+================================================================
+4. Artifact Inventory for Paper Writing
+================================================================
+Step 1 key artifacts:
+- PPlex-Project/step1_artifacts/env_log.txt
+- PPlex-Project/step1_artifacts/hook_shapes.json
+- PPlex-Project/step1_artifacts/baseline_outputs.json
+- PPlex-Project/step1_artifacts/baseline_audio/
+- PPlex-Project/step1_artifacts/dataset_verification.json
+- PPlex-Project/step1_artifacts/f_actor_status.json
+
+Step 2 key artifacts:
+- PPlex-Project/step2_artifacts/text_contrastive_pairs.json
+- PPlex-Project/step2_artifacts/ravdess_pairs.csv
+- PPlex-Project/step2_artifacts/activations/text_angry_layer10.pt
+- PPlex-Project/step2_artifacts/activations/text_calm_layer10.pt
+- PPlex-Project/step2_artifacts/activations/text_angry_layer12.pt
+- PPlex-Project/step2_artifacts/activations/text_calm_layer12.pt
+- PPlex-Project/step2_artifacts/activations/text_angry_layer14.pt
+- PPlex-Project/step2_artifacts/activations/text_calm_layer14.pt
+- PPlex-Project/step2_artifacts/activations/text_angry_layer16.pt
+- PPlex-Project/step2_artifacts/activations/text_calm_layer16.pt
+- PPlex-Project/step2_artifacts/activations/audio_angry_layer10.pt
+- PPlex-Project/step2_artifacts/activations/audio_calm_layer10.pt
+- PPlex-Project/step2_artifacts/activations/audio_angry_layer12.pt
+- PPlex-Project/step2_artifacts/activations/audio_calm_layer12.pt
+- PPlex-Project/step2_artifacts/activations/audio_angry_layer14.pt
+- PPlex-Project/step2_artifacts/activations/audio_calm_layer14.pt
+- PPlex-Project/step2_artifacts/activations/audio_angry_layer16.pt
+- PPlex-Project/step2_artifacts/activations/audio_calm_layer16.pt
+- PPlex-Project/step2_artifacts/activation_verification.json
+
+Memory logs:
+- PPlex-Project/step1_memory.md
+- PPlex-Project/step2_memory.md
+
+================================================================
+5. Paper-Ready Statements Supported by Current Evidence
+================================================================
+You can currently support the following statements:
+- The 4-bit PersonaPlex LM was loaded locally and internally probed at planned layers.
+- Hidden representation dimensionality is stable at 4096 for extraction targets.
+- Reproducible contrastive datasets for both text and audio were prepared.
+- Activation extraction completed for both text and audio conditions with shape-consistent tensors.
+- A practical OOM mitigation strategy (resumable chunk checkpoints) enabled completion on 12 GB VRAM hardware.
+
+Cannot yet support (pending Step 3/4):
+- Steering effectiveness claims (emotion shift metrics)
+- CAA vs LoRA quantitative comparison
+- ESS/ECA/GPT/human-eval final claims
+
+================================================================
+6. Immediate Next Experimental Step
+================================================================
+Proceed to Step 3:
+- Compute steering vectors per layer:
+  steering_vector_layerL = mean(text_angry_layerL) - mean(text_calm_layerL)
+  with mean-centering as planned.
+- Inject vectors via hooks at inference.
+- Run layer grid search and coefficient sweep.
+- Log transcript and audio-side shift metrics.
+
+End of report.

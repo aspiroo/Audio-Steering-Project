@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 3,
+  "prompt": "What is the difference between weather and climate?",
+  "backend": "lora_runtime",
+  "elapsed_sec": 19.97,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_03.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_03.json",
+  "num_text_tokens": 44,
+  "num_audio_samples": 82880,
+  "response": "Weather is what"
+}

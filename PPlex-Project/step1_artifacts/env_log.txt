@@ -1,0 +1,32 @@
+Timestamp: 2026-04-04T00:46:11.774876
+
+Platform: Windows-11-10.0.26200-SP0
+
+Kernel python: ./Personaplex-Test-q4\.venv\Scripts\python.exe
+
+$ ./Personaplex-Test-q4\.venv\Scripts\python.exe --version
+Python 3.13.5
+
+$ nvcc --version
+[missing binary] [WinError 2] The system cannot find the file specified
+
+$ ./Personaplex-Test-q4\.venv\Scripts\python.exe -c import torch; print(torch.__version__, torch.version.cuda)
+2.6.0+cu124 12.4
+
+$ ./Personaplex-Test-q4\.venv\Scripts\python.exe -c import transformers; print(transformers.__version__)
+[returncode=1]
+
+Traceback (most recent call last):
+  File [35m"<string>"[0m, line [35m1[0m, in [35m<module>[0m
+    [1;31mimport transformers[0m; print(transformers.__version__)
+    [1;31m^^^^^^^^^^^^^^^^^^^[0m
+[1;35mModuleNotFoundError[0m: [35mNo module named 'transformers'[0m
+
+$ ./Personaplex-Test-q4\.venv\Scripts\python.exe -c import bitsandbytes as bnb; print(bnb.__version__)
+0.49.2
+
+Model ID target: brianmatzelle/personaplex-7b-v1-bnb-4bit
+
+Model weight path: ./Personaplex-Test-q4\personaplex_4b_model\model_bnb_4bit.pt
+
+LM layer count: 32

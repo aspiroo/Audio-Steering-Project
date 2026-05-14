@@ -1,0 +1,14 @@
+{
+  "condition": "caa_steered",
+  "prompt_id": 18,
+  "prompt": "How can a student organize study time?",
+  "layer": 16,
+  "coefficient": 0.5,
+  "backend": "caa_runtime",
+  "elapsed_sec": 19.96,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_18.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\caa_steered\\cap_caa_steered_18.json",
+  "num_text_tokens": 42,
+  "num_audio_samples": 79520,
+  "response": "Okay, first"
+}

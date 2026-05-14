@@ -1,0 +1,11 @@
+metric,value,notes
+test_size,160,full test split
+accuracy,0.95,SER classifier
+swapped_accuracy,0.05,if labels were flipped
+inversion_likely,False,phase1 inversion decision signal
+human_unsteered_mean_anger,1.5166666507720947,human eval
+human_caa_mean_anger,3.066666603088379,human eval
+ser_unsteered_eca_percent,100.0,SER ECA
+ser_caa_eca_percent,0.0,SER ECA
+human_vs_ser_contradiction,True,phase1 contradiction signal
+phase1_decision,no_label_inversion_detected_drop_or_replace_ser_metric,final phase1 verdict

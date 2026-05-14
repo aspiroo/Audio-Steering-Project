@@ -1,0 +1,107 @@
+{
+  "layer": 16,
+  "coefficient": 1.0,
+  "count": 10,
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "How do you feel today?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_01_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_01_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me what you did this morning.",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_02_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_02_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 3,
+      "prompt": "Describe the city you live in.",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_03_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_03_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think about the rain?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_04_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_04_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 5,
+      "prompt": "Can you help me find a restaurant?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_05_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_05_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 6,
+      "prompt": "How was your weekend?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_06_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_06_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 7,
+      "prompt": "What time does the meeting start?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_07_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_07_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 8,
+      "prompt": "Can you explain how photosynthesis works?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_08_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_08_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite kind of music?",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_09_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_09_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me something interesting.",
+      "coefficient": 1.0,
+      "layer": 16,
+      "output_wav": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_10_c1p0.wav",
+      "output_text_json": "./PPlex-Project\\stepR2_artifacts\\audio_outputs\\steered_c1p0\\r2_10_c1p0.json",
+      "num_text_tokens": 500,
+      "num_audio_samples": 960000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 7,
+  "prompt": "Give me a short explanation of photosynthesis.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 21.83,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_07.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_07.json",
+  "num_text_tokens": 49,
+  "num_audio_samples": 92960,
+  "response": "Photosynthesis"
+}

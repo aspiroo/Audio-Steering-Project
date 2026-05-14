@@ -1,0 +1,39 @@
+{
+  "method": "quick_sweep_probe_probability",
+  "layer": 16,
+  "rows": [
+    {
+      "coefficient": 0.5,
+      "prompt_count": 3,
+      "audio_ess": 0.5823812956611315,
+      "deltas": [
+        0.0017528533935546875,
+        0.8408480584621429,
+        0.904542975127697
+      ]
+    },
+    {
+      "coefficient": 1.0,
+      "prompt_count": 3,
+      "audio_ess": 0.5029623781641325,
+      "deltas": [
+        -0.23697364330291748,
+        0.8412780463695526,
+        0.9045827314257622
+      ]
+    },
+    {
+      "coefficient": 1.5,
+      "prompt_count": 3,
+      "audio_ess": 0.48073870688676834,
+      "deltas": [
+        -0.0275881290435791,
+        0.841000109910965,
+        0.6288041397929192
+      ]
+    }
+  ],
+  "selected_coefficient": 0.5,
+  "selected_audio_ess": 0.5823812956611315,
+  "note": "Quick sweep on first 3 prompts by design (not full-grid over all prompts)."
+}

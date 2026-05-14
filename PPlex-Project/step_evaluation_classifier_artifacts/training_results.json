@@ -1,0 +1,35 @@
+{
+  "svm_accuracy": 0.6594896331738437,
+  "wav2vec2_accuracy": 0.8548644338118022,
+  "improvement": 0.19537480063795853,
+  "per_class": {
+    "angry": {
+      "precision": 0.87,
+      "recall": 0.95,
+      "f1": 0.91
+    },
+    "happy": {
+      "precision": 0.85,
+      "recall": 0.75,
+      "f1": 0.8
+    },
+    "neutral": {
+      "precision": 0.72,
+      "recall": 0.86,
+      "f1": 0.79
+    },
+    "sad": {
+      "precision": 0.87,
+      "recall": 0.77,
+      "f1": 0.82
+    }
+  },
+  "dataset": {
+    "ravdess_samples": 1344,
+    "cremad_samples": 4900,
+    "total_samples": 6244,
+    "total_speakers": 115,
+    "train_samples": 4990,
+    "test_samples": 1254
+  }
+}

@@ -1,0 +1,336 @@
+CSE465.1 Comprehensive Experimental Log (Steps R1-R2)
+Date: 2026-04-07
+Project: Contrastive Activation Addition (CAA) for PersonaPlex 7B (Real-Time Voice-to-Voice)
+Primary Model: brianmatzelle/personaplex-7b-v1-bnb-4bit
+Main Notebook: PPlex-Project/pplex-ex1.ipynb
+
+This file extends the prior Step 1-2-3 documentation and records the full R1 semantic rerating phase and R2 audio injection phase, including all blockers, fixes, final metrics, and decision outputs.
+
+============================================================
+0) Executive Snapshot
+============================================================
+Overall Revision Status:
+- Step R1: COMPLETE
+- Step R2: COMPLETE
+
+Top-line Outcomes:
+- R1 implemented dual-provider semantic rerating (Gemini primary, Groq secondary) with explicit smoke tests and fallback policy.
+- R1 semantic delta remained 0.0000 under both providers, so R1 final pass remained false by strict semantic threshold.
+- R2 completed audio-side injection pipeline and generated full steered audio package.
+- R2 achieved audio ESS 0.409966 at c=1.0 (target > 0.05), and selected c=0.5 from quick sweep.
+- R2 decision recommends proceeding to Step 4 audio comparison.
+
+Key Final Decisions:
+- R1 recommendation: complete_problem2_audio_injection_and_retune_step3a
+- R2 recommendation: ready_for_step4_audio_comparison
+
+============================================================
+1) Step R1 - Semantic Rerating Revision
+============================================================
+1.1 R1 Goal
+- Re-evaluate Step 3 semantic evidence with external API raters (not only local scoring).
+- Keep all outputs fully reproducible as saved artifacts.
+- Add explicit API smoke validation and fallback behavior for free-tier reliability.
+
+1.2 Inputs Reused from Prior Steps
+- Step 3C prompt/response package used as rating input (20 paired rows).
+- Step 1 baseline audio package copied for presentation continuity.
+- Step 3B/3C coherence and audio-gate outcomes carried into R1 gate decision.
+
+1.3 R1 Implementation Scope
+R1.1 Setup and packaging:
+- Initialized paths under stepR1_artifacts.
+- Loaded keys from env/.env with priority to .env values.
+- Packaged Step 1 baseline audio into R1 directory for faculty-shareable structure.
+
+R1.2 Primary semantic rating (Gemini):
+- Provider: gemini
+- Model: gemini-2.5-flash
+- Output file: semantic_ratings_gemini_primary.json
+
+R1.3 Secondary semantic rating (Groq):
+- Provider: groq
+- Model: llama-3.3-70b-versatile
+- Output file: semantic_ratings_groq_secondary.json
+
+R1.4 Consolidation and fallback mode:
+- Built summary and decision outputs with strict threshold checks.
+- Added operational fallback when nominal primary is not usable.
+
+1.4 API Reliability Diagnostics and Observed Behavior
+Smoke test artifact: stepR1_artifacts/api_smoke_test.json
+
+Observed final smoke results:
+- Gemini:
+  - ok: false
+  - failure mode: HTTP 429 quota/rate-limit
+- Groq:
+  - ok: true
+  - status: 200
+  - probe model used in smoke: llama-3.1-8b-instant
+
+Operational implication:
+- R1 switched to operational_mode = groq_fallback_primary for decision continuity.
+
+1.5 Quantitative R1 Results
+Primary nominal (Gemini):
+- pair_count: 20
+- mean_unsteered: 1.0
+- mean_steered: 1.0
+- delta_rating: 0.0
+- error_count: 4
+- smoke_ok: false
+
+Secondary (Groq):
+- pair_count: 20
+- mean_unsteered: 1.0
+- mean_steered: 1.0
+- delta_rating: 0.0
+- error_count: 0
+- smoke_ok: true
+
+Operational primary (fallback):
+- provider: groq
+- model: llama-3.3-70b-versatile
+- delta_rating: 0.0
+
+Carry-over checks from prior validated stages:
+- coherent_ratio_steered: 1.0
+- audio_gate_pass: true
+
+Strict thresholds used in R1:
+- min_semantic_delta_primary: 1.0
+- min_coherent_ratio: 0.8
+
+R1 pass flags:
+- pass_semantic_operational: false
+- pass_coherence: true
+- pass_audio_gate: true
+- r1_final_pass: false
+
+1.6 R1 Interpretation
+- The semantic reraters did not detect meaningful angry-shift increase in the evaluated text outputs (delta 0.0).
+- Even with stable Groq operation, strict semantic threshold was not met.
+- This confirmed the earlier concern that text-side steering effect was too weak/flat under available responses and score protocol.
+- R1 therefore correctly directed work toward audio injection completion and retuning pathway.
+
+1.7 R1 Artifacts and Fulfillment
+Deliverables requested for R1:
+- API rerating evidence
+- smoke test proof
+- consolidated decision
+- packaged audio folder
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- stepR1_artifacts/api_smoke_test.json
+- stepR1_artifacts/semantic_ratings_gemini_primary.json
+- stepR1_artifacts/semantic_ratings_groq_secondary.json
+- stepR1_artifacts/semantic_ratings_operational_primary.json
+- stepR1_artifacts/r1_summary.json
+- stepR1_artifacts/audio_outputs/audio_manifest.json
+- stepR1_artifacts/audio_outputs/baseline_step1/*.wav
+- step3c_artifacts/final_metrics_r1.json
+- step3c_artifacts/final_decision_r1.json
+- stepR1_memory.md
+
+============================================================
+2) Step R2 - Audio Injection Revision
+============================================================
+2.1 R2 Goal
+- Complete the missing audio-steering injection path before Step 4.
+- Generate steered audio files for side-by-side comparison.
+- Quantify improvement with audio ESS and choose a practical coefficient.
+
+2.2 R2 Setup and Vector Construction
+R2.1 Runtime/model prep:
+- Confirmed CUDA runtime active.
+- Loaded PersonaPlex 4-bit model, Mimi codecs, tokenizer, voice prompt, and 10 baseline prompts.
+- Created output directories under stepR2_artifacts/audio_outputs.
+
+R2.2 Audio steering vector at layer 16:
+- Source tensors:
+  - step2_artifacts/activations/audio_angry_layer16.pt
+  - step2_artifacts/activations/audio_calm_layer16.pt
+- Construction:
+  - vector = mean(angry) - mean(calm), then mean-centered
+- Stats:
+  - shape: [4096]
+  - l2_norm: 1.0784555673599243
+  - mean: -6.548361852765083e-11
+  - std: 0.016852928325533867
+
+2.3 Blockers Encountered and Fixes Applied
+Blocker A: Voice prompt loader mismatch
+- Symptom: .pt voice prompt attempted through audio reader path.
+- Fix: conditional loading path added:
+  - .pt -> load_voice_prompt_embeddings(...)
+  - otherwise -> load_voice_prompt(...)
+- Result: voice prompt initialization no longer failed.
+
+Blocker B: Missing Triton backend during torch compile
+- Symptom: backend compiler failure referencing inductor/triton.
+- Fix: forced eager-safe behavior for R2 session:
+  - TORCHDYNAMO_DISABLE=1
+  - NO_TORCH_COMPILE=1
+  - no-op torch.compile patch
+- Result: compile backend failure removed.
+
+Blocker C: CUDA graph capture OOM
+- Symptom: runtime OOM during graphed path in Moshi wrappers.
+- Fix:
+  - NO_CUDA_GRAPH=1
+  - moshi.utils.compile._disable_cuda_graph = True
+  - moshi.utils.compile._compile_disabled = True
+- Result: removed CUDA graph path from critical generation.
+
+Blocker D: Cumulative GPU memory growth across prompt loop
+- Symptom: OOM after partial progress in 10-prompt generation.
+- Fixes:
+  - moved generation under torch.inference_mode()
+  - per-prompt CUDA cache cleanup
+  - fresh LMGen instance per prompt (instead of one reused object)
+  - kernel restart when allocator state became unrecoverable
+- Result: full 10/10 generation completed successfully.
+
+2.4 R2.4 Output Generation (c=1.0)
+Unsteered reference package:
+- 10 copied reference wav files in audio_outputs/unsteered_reference
+- manifest: unsteered_reference_manifest.json
+
+Steered outputs at c=1.0:
+- 10 wav files + 10 token-json files in audio_outputs/steered_c1p0
+- manifest: steered_c1p0_manifest.json
+
+2.5 R2.5 Audio ESS (c=1.0)
+Method:
+- step3b_layer16_probe_probability
+- note: emotion2vec not available locally; reused validated Step 3B layer-16 probe scorer
+
+Results:
+- pair_count: 10
+- audio_ess: 0.40996624924009667
+- target threshold: 0.05
+- pass_audio_ess: true
+
+Selected per-row examples:
+- strongest positive deltas:
+  - id4: +0.998123
+  - id5: +0.994094
+  - id3: +0.904583
+- negative deltas observed:
+  - id1: -0.236974
+  - id10: -0.088569
+  - id6: -0.017793
+
+Interpretation:
+- Average shift is strongly positive and passes threshold despite a few negative individual samples.
+
+2.6 R2.6 Quick Coefficient Sweep (first 3 prompts)
+Sweep coefficients:
+- 0.5, 1.0, 1.5
+
+Sweep ESS outcomes:
+- c=0.5 -> audio_ess=0.5823812956611315
+- c=1.0 -> audio_ess=0.5029623781641325
+- c=1.5 -> audio_ess=0.48073870688676834
+
+Selection:
+- selected_coefficient = 0.5
+- selected_audio_ess = 0.5823812956611315
+
+2.7 R2.7 Final Decision
+Decision artifact: stepR2_artifacts/r2_decision.json
+
+Decision fields:
+- revision_step: R2
+- audio_ess_target: 0.05
+- audio_ess_c1p0: 0.40996624924009667
+- pass_audio_ess: true
+- selected_coefficient_quick_sweep: 0.5
+- selected_audio_ess_quick_sweep: 0.5823812956611315
+- recommendation: ready_for_step4_audio_comparison
+
+2.8 R2 Artifacts and Fulfillment
+Deliverables requested for R2:
+- audio steering vector
+- steered audio outputs
+- ESS computation
+- coefficient sweep and final decision snapshot
+
+Fulfillment:
+- FULLY FULFILLED
+
+Artifacts:
+- stepR2_artifacts/audio_steering_vector_layer16.pt
+- stepR2_artifacts/audio_steering_vector_stats.json
+- stepR2_artifacts/unsteered_reference_manifest.json
+- stepR2_artifacts/steered_c1p0_manifest.json
+- stepR2_artifacts/steered_c0p5_manifest.json
+- stepR2_artifacts/steered_c1p5_manifest.json
+- stepR2_artifacts/audio_ess_c1p0.json
+- stepR2_artifacts/audio_coeff_sweep.json
+- stepR2_artifacts/r2_decision.json
+- stepR2_artifacts/audio_outputs/unsteered_reference/*.wav (10)
+- stepR2_artifacts/audio_outputs/steered_c1p0/*.wav + *.json (10 + 10)
+- stepR2_artifacts/audio_outputs/steered_c0p5/*.wav + *.json (3 + 3)
+- stepR2_artifacts/audio_outputs/steered_c1p5/*.wav + *.json (3 + 3)
+- stepR2_memory.md
+
+============================================================
+3) Consolidated R1-R2 Verdict
+============================================================
+R1 verdict:
+- Semantic strict pass not achieved.
+- Correctly identified need to prioritize audio-path completion.
+
+R2 verdict:
+- Audio injection path completed and quantitatively passed ESS gate.
+- Practical coefficient selected (0.5) via quick sweep.
+- Pipeline now has faculty-shareable audio package for comparison.
+
+Overall revision-phase conclusion:
+- R1+R2 together resolve the two key gaps identified after Step 3:
+  1) semantic API recheck was performed and documented,
+  2) audio injection and scoring path is now operational and artifact-complete.
+
+Step readiness:
+- Proceed to Step 4 audio comparison using selected coefficient c=0.5 as current best quick-sweep setting.
+
+============================================================
+4) Reproducibility Notes
+============================================================
+Runtime stability controls used during successful R2 completion:
+- TORCHDYNAMO_DISABLE=1
+- NO_TORCH_COMPILE=1
+- NO_CUDA_GRAPH=1
+- moshi.utils.compile._compile_disabled=True
+- moshi.utils.compile._disable_cuda_graph=True
+- torch.inference_mode() in generation loop
+- per-prompt LMGen lifecycle and CUDA cache cleanup
+
+Why these were necessary:
+- 12 GB GPU memory headroom was insufficient for default compile/graph path in this run configuration.
+- The above controls stabilized generation and enabled full artifact completion.
+
+============================================================
+5) Chronology Appendix (from memory logs)
+============================================================
+R1 key timeline (abbreviated):
+- 2026-04-06 22:37:25: R1 setup complete.
+- 2026-04-06 22:39:58: Gemini primary ratings saved.
+- 2026-04-06 22:42:16: Groq secondary ratings saved.
+- 2026-04-06 22:49 to 22:52: smoke test iterations and key/header stabilization.
+- 2026-04-06 22:57:07: operational fallback summary saved (Groq fallback primary).
+
+R2 key timeline (abbreviated):
+- 2026-04-06 23:03:10: R2 setup complete.
+- 2026-04-06 23:03:23: audio vector computed.
+- 2026-04-06 23:30:26: c=1.0 generation complete for 10 prompts.
+- 2026-04-07 00:00:50: ESS computed.
+- 2026-04-07 00:39:21: quick sweep complete and c=0.5 selected.
+- 2026-04-07 00:39:29: final R2 decision saved.
+
+End of file.

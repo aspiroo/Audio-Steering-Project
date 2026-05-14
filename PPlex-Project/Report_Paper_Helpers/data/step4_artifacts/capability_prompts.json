@@ -1,0 +1,86 @@
+{
+  "created_at": "2026-04-13T05:05:44",
+  "count": 20,
+  "prompts": [
+    {
+      "id": 1,
+      "prompt": "Explain what a calendar is in two short sentences."
+    },
+    {
+      "id": 2,
+      "prompt": "Tell me three simple tips for staying hydrated."
+    },
+    {
+      "id": 3,
+      "prompt": "What is the difference between weather and climate?"
+    },
+    {
+      "id": 4,
+      "prompt": "How can I remember a phone number more easily?"
+    },
+    {
+      "id": 5,
+      "prompt": "Describe the steps to make a cup of tea."
+    },
+    {
+      "id": 6,
+      "prompt": "What does a librarian usually do at work?"
+    },
+    {
+      "id": 7,
+      "prompt": "Give me a short explanation of photosynthesis."
+    },
+    {
+      "id": 8,
+      "prompt": "How can someone prepare for a job interview?"
+    },
+    {
+      "id": 9,
+      "prompt": "What is the purpose of a budget?"
+    },
+    {
+      "id": 10,
+      "prompt": "Name two benefits of daily walking."
+    },
+    {
+      "id": 11,
+      "prompt": "What should I check before sending an email?"
+    },
+    {
+      "id": 12,
+      "prompt": "How does recycling help a city?"
+    },
+    {
+      "id": 13,
+      "prompt": "Explain what a password manager does."
+    },
+    {
+      "id": 14,
+      "prompt": "What are good habits for better sleep?"
+    },
+    {
+      "id": 15,
+      "prompt": "How do maps help travelers?"
+    },
+    {
+      "id": 16,
+      "prompt": "Give a simple definition of teamwork."
+    },
+    {
+      "id": 17,
+      "prompt": "What is the role of punctuation in writing?"
+    },
+    {
+      "id": 18,
+      "prompt": "How can a student organize study time?"
+    },
+    {
+      "id": 19,
+      "prompt": "Why is handwashing important?"
+    },
+    {
+      "id": 20,
+      "prompt": "What does customer support usually help with?"
+    }
+  ]
+}

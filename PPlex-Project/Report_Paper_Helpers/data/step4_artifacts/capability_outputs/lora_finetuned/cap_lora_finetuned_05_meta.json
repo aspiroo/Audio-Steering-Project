@@ -1,0 +1,12 @@
+{
+  "condition": "lora_finetuned",
+  "prompt_id": 5,
+  "prompt": "Describe the steps to make a cup of tea.",
+  "backend": "lora_runtime",
+  "elapsed_sec": 20.17,
+  "output_wav": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_05.wav",
+  "output_json": "./PPlex-Project\\step4_artifacts\\capability_outputs\\lora_finetuned\\cap_lora_finetuned_05.json",
+  "num_text_tokens": 41,
+  "num_audio_samples": 78400,
+  "response": "Okay, first"
+}
