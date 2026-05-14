@@ -1,0 +1,17 @@
+# Large files excluded from git (use Git LFS or external storage if needed)
+Moshi-bf16/moshi_caa_results/archive (2).zip
+Moshi-bf16/moshi_emotion_analysis/vectors_conv/all_activations.pt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+*.egg-info/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
