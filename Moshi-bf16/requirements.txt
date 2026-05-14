@@ -1,0 +1,53 @@
+# Moshi-bf16 — Requirements
+# Python 3.10 or 3.11 recommended (tested on 3.11 via Colab / conda)
+# GPU: CUDA 12.1 required for bfloat16 inference on Moshi 7B
+#
+# Install order matters:
+#   1. Install PyTorch from the CUDA wheel index first (see below)
+#   2. Clone and install moshi from source (see AGENT_REPRODUCTION_GUIDE.md)
+#   3. pip install -r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# ── Core ML / PyTorch ──────────────────────────────────────────────────────
+torch==2.3.1+cu121
+torchaudio==2.3.1+cu121
+
+# ── Moshi dependencies (also install moshi itself from source) ─────────────
+safetensors>=0.4.0
+sentencepiece>=0.2.0
+huggingface_hub>=0.23.0
+sphn>=0.1.12
+soundfile>=0.12.0
+
+# ── TTS for prompt generation ──────────────────────────────────────────────
+gtts>=2.5.0
+kokoro-onnx>=0.4.0          # Kokoro TTS for Phase 7 conversational prompts
+
+# ── Audio processing ───────────────────────────────────────────────────────
+librosa>=0.10.0
+numpy>=1.24.0
+
+# ── Probing / ML ──────────────────────────────────────────────────────────
+scikit-learn>=1.3.0
+
+# ── Coherence evaluation (Phase 6) ────────────────────────────────────────
+openai-whisper>=20231117    # Whisper ASR for coherence transcription
+sentence-transformers>=2.7.0  # SBERT semantic similarity
+
+# ── Emotion2vec evaluation (Phase 6) ──────────────────────────────────────
+funasr>=1.0.0
+modelscope>=1.9.0
+# emotion2vec model: iic/emotion2vec_plus_base  (loaded via modelscope hub)
+
+# ── Analysis / visualisation (Phase 7) ────────────────────────────────────
+networkx>=3.1
+matplotlib>=3.7.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+scipy>=1.11.0
+tqdm>=4.65.0
+
+# ── System dependency (install separately — not pip) ──────────────────────
+# ffmpeg  →  sudo apt-get install -y ffmpeg   (Colab / Linux)
+#            brew install ffmpeg              (macOS)
