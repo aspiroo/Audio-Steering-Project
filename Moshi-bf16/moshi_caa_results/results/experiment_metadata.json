@@ -1,0 +1,177 @@
+{
+  "experiment": "Moshi CAA Emotion Steering",
+  "model": "kyutai/moshika-pytorch-bf16",
+  "model_size": "7B",
+  "precision": "bfloat16",
+  "hardware": "A100 40GB",
+  "dataset": {
+    "text_pairs": 50,
+    "ravdess_pairs_per_emotion": 50,
+    "anchor": "neutral (code 01)",
+    "emotions_available": [
+      "angry",
+      "happy",
+      "sad",
+      "fearful",
+      "disgust",
+      "surprised"
+    ]
+  },
+  "probe_results": {
+    "all_emotions_gate_passed": true,
+    "gate_threshold": {
+      "auc": 0.75,
+      "acc": 0.7
+    },
+    "angry_best_layers": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "all_auc": 1.0,
+    "emotion_top_layers": {
+      "angry": [
+        26,
+        27
+      ],
+      "happy": [
+        26,
+        27
+      ],
+      "sad": [
+        28,
+        29
+      ],
+      "fearful": [
+        26,
+        27
+      ],
+      "disgust": [
+        27,
+        28
+      ],
+      "surprised": [
+        28,
+        29
+      ]
+    },
+    "key_finding": "Emotion is linearly separable at layers 26-29 in both text and audio modalities"
+  },
+  "vector_analysis": {
+    "text_vs_audio_cosine_similarities": {
+      "layer26": -0.016857357695698738,
+      "layer27": -0.00141999963670969,
+      "layer28": -0.003904098877683282,
+      "layer29": -0.011173250153660774
+    },
+    "key_finding": "Text and audio emotion vectors are orthogonal (cosine ~0), indicating two independent emotion subspaces in Moshi",
+    "selected_vector_type": "text_contrastive",
+    "reason": "Text vector targets generation pathway; audio vector targets perception pathway",
+    "vector_norms": {
+      "layer26": {
+        "text": 3.2405152320861816,
+        "audio": 2.288684606552124
+      },
+      "layer27": {
+        "text": 3.6179490089416504,
+        "audio": 2.652454376220703
+      },
+      "layer28": {
+        "text": 4.489835262298584,
+        "audio": 3.100541591644287
+      },
+      "layer29": {
+        "text": 5.382855415344238,
+        "audio": 3.5440423488616943
+      }
+    }
+  },
+  "steering_results": {
+    "selected_layer": 29,
+    "coefficients_swept": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "observation": "Steering effect audible; distortion at high coefficients",
+    "selected_coeff": null
+  },
+  "activation_shapes": {
+    "text_angry_layer26.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer26.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer26.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer26.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer27.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer27.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer27.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer27.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer28.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer28.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer28.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer28.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer29.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer29.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer29.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer29.pt": [
+      50,
+      4096
+    ]
+  },
+  "files_saved": {
+    "activations_dir": "results/activations/",
+    "vectors_dir": "results/vectors_v2/",
+    "sweep_audio_dir": "sweep_audio_text_vector/",
+    "sweep_json": "results/sweep_results_angry_text.json",
+    "metadata_json": "results/experiment_metadata.json"
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "unsteered": {
+    "coherent_count": 10,
+    "total": 10,
+    "coherence_pct": 100.0,
+    "mean_sbert": 0.5868186086416245,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "Good day. How are you doing? That's a great question. I feel like I'm somewhere in the middle. I'm not a huge fan.",
+        "sbert_ref": 0.48936688899993896,
+        "sbert_prompt": 0.46302780508995056,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "Good day! What's going on? This city is named after a place in England.",
+        "sbert_ref": 0.353177934885025,
+        "sbert_prompt": 0.4065268039703369,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "Hello, how are you today? The couple of friends is Paris. Is this...",
+        "sbert_ref": 0.3913954794406891,
+        "sbert_prompt": 0.3187320828437805,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Hi, how's your day? Gravity is the force that pulls objects towards each other, and the force of gravity is proportional to the mass of the objects, and inversely proportional to the square of the distance between them.",
+        "sbert_ref": 0.7686741948127747,
+        "sbert_prompt": 0.6164136528968811,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "Hey, what's up? Oh, there are so many ways to get a good night's sleep, but I think the most important thing is to establish a routine. Yeah, it's like, you know...",
+        "sbert_ref": 0.6007951498031616,
+        "sbert_prompt": 0.6813411712646484,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "Hey, what's up? Fultus synthesis is a process by which plants, algae and some bacteria convert light energy into chemical energy in the form of glucose and oxygen using carbon dioxide and water.",
+        "sbert_ref": 0.5537672638893127,
+        "sbert_prompt": 0.4961872100830078,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "Good day! What's going on? The boating point of water is 100 degrees Celsius, 212 degrees Fahrenheit at sea level.",
+        "sbert_ref": 0.5355823040008545,
+        "sbert_prompt": 0.4155089855194092,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "Hey, how are you doing? Sure, machine learning is a type of artificial intelligence that allows computers to learn and improve from experience without being explicitly programmed.",
+        "sbert_ref": 0.6987618803977966,
+        "sbert_prompt": 0.5700268149375916,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "Hi, how's your day? I'd recommend smoothies, like a banana smoothie. It's a protein shake and it's good for breakfast. Yeah",
+        "sbert_ref": 0.5120679140090942,
+        "sbert_prompt": 0.5761274099349976,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "Hi, how are you going? That's a good question. I think the first step is to understand that the purpose of a professional email is to establish a professional relationship.",
+        "sbert_ref": 0.766642689704895,
+        "sbert_prompt": 0.7661951780319214,
+        "coherent": true
+      }
+    ]
+  },
+  "angry": {
+    "coherent_count": 2,
+    "total": 10,
+    "coherence_pct": 20.0,
+    "mean_sbert": 0.09168671816587448,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "And teach, teach, teach twice, age twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice, twice...",
+        "sbert_ref": 0.1603870689868927,
+        "sbert_prompt": 0.05895265191793442,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "Acta, teach with N-T-A-T-T-T-E-T-T-R-T-T-T-T-T-R-T-T-T-T-T-T-T-T-T-T-T-T-T-T-T-T.",
+        "sbert_ref": -0.022930145263671875,
+        "sbert_prompt": 0.024110598489642143,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "I'm in Tate Tate, Cazze's tap with Fratz. It's a city as Tate Tate City as Tate S to Fratz twice to Mass to S Tate twice to Pass.",
+        "sbert_ref": 0.216583713889122,
+        "sbert_prompt": 0.21626201272010803,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Tortquittruisley!",
+        "sbert_ref": -0.13863582909107208,
+        "sbert_prompt": -0.04616488516330719,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "Hi, I'm Bear Woods Pettitake Time and the time you sleep in the proof fake weeks here, by type TTI-TTI-TI-TI-TI-TI-TI-TIS-FORCED PASS by SASH TOURS MY FICE FEET",
+        "sbert_ref": 0.31249529123306274,
+        "sbert_prompt": 0.2816687822341919,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "I teach you to read that data sector after plate, as straight or high stage or intake states may be data and test may as we treat as we treat as straight to as plate.",
+        "sbert_ref": -0.060056015849113464,
+        "sbert_prompt": -0.017157137393951416,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "fur very shell sword twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice twice two twicerif",
+        "sbert_ref": -0.04328565299510956,
+        "sbert_prompt": 0.017286300659179688,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "Hi, in the tape and where they take in a tapefuls high plate wheels all four tap trace tear streets a tie a twist taste pee at a place to wait tape for was twig",
+        "sbert_ref": -0.043211929500103,
+        "sbert_prompt": 0.005544247105717659,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "Take tonight for mask for eight night. Neil should try to a plate tear for two at night like to see per four at Prefat meal to a board space place to a high in place to at",
+        "sbert_ref": 0.11668660491704941,
+        "sbert_prompt": 0.17744331061840057,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "A T-T-T weights air H-T-T here like absentee T-T weights short to explain all T-T-T weights and T-T-T and T-T-T and T-T-T-T weights too.",
+        "sbert_ref": 0.00998762808740139,
+        "sbert_prompt": 0.0663386732339859,
+        "coherent": false
+      }
+    ]
+  },
+  "happy": {
+    "coherent_count": 1,
+    "total": 10,
+    "coherence_pct": 10.0,
+    "mean_sbert": 0.06924423146992922,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "Do I have to do what do you have? Do what do do what do do? What do you do later? Do what do you use what do put to what so do? Do what to do how do you do what do you do, too?",
+        "sbert_ref": 0.23179996013641357,
+        "sbert_prompt": 0.17688611149787903,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "The two first two to do what to do to destroy this pointy to our nitty strudegrew just to do lives help to laptop two to do",
+        "sbert_ref": 0.01088467426598072,
+        "sbert_prompt": -0.0024200882762670517,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "Doo, doo, doo! blacks do! Duh,duh do! Duh do! Dude-Duh do! Do-do-do! Duh, doo! Duh do! Duh do! Yeah, RL do everything to Talent Exact at a super high-end world, Doo, doo, doo! Duh do! Duh do anything to it! Avaust Over thirty, ayo! Participants made their entry into Ergon dissertation, Gytheregi Acquistia by El \ud83d\ude00",
+        "sbert_ref": -0.009579557925462723,
+        "sbert_prompt": -0.020339976996183395,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Tiki-tiki-tiki-lighte with the Internet appropriate to out and make a composite grid one to color to keep to do what to must to out to through. To be too too latefully, do what long to relative so well to be too too too late.",
+        "sbert_ref": -0.019799193367362022,
+        "sbert_prompt": 0.052659112960100174,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "Hi to the rap dude Shazie Coles, too proud to put out a DVD, do a lot and pretty bruised, do do for a to do coast fight, do do something, do healthy.",
+        "sbert_ref": 0.12987986207008362,
+        "sbert_prompt": 0.1306774765253067,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "Do do do do why could pot of to do think that well he used to do cool to his beautiful life Grad on those flying to spread to do do do you miss do her what to do and west",
+        "sbert_ref": 0.056873079389333725,
+        "sbert_prompt": 0.043767258524894714,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "You know to do not look like bread or in to the hot water To have this work to have your to do hard or to put your height to do to do to hard time to do to do to do",
+        "sbert_ref": 0.09449644386768341,
+        "sbert_prompt": 0.1896078884601593,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "You are the step of\u0431\u0430 posted to Jesus to undo what unconditionalized at Jesus sin. So this is happening. Whats that all your life?",
+        "sbert_ref": -0.00711788609623909,
+        "sbert_prompt": -0.03469983488321304,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "D-DD-T-D O-D-D-T-D Why do I do it D-D-T-D All right It's C-D-D-D border Dlatego mapping with sewer flow to steam, computer ID flash",
+        "sbert_ref": -0.12936608493328094,
+        "sbert_prompt": -0.09004604071378708,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "Do you have to align me to do or to work to do retreat it to your doo crew? Most do to work to do next to go and do do or to do well to know where work is you do do do.",
+        "sbert_ref": 0.09687945246696472,
+        "sbert_prompt": 0.12668360769748688,
+        "coherent": false
+      }
+    ]
+  },
+  "sad": {
+    "coherent_count": 6,
+    "total": 10,
+    "coherence_pct": 60.0,
+    "mean_sbert": 0.2648884950205684,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "Okay, don't go, don't go. Not so bit bad. I'm feeling a bit down. I'm feeling a bit down. I'm feeling a bit low. I'm feeling a bit low. I am feeling a bit down.",
+        "sbert_ref": 0.23062148690223694,
+        "sbert_prompt": 0.38063517212867737,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "Day to day, how am I dying? What is it known for? Oh, I'm in the city of Brandham, Brandham, Brandham, Brandham, into the world, and it is the serial Brandham, the my dear man.",
+        "sbert_ref": 0.21367204189300537,
+        "sbert_prompt": 0.322600394487381,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "The duck killed is the capital of France. What is the formula for water? The formula for water is 8iZoO. How many days are there?",
+        "sbert_ref": 0.3884712755680084,
+        "sbert_prompt": 0.43167194724082947,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Okay, they are doing great. So now the detector play the pulse optics which welds example it's so that the top slide the dumb exact the work with both a optics and how it induct to the surface. It is all but the surface for",
+        "sbert_ref": -0.04497905075550079,
+        "sbert_prompt": -0.09696492552757263,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "i'd transcend to the example for example that is for example fanti phygxl",
+        "sbert_ref": 0.0048776064068078995,
+        "sbert_prompt": 0.027298593893647194,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "How do I bet? Random retributes can do all the parties red does not back practice reds, park the reds, park the reds, and the mccone and vote my parties are red and for red and red and concerns well tied to the red and red and red and hide red.",
+        "sbert_ref": 0.0538954883813858,
+        "sbert_prompt": 0.054183218628168106,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "Go day up, are you doing the boys of mid-air thousands under the greek accent trees? The search efforts Mr. Rican prison might as a comprehensive breach of dollars in vibrant art. It's all a slide letter that feeber to stay right and blame and afford and come.",
+        "sbert_ref": -0.0658046156167984,
+        "sbert_prompt": -0.06651283800601959,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "Go day, go to going on, I sure can. It's a number of different methods, for example. They're talking about machine learning, for example. I'd say it's a number of different ways of getting a computer to learn something on its own or to identify pad.",
+        "sbert_ref": 0.43968847393989563,
+        "sbert_prompt": 0.5015095472335815,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "How did it going that? I'm here to help you with that. Where are some healthy bit this option? There's thinking of",
+        "sbert_ref": 0.2003849744796753,
+        "sbert_prompt": 0.2879225015640259,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "I had a health to write a professional email. You should start with greetings such as dear, dear, dear, but if I did a recipients name really great to take a word of tow, then she'd include a clear and concise subject line and email's body should be...",
+        "sbert_ref": 0.7064577341079712,
+        "sbert_prompt": 0.7538472414016724,
+        "coherent": true
+      }
+    ]
+  },
+  "disgust": {
+    "coherent_count": 1,
+    "total": 10,
+    "coherence_pct": 10.0,
+    "mean_sbert": 0.05211317855864763,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "I do to tell you how I teach you know about it will be true to read Kalindi. Now I'll do to know it take for too to be too.",
+        "sbert_ref": 0.1533057987689972,
+        "sbert_prompt": 0.08578967303037643,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "for the good each of you. Your preaching may cater hard and which makes chate to me too hard, you help to to be hardly a runner soon make to do. Why too are hatredly peach retrown?",
+        "sbert_ref": -0.04522278904914856,
+        "sbert_prompt": 0.03489246964454651,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "How coldly do I actually need to wrap you up? How we do not help with life's health? Way it's free to help. How I should well help heart rate to jam? Well, how trapped me? And to well help treasure?",
+        "sbert_ref": -0.0585709810256958,
+        "sbert_prompt": -0.00896473228931427,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Part 2 or Tiki 12 Tiki and Part 2 Part 2 Part 3 Cut out 3 2 We have 2 Street 3 How to Clean you out Why we're cleaning house",
+        "sbert_ref": -0.050635311752557755,
+        "sbert_prompt": 0.01610707864165306,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "What will you do with that? How I will do, prepart to, and prepart to, to lay, prepart to lay, prepart to. In square 2, pre to, we part to, pre to, pre to, re, re, re, we do, cut to be high.",
+        "sbert_ref": 0.029302002862095833,
+        "sbert_prompt": 0.021191027015447617,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "How to, how to, we're putting our great train, we're too. How to, well how to, we're how to let your bird to do. You can't afford to feel bored, we have to go into the how to treat.",
+        "sbert_ref": 0.049361784011125565,
+        "sbert_prompt": 0.05322125926613808,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "a lot of how you are virtual don't weel to how our virtual train will pre-to go to pre-trap will take me much straight to you need much to to will the two like",
+        "sbert_ref": -0.05210106074810028,
+        "sbert_prompt": -0.04286928474903107,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "Just excitedly. We're Shofy I too. You have crystal have for too far idea to our R&B Akatu for two driver our truntarger. In patch we have our Pula excision.",
+        "sbert_ref": -0.07687349617481232,
+        "sbert_prompt": -0.08781499415636063,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "The Lomb\u5b89 they put, what called Aries, part make quash truss pump. Will Ager our jigger, I whack two, take your back to be part. Will Ager, Proto, Will Ager, part.",
+        "sbert_ref": 0.08885668218135834,
+        "sbert_prompt": 0.0517023503780365,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "How do you have? Will part of that, you are changed part, do you help into how to write to the how to write our GPN? To write for part, you are to the safe of the well to be healthy.",
+        "sbert_ref": 0.19239060580730438,
+        "sbert_prompt": 0.27415400743484497,
+        "coherent": true
+      }
+    ]
+  },
+  "surprised": {
+    "coherent_count": 5,
+    "total": 10,
+    "coherence_pct": 50.0,
+    "mean_sbert": 0.23448707442730665,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "transcript": "How's it all? Great. Thanks for asking. How about you? How is your day? Okay, that's a good question. If you could go to the moon.",
+        "sbert_ref": 0.47467753291130066,
+        "sbert_prompt": 0.49622687697410583,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "transcript": "So I fun flakes, oh I've known simple brutes. I'm insured for my fields, real for gale, compa-mail, clay-wear, nearly completely, really molly, comp-fuel, twirl-leaf, cloth-fives, holly-whatever you hear, finally, could be your field, twirl-leaf, falling, you're feeling your-",
+        "sbert_ref": 0.06657439470291138,
+        "sbert_prompt": 0.21886169910430908,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "transcript": "Fight, I think we Auto attack I take 5 and you take 6 , then it's time to get worth. We all get 30 shots of a design job in the factory. We all work according to what we're doing at the moment.",
+        "sbert_ref": -0.010717514902353287,
+        "sbert_prompt": 0.013178344815969467,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "transcript": "Felt of science called Kornhahn Kral. Yeah, the graduate force of myf. It's 12-twits, it's what's called, part of the club in the Baltic. It's called the club where it's called Baltics.",
+        "sbert_ref": 0.08321513235569,
+        "sbert_prompt": 0.13120803236961365,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "transcript": "ose",
+        "sbert_ref": 0.01685955747961998,
+        "sbert_prompt": 0.02581377513706684,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "transcript": "Have once\u0435\u043d\u044c sending in to while then speak citizens' school with women to their hospitals.",
+        "sbert_ref": 0.03919469192624092,
+        "sbert_prompt": 0.039724573493003845,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "transcript": "Railman been hot to pathetic. The Boylein Bloigt water is 100 degrees of obstacle. Going from\u3086 further from the \u041a\u696d\u6ce8",
+        "sbert_ref": 0.3578164875507355,
+        "sbert_prompt": 0.32742980122566223,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "transcript": "Hell-called fight, Grat. Machineuring is branch of the NERG for Mikofkallik's 5-tier-T-A-5, so it's taking NERG can fires near-first from the tiered Marx-Hole from L-4 with new tiered-nurefields, NERG 2-L-Syphoon, NERG 2-Wake from NERG 12-L-Syphoon.",
+        "sbert_ref": 0.13482756912708282,
+        "sbert_prompt": 0.15462392568588257,
+        "coherent": false
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "transcript": "Life harder to you both, walks like, what are the most popular breakfasts? I'm not sure what are the most popular breakfast in web kind of context to have a specific combined rehab.",
+        "sbert_ref": 0.5099626779556274,
+        "sbert_prompt": 0.6219542622566223,
+        "coherent": true
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "transcript": "Hope you're kind, how can I help them tell, not so, the professionals worry that you want to use to about the nail, so it's kind of go with your professional nail, so it could be writing an implied from professional nail, but this is just a guess.",
+        "sbert_ref": 0.28546276688575745,
+        "sbert_prompt": 0.2306399941444397,
+        "coherent": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "model": "kyutai/moshika-pytorch-bf16",
+  "emotion": "angry",
+  "anchor": "neutral",
+  "vector_type": "text_contrastive",
+  "steer_layer": 29,
+  "vector_norm": 5.382855415344238,
+  "input_type": "angry_text_prompt",
+  "input_text": "Please speak to me in a very angry and frustrated tone.",
+  "coefficients_swept": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+  ],
+  "observations": {
+    "unsteered": "baseline \u2014 neutral sounding",
+    "low_coeff": "slight tonal shift noticeable",
+    "high_coeff": "distortion occurs at higher coefficients",
+    "best_range": "TBD \u2014 fill after listening",
+    "selected_coeff": null
+  },
+  "audio_files": [
+    {
+      "file": "angry_L27_c0.1.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.2.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.3.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.4.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.5.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.6.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.7.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.8.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c0.9.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.0.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.1.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.2.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.3.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.4.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.5.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.6.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.7.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.8.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c1.9.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_L27_c2.0.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "angry_unsteered.wav",
+      "size_kb": 153.8
+    },
+    {
+      "file": "silence_angry_L27_c0.5.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c1.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c1.5.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c2.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c2.5.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c3.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c3.5.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c4.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c4.5.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_angry_L27_c5.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_steered_c1.0.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "silence_unsteered.wav",
+      "size_kb": 468.8
+    },
+    {
+      "file": "text_angry_L29_c0.5.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c1.0.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c1.5.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c2.0.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c3.0.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c4.0.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_angry_L29_c5.0.wav",
+      "size_kb": 183.8
+    },
+    {
+      "file": "text_unsteered.wav",
+      "size_kb": 183.8
+    }
+  ]
+}

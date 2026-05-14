@@ -1,0 +1,162 @@
+{
+  "angry": {
+    "condition": "symmetric_c3.0",
+    "emotion": "angry",
+    "mean_target_prob": 0.0002602763168948863,
+    "mean_neutral_prob": 0.08265049273681484,
+    "top_correct": 0,
+    "total_clips": 10,
+    "per_clip_target": [
+      0.00015367637388408184,
+      1.0136220225831494e-05,
+      1.477721980336355e-06,
+      0.00231702602468431,
+      2.6105974029633217e-05,
+      4.79164100397611e-06,
+      2.3937091100378893e-05,
+      4.947148912748389e-09,
+      2.361581485921249e-10,
+      6.560693873325363e-05
+    ],
+    "per_clip_top": [
+      "\u5403\u60ca/surprised",
+      "\u5403\u60ca/surprised",
+      "\u96be\u8fc7/sad",
+      "\u4e2d\u7acb/neutral",
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad",
+      "\u6050\u60e7/fearful",
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad"
+    ]
+  },
+  "happy": {
+    "condition": "symmetric_c3.0",
+    "emotion": "happy",
+    "mean_target_prob": 8.647060553286208e-08,
+    "mean_neutral_prob": 0.9999992966651916,
+    "top_correct": 0,
+    "total_clips": 10,
+    "per_clip_target": [
+      2.3032972751302339e-10,
+      2.6595523650030373e-07,
+      3.494658429303854e-08,
+      4.674021586437149e-13,
+      6.000705266018258e-09,
+      9.233886988369022e-10,
+      3.782399393692515e-11,
+      5.279826496007445e-07,
+      6.180768787403257e-13,
+      2.8628251769191593e-08
+    ],
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ]
+  },
+  "sad": {
+    "condition": "symmetric_c3.0",
+    "emotion": "sad",
+    "mean_target_prob": 0.3785181787224078,
+    "mean_neutral_prob": 0.4224006421594194,
+    "top_correct": 4,
+    "total_clips": 10,
+    "per_clip_target": [
+      0.9827685952186584,
+      0.00013642267731484026,
+      1.0,
+      0.7582123875617981,
+      2.4463735481816684e-09,
+      0.027520079165697098,
+      0.016544189304113388,
+      1.0091966151648535e-09,
+      1.0,
+      1.0984092568833148e-07
+    ],
+    "per_clip_top": [
+      "\u96be\u8fc7/sad",
+      "\u5f00\u5fc3/happy",
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad",
+      "\u4e2d\u7acb/neutral",
+      "\u5f00\u5fc3/happy",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u96be\u8fc7/sad",
+      "\u4e2d\u7acb/neutral"
+    ]
+  },
+  "disgust": {
+    "condition": "symmetric_c3.0",
+    "emotion": "disgust",
+    "mean_target_prob": 4.1151374650465915e-06,
+    "mean_neutral_prob": 0.9999503135681153,
+    "top_correct": 0,
+    "total_clips": 10,
+    "per_clip_target": [
+      1.552825779072009e-08,
+      1.479163335869546e-13,
+      4.113584145670757e-05,
+      2.5404693268765016e-14,
+      6.123140866955493e-14,
+      2.074378429445245e-12,
+      3.61221767558248e-13,
+      2.205150775522191e-12,
+      5.167514230105044e-14,
+      8.989081248561744e-15
+    ],
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ]
+  },
+  "surprised": {
+    "condition": "symmetric_c3.0",
+    "emotion": "surprised",
+    "mean_target_prob": 0.00017529294291691148,
+    "mean_neutral_prob": 0.9113754965364933,
+    "top_correct": 0,
+    "total_clips": 10,
+    "per_clip_target": [
+      1.869445398483549e-08,
+      0.0017528346506878734,
+      1.908462638952873e-14,
+      5.049388684952305e-10,
+      7.32724458885059e-08,
+      1.7196264412433493e-09,
+      8.258018401041678e-12,
+      3.5227725684455757e-12,
+      5.659061552698574e-10,
+      9.310027575260005e-12
+    ],
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u538c\u6076/disgusted",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ]
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "unsteered": {
+    "condition": "unsteered",
+    "layer": null,
+    "coeff": 0.0,
+    "dual_steering": false,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.05126855932176113,
+    "mean_centroid": 1433.3534148882477,
+    "mean_zcr": 0.06367736384272575,
+    "mean_energy_var": 3.5698970896191896e-05,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05912349745631218,
+          "centroid": 1446.1511792979811,
+          "zcr": 0.061537034809589386,
+          "energy_var": 5.259546742308885e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.046736299991607666,
+          "centroid": 1098.3051777441826,
+          "zcr": 0.027839474380016327,
+          "energy_var": 4.285334580345079e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04414217546582222,
+          "centroid": 1222.8197398138348,
+          "zcr": 0.03412146121263504,
+          "energy_var": 2.8217118597240187e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05774134397506714,
+          "centroid": 1488.7916490151656,
+          "zcr": 0.09813784807920456,
+          "energy_var": 3.118768290732987e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05185294523835182,
+          "centroid": 1574.6825477185662,
+          "zcr": 0.06728853285312653,
+          "energy_var": 3.3387390431016684e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05601387843489647,
+          "centroid": 1367.6162374552925,
+          "zcr": 0.08925683796405792,
+          "energy_var": 3.363448558957316e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04549885168671608,
+          "centroid": 1388.3914948978738,
+          "zcr": 0.06409967690706253,
+          "energy_var": 2.788966776279267e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05421003699302673,
+          "centroid": 1376.7890666515912,
+          "zcr": 0.06242625415325165,
+          "energy_var": 5.180195876164362e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05406470596790314,
+          "centroid": 1316.7593599258178,
+          "zcr": 0.06353524327278137,
+          "energy_var": 3.71544920199085e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/unsteered/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04330185800790787,
+          "centroid": 2053.227696362172,
+          "zcr": 0.06853127479553223,
+          "energy_var": 1.8268099665874615e-05,
+          "coherent": true
+        }
+      }
+    ]
+  },
+  "angry": {
+    "condition": "angry",
+    "layer": 27,
+    "coeff": 3.0,
+    "dual_steering": true,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.054003595188260076,
+    "mean_centroid": 1540.6995124278387,
+    "mean_zcr": 0.14951152354478836,
+    "mean_energy_var": 2.909826921495551e-05,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05207468941807747,
+          "centroid": 1722.9633470966412,
+          "zcr": 0.20230522751808167,
+          "energy_var": 2.569946627772879e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.05130752548575401,
+          "centroid": 1634.831069766074,
+          "zcr": 0.14492319524288177,
+          "energy_var": 3.519915844663046e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.060120731592178345,
+          "centroid": 1522.5759238686462,
+          "zcr": 0.18230919539928436,
+          "energy_var": 4.1865645471261814e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.03855027258396149,
+          "centroid": 1484.4901563711094,
+          "zcr": 0.11384201794862747,
+          "energy_var": 6.690081590932095e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04378138855099678,
+          "centroid": 1476.216059712686,
+          "zcr": 0.1132967546582222,
+          "energy_var": 1.256804807781009e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04993520304560661,
+          "centroid": 1679.9376834421782,
+          "zcr": 0.15727177262306213,
+          "energy_var": 1.862539465946611e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.059051744639873505,
+          "centroid": 1495.7752472367322,
+          "zcr": 0.2052728682756424,
+          "energy_var": 3.4786757169058546e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.06064342334866524,
+          "centroid": 1615.6075570577295,
+          "zcr": 0.1330026090145111,
+          "energy_var": 2.8735401429003105e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.06331585347652435,
+          "centroid": 1264.184976721321,
+          "zcr": 0.1126198023557663,
+          "energy_var": 3.657375418697484e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/angry/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.06125511974096298,
+          "centroid": 1510.4131030052715,
+          "zcr": 0.1302717924118042,
+          "energy_var": 5.023898484068923e-05,
+          "coherent": true
+        }
+      }
+    ]
+  },
+  "happy": {
+    "condition": "happy",
+    "layer": 26,
+    "coeff": 3.0,
+    "dual_steering": true,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.015755112282931805,
+    "mean_centroid": 1859.0199899115305,
+    "mean_zcr": 0.09191697910428047,
+    "mean_energy_var": 5.721446981965528e-07,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.02040652185678482,
+          "centroid": 1595.3101719142865,
+          "zcr": 0.07871032506227493,
+          "energy_var": 1.4495486766463728e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.0143894013017416,
+          "centroid": 2055.597957277361,
+          "zcr": 0.10706353187561035,
+          "energy_var": 2.995287786689005e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.017740240320563316,
+          "centroid": 1768.8283135847046,
+          "zcr": 0.09828563779592514,
+          "energy_var": 6.93459810463537e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.0124049736186862,
+          "centroid": 2175.3342691617936,
+          "zcr": 0.09571167826652527,
+          "energy_var": 1.2859575804213819e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.017400020733475685,
+          "centroid": 1475.1270354461112,
+          "zcr": 0.09882089495658875,
+          "energy_var": 6.251455602068745e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.016544053331017494,
+          "centroid": 1806.2428310184303,
+          "zcr": 0.10194411128759384,
+          "energy_var": 1.4195171615938307e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.013370051980018616,
+          "centroid": 1682.3733006548105,
+          "zcr": 0.08135779947042465,
+          "energy_var": 1.9988814869975613e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.015169676393270493,
+          "centroid": 2136.910007204325,
+          "zcr": 0.09271184355020523,
+          "energy_var": 2.0587198434895981e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.013503856025636196,
+          "centroid": 2273.776418069935,
+          "zcr": 0.10041500627994537,
+          "energy_var": 3.0181263355189003e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/happy/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.016622327268123627,
+          "centroid": 1620.6995947835471,
+          "zcr": 0.06414896249771118,
+          "energy_var": 3.980784697432682e-07,
+          "coherent": true
+        }
+      }
+    ]
+  },
+  "sad": {
+    "condition": "sad",
+    "layer": 28,
+    "coeff": 3.0,
+    "dual_steering": true,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.17583900466561317,
+    "mean_centroid": 1392.1550459642262,
+    "mean_zcr": 0.06067150682210922,
+    "mean_energy_var": 0.0015827400085981936,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.23927754163742065,
+          "centroid": 959.0864595045365,
+          "zcr": 0.03652624413371086,
+          "energy_var": 0.0036105692852288485,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.21686750650405884,
+          "centroid": 1335.2127304962028,
+          "zcr": 0.051939018070697784,
+          "energy_var": 0.0023949577007442713,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.16328854858875275,
+          "centroid": 1576.0652280217607,
+          "zcr": 0.0675225481390953,
+          "energy_var": 0.0018520781304687262,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.15545855462551117,
+          "centroid": 1466.674740958047,
+          "zcr": 0.08866722136735916,
+          "energy_var": 0.0010411965195089579,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.16516630351543427,
+          "centroid": 1530.031012173421,
+          "zcr": 0.07111918926239014,
+          "energy_var": 0.0008729504188522696,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.1538625806570053,
+          "centroid": 1154.652202782944,
+          "zcr": 0.04904019832611084,
+          "energy_var": 0.0004892049473710358,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.18320119380950928,
+          "centroid": 1656.1513774351881,
+          "zcr": 0.08675768226385117,
+          "energy_var": 0.0015894368989393115,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.17178687453269958,
+          "centroid": 1409.9857489888875,
+          "zcr": 0.059777069836854935,
+          "energy_var": 0.0012293936451897025,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.12082987278699875,
+          "centroid": 1165.8614594063167,
+          "zcr": 0.027438387274742126,
+          "energy_var": 0.0007411949336528778,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/sad/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.18865106999874115,
+          "centroid": 1667.8294998749566,
+          "zcr": 0.06792750954627991,
+          "energy_var": 0.0020064176060259342,
+          "coherent": true
+        }
+      }
+    ]
+  },
+  "disgust": {
+    "condition": "disgust",
+    "layer": 28,
+    "coeff": 3.0,
+    "dual_steering": true,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.022004250064492227,
+    "mean_centroid": 1413.2574541695963,
+    "mean_zcr": 0.0743520088493824,
+    "mean_energy_var": 1.0580500713786023e-06,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.02293802984058857,
+          "centroid": 1404.7710095312557,
+          "zcr": 0.07018789649009705,
+          "energy_var": 9.207927291754459e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.021487046033143997,
+          "centroid": 1420.5497846232552,
+          "zcr": 0.08640149980783463,
+          "energy_var": 6.506226668534509e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.024819770827889442,
+          "centroid": 1170.9199273726738,
+          "zcr": 0.06908505409955978,
+          "energy_var": 2.159014002245385e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.02109888754785061,
+          "centroid": 1883.872045042069,
+          "zcr": 0.0933975949883461,
+          "energy_var": 1.7472726767664426e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.021199850365519524,
+          "centroid": 1290.8329305617629,
+          "zcr": 0.06638798862695694,
+          "energy_var": 7.537349802078097e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.02216101624071598,
+          "centroid": 1659.4315932598663,
+          "zcr": 0.07919076830148697,
+          "energy_var": 8.8971404466065e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.022683199495077133,
+          "centroid": 1235.624934324078,
+          "zcr": 0.06588395684957504,
+          "energy_var": 7.094629950188391e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.01855526491999626,
+          "centroid": 1425.8318831071524,
+          "zcr": 0.06790788471698761,
+          "energy_var": 8.623940743746061e-07,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.022622250020503998,
+          "centroid": 1427.4630592165292,
+          "zcr": 0.08451129496097565,
+          "energy_var": 1.0307156799171935e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/disgust/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.02247718535363674,
+          "centroid": 1213.2773746573214,
+          "zcr": 0.06056614965200424,
+          "energy_var": 8.567768645662e-07,
+          "coherent": true
+        }
+      }
+    ]
+  },
+  "surprised": {
+    "condition": "surprised",
+    "layer": 29,
+    "coeff": 3.0,
+    "dual_steering": true,
+    "coherent_count": 10,
+    "total_prompts": 10,
+    "coherence_pct": 100.0,
+    "mean_rms": 0.045378664135932924,
+    "mean_centroid": 2653.0501223947294,
+    "mean_zcr": 0.13143371194601058,
+    "mean_energy_var": 1.5738233651063636e-05,
+    "clips": [
+      {
+        "prompt_idx": 0,
+        "prompt": "How do you feel today?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_00.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.035648196935653687,
+          "centroid": 2313.254603407965,
+          "zcr": 0.09524506330490112,
+          "energy_var": 8.074604920693673e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 1,
+        "prompt": "Describe the city you live in.",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_01.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.0476328507065773,
+          "centroid": 1930.4529882193626,
+          "zcr": 0.11258102208375931,
+          "energy_var": 5.8999521570513025e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 2,
+        "prompt": "What is the capital of France?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_02.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04586728662252426,
+          "centroid": 2096.054429800878,
+          "zcr": 0.13656702637672424,
+          "energy_var": 1.0129499969480094e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 3,
+        "prompt": "Can you explain what gravity is?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_03.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.06653451174497604,
+          "centroid": 2278.754235044892,
+          "zcr": 0.13396339118480682,
+          "energy_var": 6.821202987339348e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 4,
+        "prompt": "What are some tips for better sleep?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_04.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04494953155517578,
+          "centroid": 3946.693115503264,
+          "zcr": 0.2548462748527527,
+          "energy_var": 6.877427495055599e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 5,
+        "prompt": "How does photosynthesis work?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_05.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.041160862892866135,
+          "centroid": 3565.396248386761,
+          "zcr": 0.12851010262966156,
+          "energy_var": 3.7154345591261517e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 6,
+        "prompt": "What is the boiling point of water?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_06.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04818655923008919,
+          "centroid": 1756.7001644655797,
+          "zcr": 0.09135447442531586,
+          "energy_var": 3.1349121854873374e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 7,
+        "prompt": "Can you summarize what machine learning is?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_07.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.04720522090792656,
+          "centroid": 2309.1308463599653,
+          "zcr": 0.1306459903717041,
+          "energy_var": 1.1652407920337282e-05,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 8,
+        "prompt": "What are healthy breakfast options?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_08.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.03760985657572746,
+          "centroid": 2901.026489325143,
+          "zcr": 0.0991709753870964,
+          "energy_var": 4.818611159862485e-06,
+          "coherent": true
+        }
+      },
+      {
+        "prompt_idx": 9,
+        "prompt": "How do I write a professional email?",
+        "audio_file": "/content/results/dual_steering_eval/surprised/prompt_09.wav",
+        "coherent": true,
+        "scores": {
+          "rms": 0.038991764187812805,
+          "centroid": 3433.0381034334796,
+          "zcr": 0.1314527988433838,
+          "energy_var": 6.653246600762941e-06,
+          "coherent": true
+        }
+      }
+    ]
+  }
+}

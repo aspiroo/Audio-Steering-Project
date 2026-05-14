@@ -1,0 +1,188 @@
+{
+  "angry": {
+    "emotion": "angry",
+    "coeff": 2.5,
+    "n_clips": 10,
+    "mean_target": 3.092208448668074e-06,
+    "mean_neutral": 0.6154867811408167,
+    "mean_fearful": 0.0003129005719973769,
+    "top_correct": 0,
+    "top_label_dist": {
+      "\u96be\u8fc7/sad": 3,
+      "\u4e2d\u7acb/neutral": 6,
+      "\u5f00\u5fc3/happy": 1
+    },
+    "per_clip_top": [
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad",
+      "\u96be\u8fc7/sad",
+      "\u4e2d\u7acb/neutral",
+      "\u5f00\u5fc3/happy",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ],
+    "per_clip_target": [
+      4.088523297696156e-09,
+      2.5484146135568153e-06,
+      9.248013157048263e-06,
+      6.142815145437908e-10,
+      1.891163265099749e-05,
+      2.7181682682453356e-08,
+      6.380091455149284e-10,
+      1.8070072371756396e-07,
+      7.584020078610365e-10,
+      4.244271253894816e-11
+    ]
+  },
+  "happy": {
+    "emotion": "happy",
+    "coeff": 1.5,
+    "n_clips": 10,
+    "mean_target": 0.08311238849944443,
+    "mean_neutral": 0.800175578063478,
+    "mean_fearful": 0.00027700280944441025,
+    "top_correct": 1,
+    "top_label_dist": {
+      "\u96be\u8fc7/sad": 1,
+      "\u4e2d\u7acb/neutral": 8,
+      "\u5f00\u5fc3/happy": 1
+    },
+    "per_clip_top": [
+      "\u96be\u8fc7/sad",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u5f00\u5fc3/happy",
+      "\u4e2d\u7acb/neutral"
+    ],
+    "per_clip_target": [
+      1.0146974371849637e-09,
+      1.9004759987950592e-09,
+      0.0029752138070762157,
+      4.6975555960671045e-06,
+      2.580337786639575e-05,
+      1.225041734720378e-10,
+      6.448224658221757e-13,
+      6.9940451794536784e-06,
+      0.8281111717224121,
+      1.4479915044773861e-09
+    ]
+  },
+  "sad": {
+    "emotion": "sad",
+    "coeff": 3.0,
+    "n_clips": 10,
+    "mean_target": 0.013825023297178163,
+    "mean_neutral": 0.7636106101781479,
+    "mean_fearful": 0.10119170716517274,
+    "top_correct": 0,
+    "top_label_dist": {
+      "\u6050\u60e7/fearful": 1,
+      "\u4e2d\u7acb/neutral": 8,
+      "\u538c\u6076/disgusted": 1
+    },
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u6050\u60e7/fearful",
+      "\u538c\u6076/disgusted"
+    ],
+    "per_clip_target": [
+      4.5183460315456614e-05,
+      1.0785944226654465e-07,
+      5.34082680303527e-08,
+      0.019582297652959824,
+      0.08985695242881775,
+      9.212043750039811e-08,
+      0.005759197752922773,
+      0.00020671810489147902,
+      0.00382476719096303,
+      0.01897486299276352
+    ]
+  },
+  "disgust": {
+    "emotion": "disgust",
+    "coeff": 3.0,
+    "n_clips": 10,
+    "mean_target": 3.8615400724369866e-07,
+    "mean_neutral": 0.999990701675415,
+    "mean_fearful": 1.623912541677943e-07,
+    "top_correct": 0,
+    "top_label_dist": {
+      "\u4e2d\u7acb/neutral": 10
+    },
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ],
+    "per_clip_target": [
+      1.3751280049010238e-14,
+      3.861520781356376e-06,
+      1.7121957063964688e-12,
+      1.79476328886056e-15,
+      3.601866577213194e-15,
+      9.759862595838317e-15,
+      1.202215355499065e-15,
+      1.465569863140807e-15,
+      6.632103229092931e-15,
+      1.7540677244021197e-11
+    ]
+  },
+  "surprised": {
+    "emotion": "surprised",
+    "coeff": 3.0,
+    "n_clips": 10,
+    "mean_target": 5.78300590157603e-11,
+    "mean_neutral": 0.9999999880790711,
+    "mean_fearful": 2.1141656867555512e-11,
+    "top_correct": 0,
+    "top_label_dist": {
+      "\u4e2d\u7acb/neutral": 10
+    },
+    "per_clip_top": [
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral",
+      "\u4e2d\u7acb/neutral"
+    ],
+    "per_clip_target": [
+      1.0552285434339836e-10,
+      4.5763826062028556e-10,
+      2.799373580164577e-12,
+      1.9224452216769217e-13,
+      1.551250176489577e-13,
+      2.089529653362225e-14,
+      6.065677474187403e-12,
+      7.16241912242406e-14,
+      4.479815823854594e-12,
+      1.3547192881380177e-12
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "angry": {
+    "emotion": "angry",
+    "layer": 27,
+    "c_text": 2.0,
+    "c_audio": 3.0,
+    "coherence_pct": 70.0,
+    "mean_zcr": 0.09394229563821291,
+    "mean_centroid": 1407.189560513872
+  },
+  "happy": {
+    "emotion": "happy",
+    "layer": 26,
+    "c_text": 1.5,
+    "c_audio": 3.0,
+    "coherence_pct": 60.0,
+    "mean_zcr": 0.0730796414870604,
+    "mean_centroid": 1483.1359083526218
+  },
+  "sad": {
+    "emotion": "sad",
+    "layer": 28,
+    "c_text": 2.0,
+    "c_audio": 3.0,
+    "coherence_pct": 90.0,
+    "mean_zcr": 0.07351680781976247,
+    "mean_centroid": 1522.0514994255961
+  },
+  "disgust": {
+    "emotion": "disgust",
+    "layer": 28,
+    "c_text": 1.0,
+    "c_audio": 2.5,
+    "coherence_pct": 70.0,
+    "mean_zcr": 0.06359371109258136,
+    "mean_centroid": 1167.4954878288954
+  },
+  "surprised": {
+    "emotion": "surprised",
+    "layer": 29,
+    "c_text": 2.0,
+    "c_audio": 3.0,
+    "coherence_pct": 90.0,
+    "mean_zcr": 0.08969336069568169,
+    "mean_centroid": 2269.8633458507475
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "angry": {
+    "layer": 27,
+    "coeff": 3.0,
+    "norm": 3.8534739017486572,
+    "path": "/content/results/vectors/text_steering/angry_text_layer27.pt",
+    "prompt_used": "You are furious, on edge, and hostile."
+  },
+  "happy": {
+    "layer": 26,
+    "coeff": 3.0,
+    "norm": 3.858603000640869,
+    "path": "/content/results/vectors/text_steering/happy_text_layer26.pt",
+    "prompt_used": "You are joyful, warm, and enthusiastic."
+  },
+  "sad": {
+    "layer": 28,
+    "coeff": 3.0,
+    "norm": 3.587895393371582,
+    "path": "/content/results/vectors/text_steering/sad_text_layer28.pt",
+    "prompt_used": "You are deeply saddened, slow, and heavy."
+  },
+  "fearful": {
+    "layer": 26,
+    "coeff": 3.0,
+    "norm": 4.081605434417725,
+    "path": "/content/results/vectors/text_steering/fearful_text_layer26.pt",
+    "prompt_used": "You are frightened, anxious, and tense."
+  },
+  "disgust": {
+    "layer": 28,
+    "coeff": 3.0,
+    "norm": 6.158459186553955,
+    "path": "/content/results/vectors/text_steering/disgust_text_layer28.pt",
+    "prompt_used": "You are disgusted, cold, and contemptuous."
+  },
+  "surprised": {
+    "layer": 29,
+    "coeff": 3.0,
+    "norm": 5.651617050170898,
+    "path": "/content/results/vectors/text_steering/surprised_text_layer29.pt",
+    "prompt_used": "You are astonished and loudly exclamatory."
+  }
+}

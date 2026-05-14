@@ -1,0 +1,65 @@
+{
+  "valence_labels": {
+    "angry": -1,
+    "happy": 1,
+    "sad": -1,
+    "fearful": -1,
+    "disgust": -1,
+    "surprised": 1
+  },
+  "arousal_labels": {
+    "angry": 1,
+    "happy": 1,
+    "sad": -1,
+    "fearful": 1,
+    "disgust": -1,
+    "surprised": 1
+  },
+  "correlations": {
+    "valence_PC1": {
+      "label": "valence vs PC1",
+      "pearson": -0.643777895731119,
+      "pearson_p": 0.1677400240968311,
+      "spearman": -0.6210590034081188,
+      "spearman_p": 0.188187159830816
+    },
+    "valence_PC2": {
+      "label": "valence vs PC2",
+      "pearson": 0.4833375975293889,
+      "pearson_p": 0.3314511164829861,
+      "spearman": 0.41403933560541256,
+      "spearman_p": 0.4144300825009167
+    },
+    "valence_PC3": {
+      "label": "valence vs PC3",
+      "pearson": 0.5900190215447859,
+      "pearson_p": 0.21767090010264462,
+      "spearman": 0.41403933560541256,
+      "spearman_p": 0.4144300825009167
+    },
+    "arousal_PC1": {
+      "label": "arousal vs PC1",
+      "pearson": -0.1474652564179394,
+      "pearson_p": 0.7804055052425588,
+      "spearman": -0.20701966780270628,
+      "spearman_p": 0.6939066340345699
+    },
+    "arousal_PC2": {
+      "label": "arousal vs PC2",
+      "pearson": 0.20639346339074735,
+      "pearson_p": 0.6948058063003631,
+      "spearman": 0.0,
+      "spearman_p": 1.0
+    },
+    "arousal_PC3": {
+      "label": "arousal vs PC3",
+      "pearson": 0.579668003509543,
+      "pearson_p": 0.22788656518115696,
+      "spearman": 0.41403933560541256,
+      "spearman_p": 0.4144300825009167
+    }
+  },
+  "best_match_valence_axis": "PC1",
+  "best_match_arousal_axis": "PC3",
+  "note": "n=6 emotions, hand-labelled per Russell (1980) circumplex. p-values exploratory due to small N."
+}

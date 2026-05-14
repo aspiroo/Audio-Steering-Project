@@ -1,0 +1,597 @@
+{
+  "angry": {
+    "phase_a": [
+      {
+        "c_text": 0.5,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.0691656177392815,
+        "mean_centroid": 1352.7182090310282,
+        "meets_target": true
+      },
+      {
+        "c_text": 0.75,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.07053824933244181,
+        "mean_centroid": 1325.1084631077288,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.0716275300208553,
+        "mean_centroid": 1346.9016214382402,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.25,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.08148056495201943,
+        "mean_centroid": 1308.18682813244,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 80.0,
+        "mean_zcr": 0.07660383402782453,
+        "mean_centroid": 1261.889575359751,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.75,
+        "c_audio": 1.5,
+        "coherence_pct": 80.0,
+        "mean_zcr": 0.07626536197119077,
+        "mean_centroid": 1326.2938342947314,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.0861184118197936,
+        "mean_centroid": 1358.7473942960955,
+        "meets_target": true
+      }
+    ],
+    "phase_b": [
+      {
+        "c_text": 2.0,
+        "c_audio": 0.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.08804169087750369,
+        "mean_centroid": 1291.6831723412374,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.0,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.0774320552865613,
+        "mean_centroid": 1293.0133894745359,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.0838147549337376,
+        "mean_centroid": 1328.6179109959062,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.0,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.0826011339393535,
+        "mean_centroid": 1360.4648214290555,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.5,
+        "coherence_pct": 80.0,
+        "mean_zcr": 0.10656880349089148,
+        "mean_centroid": 1382.6235950658888,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 3.0,
+        "coherence_pct": 70.0,
+        "mean_zcr": 0.09394229563821291,
+        "mean_centroid": 1407.189560513872,
+        "meets_target": true
+      }
+    ],
+    "best": {
+      "emotion": "angry",
+      "layer": 27,
+      "c_text": 2.0,
+      "c_audio": 3.0,
+      "coherence_pct": 70.0,
+      "mean_zcr": 0.09394229563821291,
+      "mean_centroid": 1407.189560513872
+    }
+  },
+  "happy": {
+    "phase_a": [
+      {
+        "c_text": 0.5,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.05502536112256765,
+        "mean_centroid": 1254.3675194516165,
+        "meets_target": true
+      },
+      {
+        "c_text": 0.75,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.06618590243458806,
+        "mean_centroid": 1301.6527340546613,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.06841471145183282,
+        "mean_centroid": 1340.3696571776331,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.25,
+        "c_audio": 1.5,
+        "coherence_pct": 80.0,
+        "mean_zcr": 0.06856028120499606,
+        "mean_centroid": 1298.4373521155724,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.0691710690296917,
+        "mean_centroid": 1367.7247339576686,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.75,
+        "c_audio": 1.5,
+        "coherence_pct": 10.0,
+        "mean_zcr": 0.055928290642389286,
+        "mean_centroid": 1368.2472323899872,
+        "meets_target": false
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 10.0,
+        "mean_zcr": 0.06844917860187683,
+        "mean_centroid": 1472.7173518102259,
+        "meets_target": false
+      }
+    ],
+    "phase_b": [
+      {
+        "c_text": 1.5,
+        "c_audio": 0.5,
+        "coherence_pct": 50.0,
+        "mean_zcr": 0.058884063996359856,
+        "mean_centroid": 1344.182928361399,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.0,
+        "coherence_pct": 30.0,
+        "mean_zcr": 0.06578864385685598,
+        "mean_centroid": 1335.8598711500063,
+        "meets_target": false
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 50.0,
+        "mean_zcr": 0.06701226403139267,
+        "mean_centroid": 1361.971959744503,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 2.0,
+        "coherence_pct": 40.0,
+        "mean_zcr": 0.05894396819634144,
+        "mean_centroid": 1385.4770686686645,
+        "meets_target": false
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 2.5,
+        "coherence_pct": 50.0,
+        "mean_zcr": 0.06369844276641305,
+        "mean_centroid": 1326.4131913966778,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 3.0,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.0730796414870604,
+        "mean_centroid": 1483.1359083526218,
+        "meets_target": true
+      }
+    ],
+    "best": {
+      "emotion": "happy",
+      "layer": 26,
+      "c_text": 1.5,
+      "c_audio": 3.0,
+      "coherence_pct": 60.0,
+      "mean_zcr": 0.0730796414870604,
+      "mean_centroid": 1483.1359083526218
+    }
+  },
+  "sad": {
+    "phase_a": [
+      {
+        "c_text": 0.5,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.06452900260643057,
+        "mean_centroid": 1326.2322389055078,
+        "meets_target": true
+      },
+      {
+        "c_text": 0.75,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.054554432438008116,
+        "mean_centroid": 1254.370172181964,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.05799762577832125,
+        "mean_centroid": 1388.8911059431905,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.25,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.061217940071102275,
+        "mean_centroid": 1305.6592876136378,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.05626179696330734,
+        "mean_centroid": 1360.4235538610885,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.75,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.05750837223199836,
+        "mean_centroid": 1373.5344386461293,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.06511121561966005,
+        "mean_centroid": 1466.6531557164326,
+        "meets_target": true
+      }
+    ],
+    "phase_b": [
+      {
+        "c_text": 2.0,
+        "c_audio": 0.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.06256056243297843,
+        "mean_centroid": 1466.815055277472,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.0,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.052168402842389924,
+        "mean_centroid": 1276.6216354317069,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.057507512209843334,
+        "mean_centroid": 1408.1312388184094,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.0,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.05835919069518447,
+        "mean_centroid": 1419.879580145845,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.06558777118655545,
+        "mean_centroid": 1359.8275933333784,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 3.0,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.07351680781976247,
+        "mean_centroid": 1522.0514994255961,
+        "meets_target": true
+      }
+    ],
+    "best": {
+      "emotion": "sad",
+      "layer": 28,
+      "c_text": 2.0,
+      "c_audio": 3.0,
+      "coherence_pct": 90.0,
+      "mean_zcr": 0.07351680781976247,
+      "mean_centroid": 1522.0514994255961
+    }
+  },
+  "disgust": {
+    "phase_a": [
+      {
+        "c_text": 0.5,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.05920091130115014,
+        "mean_centroid": 1311.1766173612846,
+        "meets_target": true
+      },
+      {
+        "c_text": 0.75,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.060622846136136374,
+        "mean_centroid": 1272.941716129542,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.06790283796192337,
+        "mean_centroid": 1279.797578574873,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.25,
+        "c_audio": 1.5,
+        "coherence_pct": 40.0,
+        "mean_zcr": 0.059674917468927946,
+        "mean_centroid": 1171.2200066070536,
+        "meets_target": false
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 10.0,
+        "mean_zcr": 0.06276513222591007,
+        "mean_centroid": 1345.1338998579715,
+        "meets_target": false
+      },
+      {
+        "c_text": 1.75,
+        "c_audio": 1.5,
+        "coherence_pct": 20.0,
+        "mean_zcr": 0.05953936451068178,
+        "mean_centroid": 1131.7378659380352,
+        "meets_target": false
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 0.0,
+        "mean_zcr": 0.061081124084566875,
+        "mean_centroid": 1230.1723613119455,
+        "meets_target": false
+      }
+    ],
+    "phase_b": [
+      {
+        "c_text": 1.0,
+        "c_audio": 0.5,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.05773559613579586,
+        "mean_centroid": 1195.9899984046367,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.0,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.056165689073511195,
+        "mean_centroid": 1227.4920711160003,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.06817117433455025,
+        "mean_centroid": 1298.4047678115876,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 2.0,
+        "coherence_pct": 60.0,
+        "mean_zcr": 0.05733333993305575,
+        "mean_centroid": 1113.0963927481043,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 2.5,
+        "coherence_pct": 70.0,
+        "mean_zcr": 0.06359371109258136,
+        "mean_centroid": 1167.4954878288954,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 3.0,
+        "coherence_pct": 40.0,
+        "mean_zcr": 0.07415636771536296,
+        "mean_centroid": 1325.265039291924,
+        "meets_target": false
+      }
+    ],
+    "best": {
+      "emotion": "disgust",
+      "layer": 28,
+      "c_text": 1.0,
+      "c_audio": 2.5,
+      "coherence_pct": 70.0,
+      "mean_zcr": 0.06359371109258136,
+      "mean_centroid": 1167.4954878288954
+    }
+  },
+  "surprised": {
+    "phase_a": [
+      {
+        "c_text": 0.5,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.058144273434684146,
+        "mean_centroid": 1398.4921181128093,
+        "meets_target": true
+      },
+      {
+        "c_text": 0.75,
+        "c_audio": 1.5,
+        "coherence_pct": 70.0,
+        "mean_zcr": 0.05218558330102273,
+        "mean_centroid": 1556.0908682008403,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.06802270839324429,
+        "mean_centroid": 1706.175999366676,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.25,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.06563212408347449,
+        "mean_centroid": 1721.2944705289415,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.5,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.07772003133277282,
+        "mean_centroid": 1833.742028691401,
+        "meets_target": true
+      },
+      {
+        "c_text": 1.75,
+        "c_audio": 1.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.07172787879771425,
+        "mean_centroid": 2010.7572577632266,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.09078251492197985,
+        "mean_centroid": 2111.0041847621196,
+        "meets_target": true
+      }
+    ],
+    "phase_b": [
+      {
+        "c_text": 2.0,
+        "c_audio": 0.5,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.09744434677564982,
+        "mean_centroid": 2458.3159243680357,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.0,
+        "coherence_pct": 80.0,
+        "mean_zcr": 0.08514098284236817,
+        "mean_centroid": 2316.683281154215,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 1.5,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.08907486397946865,
+        "mean_centroid": 2268.2169808838967,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.0,
+        "coherence_pct": 100.0,
+        "mean_zcr": 0.07275382355823637,
+        "mean_centroid": 2056.8284133996303,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 2.5,
+        "coherence_pct": 70.0,
+        "mean_zcr": 0.06694636447516589,
+        "mean_centroid": 1954.7114789634306,
+        "meets_target": true
+      },
+      {
+        "c_text": 2.0,
+        "c_audio": 3.0,
+        "coherence_pct": 90.0,
+        "mean_zcr": 0.08969336069568169,
+        "mean_centroid": 2269.8633458507475,
+        "meets_target": true
+      }
+    ],
+    "best": {
+      "emotion": "surprised",
+      "layer": 29,
+      "c_text": 2.0,
+      "c_audio": 3.0,
+      "coherence_pct": 90.0,
+      "mean_zcr": 0.08969336069568169,
+      "mean_centroid": 2269.8633458507475
+    }
+  }
+}

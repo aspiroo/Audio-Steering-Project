@@ -1,0 +1,332 @@
+{
+  "angry": {
+    "caa_asymmetric": {
+      "condition": "CAA_asymmetric",
+      "emotion": "angry",
+      "mean_target_prob": 1.1394548333091116e-05,
+      "mean_neutral_prob": 0.7786306800158295,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        1.7763797377501334e-11,
+        1.0100178826633055e-07,
+        6.60800927865246e-12,
+        3.7883541789685005e-12,
+        2.7935570523496267e-10,
+        5.2997385126263286e-12,
+        4.7929221355658136e-12,
+        5.293361937219743e-06,
+        1.361736394756008e-06,
+        0.00010718906560214236
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    },
+    "unsteered": {
+      "condition": "unsteered",
+      "emotion": "angry",
+      "mean_target_prob": 2.7331469071405158e-05,
+      "mean_neutral_prob": 0.8064959147159243,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        1.4972994904383086e-05,
+        2.5215864297933877e-05,
+        1.100048848456936e-05,
+        8.725341955027888e-14,
+        0.00022212338808458298,
+        2.97731700404924e-11,
+        1.3116735475549035e-10,
+        1.7443892996737986e-09,
+        3.998714900865785e-11,
+        9.538355348615024e-12
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    }
+  },
+  "happy": {
+    "caa_asymmetric": {
+      "condition": "CAA_asymmetric",
+      "emotion": "happy",
+      "mean_target_prob": 1.2847620813369561e-05,
+      "mean_neutral_prob": 0.8982346602322651,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        3.5185830711270683e-06,
+        6.760658255444696e-09,
+        2.376045586061082e-06,
+        6.660910156774946e-10,
+        0.00012046558549627662,
+        1.6533569652255053e-11,
+        1.7411013603085834e-11,
+        2.0999386833864264e-06,
+        8.594531308858677e-09,
+        7.168117960093187e-14
+      ],
+      "per_clip_top": [
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    },
+    "unsteered": {
+      "condition": "unsteered",
+      "emotion": "happy",
+      "mean_target_prob": 0.0031013013070147104,
+      "mean_neutral_prob": 0.8064959147159243,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        3.2401127100456506e-05,
+        0.0001588724844623357,
+        0.03038865514099598,
+        1.0391425269090995e-13,
+        0.00043237139470875263,
+        4.0197617456882995e-10,
+        1.7054482270850713e-09,
+        7.077125019350206e-07,
+        3.083894473121518e-09,
+        1.895485331193658e-11
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    }
+  },
+  "sad": {
+    "caa_asymmetric": {
+      "condition": "CAA_asymmetric",
+      "emotion": "sad",
+      "mean_target_prob": 0.09747000486368829,
+      "mean_neutral_prob": 0.7884258650738047,
+      "top_correct": 1,
+      "total_clips": 10,
+      "per_clip_target": [
+        0.8116356134414673,
+        0.06093859300017357,
+        0.05236787348985672,
+        1.3002512844195735e-07,
+        2.6933152930119775e-10,
+        8.348551849834962e-10,
+        4.0755407098913565e-05,
+        4.526428369899804e-07,
+        0.04971662908792496,
+        4.382092744226185e-10
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u6050\u60e7/fearful",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    },
+    "unsteered": {
+      "condition": "unsteered",
+      "emotion": "sad",
+      "mean_target_prob": 0.1692421845475849,
+      "mean_neutral_prob": 0.8064959147159243,
+      "top_correct": 2,
+      "total_clips": 10,
+      "per_clip_target": [
+        0.8112122416496277,
+        0.8313982486724854,
+        0.016105134040117264,
+        2.945508149453796e-13,
+        0.0337061807513237,
+        1.322884163323934e-10,
+        2.3673255356015943e-08,
+        1.4616879262518978e-08,
+        1.880919642260892e-09,
+        5.865764124424189e-11
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    }
+  },
+  "disgust": {
+    "caa_asymmetric": {
+      "condition": "CAA_asymmetric",
+      "emotion": "disgust",
+      "mean_target_prob": 0.09508264027525952,
+      "mean_neutral_prob": 0.7049587981536153,
+      "top_correct": 1,
+      "total_clips": 10,
+      "per_clip_target": [
+        3.810585624819396e-09,
+        2.6459886726115656e-08,
+        3.41087513788807e-08,
+        0.0004100141813978553,
+        8.408759799571897e-12,
+        0.00015989843814168125,
+        7.548232594523085e-10,
+        0.9502564072608948,
+        1.7729295365143116e-08,
+        4.097904741234837e-13
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u538c\u6076/disgusted",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    },
+    "unsteered": {
+      "condition": "unsteered",
+      "emotion": "disgust",
+      "mean_target_prob": 0.0003538179317156231,
+      "mean_neutral_prob": 0.8064959147159243,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        2.1075433323858306e-05,
+        0.0001252309011761099,
+        0.0010163587285205722,
+        2.6827519731805003e-15,
+        0.0023755133152008057,
+        3.0433836874232956e-12,
+        8.303066567627582e-11,
+        8.35869540249945e-10,
+        1.5595228233800107e-11,
+        1.3933838891727612e-12
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    }
+  },
+  "surprised": {
+    "caa_asymmetric": {
+      "condition": "CAA_asymmetric",
+      "emotion": "surprised",
+      "mean_target_prob": 1.3206226887139266e-08,
+      "mean_neutral_prob": 0.9985098242759705,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        8.821738478603791e-12,
+        5.1294989089623044e-11,
+        1.3854577041172433e-08,
+        7.404226676221981e-10,
+        7.865891098191025e-12,
+        2.9442767668363956e-10,
+        1.0527143246008563e-07,
+        1.2209263981766139e-11,
+        1.1816131184616552e-08,
+        5.08595856402172e-12
+      ],
+      "per_clip_top": [
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    },
+    "unsteered": {
+      "condition": "unsteered",
+      "emotion": "surprised",
+      "mean_target_prob": 2.03009277871041e-05,
+      "mean_neutral_prob": 0.8064959147159243,
+      "top_correct": 0,
+      "total_clips": 10,
+      "per_clip_target": [
+        5.128683255861688e-07,
+        0.00019119995704386383,
+        9.442259397474118e-06,
+        3.977812748786301e-14,
+        1.8529797216615407e-06,
+        1.56121331140735e-11,
+        1.192189402754451e-10,
+        9.599152583916748e-10,
+        1.1359298918156568e-10,
+        5.003356236266132e-12
+      ],
+      "per_clip_top": [
+        "\u96be\u8fc7/sad",
+        "\u96be\u8fc7/sad",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral",
+        "\u4e2d\u7acb/neutral"
+      ]
+    }
+  }
+}

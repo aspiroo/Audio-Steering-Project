@@ -1,0 +1,98 @@
+{
+  "target_layers": [
+    26,
+    27,
+    28,
+    29
+  ],
+  "activation_files": {
+    "text_angry_layer26.pt": true,
+    "text_neutral_layer26.pt": true,
+    "audio_angry_layer26.pt": true,
+    "audio_neutral_layer26.pt": true,
+    "text_angry_layer27.pt": true,
+    "text_neutral_layer27.pt": true,
+    "audio_angry_layer27.pt": true,
+    "audio_neutral_layer27.pt": true,
+    "text_angry_layer28.pt": true,
+    "text_neutral_layer28.pt": true,
+    "audio_angry_layer28.pt": true,
+    "audio_neutral_layer28.pt": true,
+    "text_angry_layer29.pt": true,
+    "text_neutral_layer29.pt": true,
+    "audio_angry_layer29.pt": true,
+    "audio_neutral_layer29.pt": true
+  },
+  "activation_shapes": {
+    "text_angry_layer26.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer26.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer26.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer26.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer27.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer27.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer27.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer27.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer28.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer28.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer28.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer28.pt": [
+      50,
+      4096
+    ],
+    "text_angry_layer29.pt": [
+      50,
+      4096
+    ],
+    "text_neutral_layer29.pt": [
+      50,
+      4096
+    ],
+    "audio_angry_layer29.pt": [
+      50,
+      4096
+    ],
+    "audio_neutral_layer29.pt": [
+      50,
+      4096
+    ]
+  },
+  "vector_cosine_similarities": {
+    "layer26": -0.016857357695698738,
+    "layer27": -0.00141999963670969,
+    "layer28": -0.003904098877683282,
+    "layer29": -0.011173250153660774
+  }
+}

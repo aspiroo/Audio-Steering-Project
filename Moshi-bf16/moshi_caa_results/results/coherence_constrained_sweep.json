@@ -1,0 +1,404 @@
+{
+  "sweep_results": {
+    "angry": [
+      {
+        "coeff": 0.5,
+        "layer": 27,
+        "coherence_pct": 60.0,
+        "mean_sbert": 0.4194474034011364,
+        "meets_target": true
+      },
+      {
+        "coeff": 0.75,
+        "layer": 27,
+        "coherence_pct": 60.0,
+        "mean_sbert": 0.3753862626850605,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.0,
+        "layer": 27,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.5759999766945839,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.25,
+        "layer": 27,
+        "coherence_pct": 90.0,
+        "mean_sbert": 0.5680725753307343,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.5,
+        "layer": 27,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.6132746279239655,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.75,
+        "layer": 27,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.6405210018157959,
+        "meets_target": true
+      },
+      {
+        "coeff": 2.0,
+        "layer": 27,
+        "coherence_pct": 90.0,
+        "mean_sbert": 0.5026475831866264,
+        "meets_target": true
+      },
+      {
+        "coeff": 2.25,
+        "layer": 27,
+        "coherence_pct": 60.0,
+        "mean_sbert": 0.29296144312247635,
+        "meets_target": true
+      },
+      {
+        "coeff": 2.5,
+        "layer": 27,
+        "coherence_pct": 70.0,
+        "mean_sbert": 0.3689523197710514,
+        "meets_target": true
+      },
+      {
+        "coeff": 3.0,
+        "layer": 27,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.06122276671230793,
+        "meets_target": false
+      }
+    ],
+    "happy": [
+      {
+        "coeff": 0.5,
+        "layer": 26,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.6810180008411407,
+        "meets_target": true
+      },
+      {
+        "coeff": 0.75,
+        "layer": 26,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.5811330705881119,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.0,
+        "layer": 26,
+        "coherence_pct": 80.0,
+        "mean_sbert": 0.5066346414387226,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.25,
+        "layer": 26,
+        "coherence_pct": 100.0,
+        "mean_sbert": 0.5537056446075439,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.5,
+        "layer": 26,
+        "coherence_pct": 50.0,
+        "mean_sbert": 0.281527127046138,
+        "meets_target": true
+      },
+      {
+        "coeff": 1.75,
+        "layer": 26,
+        "coherence_pct": 30.0,
+        "mean_sbert": 0.15835870215669273,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.0,
+        "layer": 26,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.09004234587773681,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.25,
+        "layer": 26,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.04985195016488433,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.5,
+        "layer": 26,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.05954819265753031,
+        "meets_target": false
+      },
+      {
+        "coeff": 3.0,
+        "layer": 26,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.0,
+        "meets_target": false
+      }
+    ],
+    "disgust": [
+      {
+        "coeff": 0.5,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.053739515319466594,
+        "meets_target": false
+      },
+      {
+        "coeff": 0.75,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.05080936904996634,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.0,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.06638049781322479,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.25,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.07006630273535848,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.5,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.06401917692273855,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.75,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.08071555569767952,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.0,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.05294481785967946,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.25,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.03178807944059372,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.5,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.015788339637219907,
+        "meets_target": false
+      },
+      {
+        "coeff": 3.0,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.037091021239757535,
+        "meets_target": false
+      }
+    ],
+    "sad": [
+      {
+        "coeff": 0.5,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.06575485318899155,
+        "meets_target": false
+      },
+      {
+        "coeff": 0.75,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.10699331229552626,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.0,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.057423855736851694,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.25,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.08501027077436447,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.5,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.0727267349138856,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.75,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.08163033043965698,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.0,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.024056521570309998,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.25,
+        "layer": 28,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.07343648672103882,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.5,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.04660513671115041,
+        "meets_target": false
+      },
+      {
+        "coeff": 3.0,
+        "layer": 28,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.0591914527118206,
+        "meets_target": false
+      }
+    ],
+    "surprised": [
+      {
+        "coeff": 0.5,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.05457930136471987,
+        "meets_target": false
+      },
+      {
+        "coeff": 0.75,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.0355455057695508,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.0,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.06647707484662532,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.25,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.044862701836973426,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.5,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.05666636060923338,
+        "meets_target": false
+      },
+      {
+        "coeff": 1.75,
+        "layer": 29,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.08137804944999516,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.0,
+        "layer": 29,
+        "coherence_pct": 10.0,
+        "mean_sbert": 0.072290756739676,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.25,
+        "layer": 29,
+        "coherence_pct": 20.0,
+        "mean_sbert": 0.1166790748015046,
+        "meets_target": false
+      },
+      {
+        "coeff": 2.5,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.0585084829479456,
+        "meets_target": false
+      },
+      {
+        "coeff": 3.0,
+        "layer": 29,
+        "coherence_pct": 0.0,
+        "mean_sbert": 0.08925576321780682,
+        "meets_target": false
+      }
+    ]
+  },
+  "best_configs": {
+    "angry": {
+      "coeff": 2.5,
+      "layer": 27,
+      "coherence_pct": 70.0,
+      "mean_sbert": 0.3689523197710514,
+      "meets_target": true
+    },
+    "happy": {
+      "coeff": 1.5,
+      "layer": 26,
+      "coherence_pct": 50.0,
+      "mean_sbert": 0.281527127046138,
+      "meets_target": true
+    },
+    "disgust": {
+      "coeff": 1.0,
+      "layer": 28,
+      "coherence_pct": 10.0,
+      "mean_sbert": 0.06638049781322479,
+      "meets_target": false,
+      "note": "no coefficient meets coherence target"
+    },
+    "sad": {
+      "coeff": 0.5,
+      "layer": 28,
+      "coherence_pct": 10.0,
+      "mean_sbert": 0.06575485318899155,
+      "meets_target": false,
+      "note": "no coefficient meets coherence target"
+    },
+    "surprised": {
+      "coeff": 2.25,
+      "layer": 29,
+      "coherence_pct": 20.0,
+      "mean_sbert": 0.1166790748015046,
+      "meets_target": false,
+      "note": "no coefficient meets coherence target"
+    }
+  }
+}

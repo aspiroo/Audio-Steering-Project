@@ -1,0 +1,158 @@
+{
+  "angry_layer26": {
+    "emotion": "angry",
+    "layer": 26,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.8639817237854004,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/angry_layer26.pt"
+  },
+  "angry_layer27": {
+    "emotion": "angry",
+    "layer": 27,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.9658026695251465,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/angry_layer27.pt"
+  },
+  "happy_layer26": {
+    "emotion": "happy",
+    "layer": 26,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.5111745595932007,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/happy_layer26.pt"
+  },
+  "happy_layer27": {
+    "emotion": "happy",
+    "layer": 27,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.6215223073959351,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/happy_layer27.pt"
+  },
+  "sad_layer28": {
+    "emotion": "sad",
+    "layer": 28,
+    "top2_layers": [
+      28,
+      29
+    ],
+    "norm": 0.6291109323501587,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/sad_layer28.pt"
+  },
+  "sad_layer29": {
+    "emotion": "sad",
+    "layer": 29,
+    "top2_layers": [
+      28,
+      29
+    ],
+    "norm": 0.7992777228355408,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/sad_layer29.pt"
+  },
+  "fearful_layer26": {
+    "emotion": "fearful",
+    "layer": 26,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.7067247033119202,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/fearful_layer26.pt"
+  },
+  "fearful_layer27": {
+    "emotion": "fearful",
+    "layer": 27,
+    "top2_layers": [
+      26,
+      27
+    ],
+    "norm": 0.8415490388870239,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/fearful_layer27.pt"
+  },
+  "disgust_layer27": {
+    "emotion": "disgust",
+    "layer": 27,
+    "top2_layers": [
+      27,
+      28
+    ],
+    "norm": 0.8493005037307739,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/disgust_layer27.pt"
+  },
+  "disgust_layer28": {
+    "emotion": "disgust",
+    "layer": 28,
+    "top2_layers": [
+      27,
+      28
+    ],
+    "norm": 1.002091884613037,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/disgust_layer28.pt"
+  },
+  "surprised_layer28": {
+    "emotion": "surprised",
+    "layer": 28,
+    "top2_layers": [
+      28,
+      29
+    ],
+    "norm": 0.6192322373390198,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/surprised_layer28.pt"
+  },
+  "surprised_layer29": {
+    "emotion": "surprised",
+    "layer": 29,
+    "top2_layers": [
+      28,
+      29
+    ],
+    "norm": 0.8022832274436951,
+    "shape": [
+      4096
+    ],
+    "path": "/content/results/surprised_layer29.pt"
+  }
+}

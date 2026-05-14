@@ -1,0 +1,43 @@
+{
+  "saved_at": "2026-05-14T13:32:45",
+  "emotions": [
+    "angry",
+    "happy",
+    "sad",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "n_layers": 32,
+  "hidden_dim": 4096,
+  "sample_counts": {
+    "angry": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    },
+    "happy": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    },
+    "sad": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    },
+    "fearful": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    },
+    "disgust": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    },
+    "surprised": {
+      "n_emotional": 10,
+      "n_neutral": 10
+    }
+  },
+  "tts_emotional_voice": "af_heart",
+  "tts_neutral_voice": "af_bella",
+  "extraction_stage": "stage_2_generation",
+  "notes": "Activations are mean over generation frames at each of 32 transformer layers. Each entry in all_activations[e]['emotion' | 'neutral'] is a dict {layer_index: tensor (hidden_dim,)}. Saved after Cell V2."
+}

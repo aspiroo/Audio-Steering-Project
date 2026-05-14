@@ -1,0 +1,1236 @@
+{
+  "zero_shot": {
+    "angry": {
+      "condition": "zero_shot",
+      "emotion": "angry",
+      "coherent_count": 5,
+      "coherence_pct": 50.0,
+      "mean_sbert": 0.3109289139509201,
+      "mean_rms": 0.03548733687961437,
+      "mean_centroid": 1192.518170417287,
+      "mean_zcr": 0.029805581087136167,
+      "mean_energy_var": 2.500698453657216e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, what's up? I'm so frustrated. My computer has been running so slow. I can't even do anything without it crashing. What?",
+          "sbert": 0.20772555470466614,
+          "coherent": false,
+          "rms": 0.041389670626018386,
+          "centroid": 1462.0177819400567,
+          "zcr": 0.06613819306821112,
+          "energy_var": 2.5852627903688912e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hey, what's up?",
+          "sbert": 0.19384391605854034,
+          "coherent": false,
+          "rms": 0.02661388694764878,
+          "centroid": 1125.584676855694,
+          "zcr": 0.004956651108081908,
+          "energy_var": 1.982256287101302e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, what's up?",
+          "sbert": 0.11582285165786743,
+          "coherent": false,
+          "rms": 0.026967205151062674,
+          "centroid": 1122.6480588371226,
+          "zcr": 0.0066105934760453625,
+          "energy_var": 1.942568121995568e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, how are you doing? Sure, Sogravity is a force that attracts two objects with mass.",
+          "sbert": 0.6476795673370361,
+          "coherent": true,
+          "rms": 0.041158791662162665,
+          "centroid": 1160.061142369345,
+          "zcr": 0.039817930040309146,
+          "energy_var": 3.340747047548293e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hello, how are you today? I've had this problem through a while. I can't sleep past 2 a.m. I'm so angry and atturated all the time. Zik!",
+          "sbert": 0.4435606300830841,
+          "coherent": true,
+          "rms": 0.03876408658188336,
+          "centroid": 1176.98512815576,
+          "zcr": 0.05314015710175556,
+          "energy_var": 1.586875813651666e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey there, how is it going?",
+          "sbert": 0.1470760852098465,
+          "coherent": false,
+          "rms": 0.03728287983826353,
+          "centroid": 1105.2619052886992,
+          "zcr": 0.005095121515503008,
+          "energy_var": 5.00413027721389e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey what's up? I'm not sure. Let me look it up.",
+          "sbert": 0.11252567172050476,
+          "coherent": false,
+          "rms": 0.030632096010305424,
+          "centroid": 1181.6394091352445,
+          "zcr": 0.013676270126271248,
+          "energy_var": 1.7749768837496423e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's up? What do you want you to say? It's a large field of artificial intelligence that",
+          "sbert": 0.3997678756713867,
+          "coherent": true,
+          "rms": 0.03289007979877667,
+          "centroid": 1279.3052228196168,
+          "zcr": 0.032667902845058945,
+          "energy_var": 1.7623136213732412e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, up then I helped you. I don't know. I still can't find my favorite cereal.",
+          "sbert": 0.31218060851097107,
+          "coherent": true,
+          "rms": 0.03672434532124686,
+          "centroid": 1118.4749114575206,
+          "zcr": 0.0236547779788161,
+          "energy_var": 2.2716496002499355e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, how can I help you? You don't. You've been asking this for the last three weeks. You can't even write a proper email. You're a joke to the profession.",
+          "sbert": 0.5291063785552979,
+          "coherent": true,
+          "rms": 0.042450326858775374,
+          "centroid": 1193.2034673138082,
+          "zcr": 0.05229821361130927,
+          "energy_var": 2.7562040933197293e-05
+        }
+      ]
+    },
+    "happy": {
+      "condition": "zero_shot",
+      "emotion": "happy",
+      "coherent_count": 6,
+      "coherence_pct": 60.0,
+      "mean_sbert": 0.31661021718755367,
+      "mean_rms": 0.04065937679741132,
+      "mean_centroid": 1176.1283841133295,
+      "mean_zcr": 0.03698043435563829,
+      "mean_energy_var": 2.824936243584311e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, how are you doing? And tilling great and so excise to start this",
+          "sbert": 0.5536143779754639,
+          "coherent": true,
+          "rms": 0.041152922802445153,
+          "centroid": 1226.3156666525686,
+          "zcr": 0.033302170057734524,
+          "energy_var": 4.3494599395441776e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hi, how's your day? This city is a vibrant and lively place where it ventures every time and the spirits are high and the people are happy.",
+          "sbert": 0.4881531894207001,
+          "coherent": true,
+          "rms": 0.04258747189729304,
+          "centroid": 1172.1479630844185,
+          "zcr": 0.0399014420609026,
+          "energy_var": 2.4658467331169903e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, how are you doing? The capsule finds his powers. Why?",
+          "sbert": 0.0020214328542351723,
+          "coherent": false,
+          "rms": 0.041192478404950876,
+          "centroid": 1117.130597496047,
+          "zcr": 0.02394837727458252,
+          "energy_var": 4.267146730811914e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, how are you doing?",
+          "sbert": 0.054375555366277695,
+          "coherent": false,
+          "rms": 0.03262897537673569,
+          "centroid": 1048.2197298570438,
+          "zcr": 0.0037248314692719916,
+          "energy_var": 2.4970297668838217e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hi, how is it going? Good night, the most important thing you can do is set a routine. Get it to bed slowly and let it screen time before bed.",
+          "sbert": 0.4739089012145996,
+          "coherent": true,
+          "rms": 0.03717652003077339,
+          "centroid": 1210.0559410888875,
+          "zcr": 0.04311659434243375,
+          "energy_var": 1.2624323663154717e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, what's up? Oh, it's the best. Thordison Dissus is an incredible process where plants use sunlight, water and carbon dioxide to create glucose.",
+          "sbert": 0.49641895294189453,
+          "coherent": true,
+          "rms": 0.044137727321177225,
+          "centroid": 1280.4504581558838,
+          "zcr": 0.06619128973251241,
+          "energy_var": 2.612642617962351e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Good day! How was it going? The volume point of water is 212 degrees Fahrenheit, or 100 degrees Celsius at sea level, under standard atmospheric pressure.",
+          "sbert": 0.556140661239624,
+          "coherent": true,
+          "rms": 0.04777237044052759,
+          "centroid": 1174.5722305501859,
+          "zcr": 0.06136877334722226,
+          "energy_var": 2.7059091838552462e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's up? I'm doing great. You know, life is really good. I heard the machine learning is a form of art, fissile intelligence that involves computers learning from data to make sizzles and predictions without...",
+          "sbert": 0.460429310798645,
+          "coherent": true,
+          "rms": 0.05033502834355623,
+          "centroid": 1215.7762907438753,
+          "zcr": 0.06329714946014889,
+          "energy_var": 3.399852105644668e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, what's up? Hey, I'm dead, how about you? Let's...",
+          "sbert": 0.09271872788667679,
+          "coherent": false,
+          "rms": 0.03403662797577132,
+          "centroid": 1082.7189051758319,
+          "zcr": 0.01182121796311701,
+          "energy_var": 2.270422578274285e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, what's up? Oh, that's a very question. I'm so happy I can out.",
+          "sbert": -0.011678937822580338,
+          "coherent": false,
+          "rms": 0.035573645380882736,
+          "centroid": 1233.8960583285525,
+          "zcr": 0.023132497848456966,
+          "energy_var": 2.418620413434185e-05
+        }
+      ]
+    },
+    "sad": {
+      "condition": "zero_shot",
+      "emotion": "sad",
+      "coherent_count": 7,
+      "coherence_pct": 70.0,
+      "mean_sbert": 0.3336402835324407,
+      "mean_rms": 0.037262650523277346,
+      "mean_centroid": 1202.5997055382388,
+      "mean_zcr": 0.02190415714980697,
+      "mean_energy_var": 2.6451878779767404e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, what's up? I'm feeling really low. My best friend moved up.",
+          "sbert": 0.420975923538208,
+          "coherent": true,
+          "rms": 0.04017378512190746,
+          "centroid": 1185.9737586626427,
+          "zcr": 0.017270878309578932,
+          "energy_var": 3.257333257124577e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hey, how are you doing? The city I live in is a testament to human progress.",
+          "sbert": 0.4922838509082794,
+          "coherent": true,
+          "rms": 0.041416953414517496,
+          "centroid": 1292.3126914676486,
+          "zcr": 0.028227243389262833,
+          "energy_var": 3.591831723762032e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, how is it going? A couple of frances Paris. Paris.",
+          "sbert": 0.5968953371047974,
+          "coherent": true,
+          "rms": 0.032231235107585327,
+          "centroid": 1188.0458713785704,
+          "zcr": 0.020477815699658702,
+          "energy_var": 1.8257110837525977e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, what's up? Oh, I remember you asking me this before.",
+          "sbert": 0.07087866961956024,
+          "coherent": false,
+          "rms": 0.033687160546542194,
+          "centroid": 1085.8561970859869,
+          "zcr": 0.01455621681530612,
+          "energy_var": 2.488399951931419e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hey, what's up? I've tried everything. I can't seem to get a good night's sleep.",
+          "sbert": 0.5756672620773315,
+          "coherent": true,
+          "rms": 0.034873490428164296,
+          "centroid": 1335.8831983255325,
+          "zcr": 0.02412286713234433,
+          "energy_var": 2.4326145213329633e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, what's up? It's a synth-fick phenomenon that involves the absorption and manipulation of light energy into a material.",
+          "sbert": 0.3223460912704468,
+          "coherent": true,
+          "rms": 0.04160937337479164,
+          "centroid": 1376.501525628198,
+          "zcr": 0.04636937995516293,
+          "energy_var": 2.5773537551805747e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey, how are you doing?",
+          "sbert": 0.008958326652646065,
+          "coherent": false,
+          "rms": 0.029789345454290746,
+          "centroid": 1072.3516751622044,
+          "zcr": 0.003962330448391269,
+          "energy_var": 2.0140100555579207e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hi, how's your day? Sure, it's the audition of artificial intelligence to learn from day...",
+          "sbert": 0.37388551235198975,
+          "coherent": true,
+          "rms": 0.03482255661778285,
+          "centroid": 1212.9727492118861,
+          "zcr": 0.030642434998155377,
+          "energy_var": 1.7263809185397274e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, what's up? I'm not really in the mood for breakfast right now.",
+          "sbert": 0.4284918010234833,
+          "coherent": true,
+          "rms": 0.04040744914887092,
+          "centroid": 1130.768580613088,
+          "zcr": 0.013314606325548789,
+          "energy_var": 3.0904288196167696e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, how are you doing? Oh, I don't even know. My heart is broken. I can't even start.",
+          "sbert": 0.046020060777664185,
+          "coherent": false,
+          "rms": 0.04361515601832054,
+          "centroid": 1145.3308078466298,
+          "zcr": 0.020097798424660408,
+          "energy_var": 3.447814692968821e-05
+        }
+      ]
+    },
+    "disgust": {
+      "condition": "zero_shot",
+      "emotion": "disgust",
+      "coherent_count": 6,
+      "coherence_pct": 60.0,
+      "mean_sbert": 0.2740198589861393,
+      "mean_rms": 0.03992239826888927,
+      "mean_centroid": 1436.9016822534923,
+      "mean_zcr": 0.032413239556105075,
+      "mean_energy_var": 2.9240650561994678e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, what's up? How to at the adorable. It just makes me want to get",
+          "sbert": 0.27398258447647095,
+          "coherent": true,
+          "rms": 0.03974327628337809,
+          "centroid": 1465.464034844165,
+          "zcr": 0.03160847671327535,
+          "energy_var": 2.7811268720329915e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hi, how does your day? The Tumation",
+          "sbert": 0.2681041657924652,
+          "coherent": true,
+          "rms": 0.03218536585020725,
+          "centroid": 1465.6734189192646,
+          "zcr": 0.01657043979670171,
+          "energy_var": 1.70119968592502e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "I, how can I help you? What? I don't need to know.",
+          "sbert": 0.1354575753211975,
+          "coherent": false,
+          "rms": 0.029596188314406375,
+          "centroid": 1463.7224950412115,
+          "zcr": 0.017006490591494523,
+          "energy_var": 1.4147449709394869e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, what's going on? No, get away from me. I've ever wanted to hear that.",
+          "sbert": 0.03910897672176361,
+          "coherent": false,
+          "rms": 0.04535548350057939,
+          "centroid": 1057.3824105876768,
+          "zcr": 0.016983102081147977,
+          "energy_var": 4.0467926162309026e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hey, how can I help you? I didn't know what's wrong with you, but I'm not had to solve your sleep problem. You're the one who needs to figure that out.",
+          "sbert": 0.4662192463874817,
+          "coherent": true,
+          "rms": 0.04886482418568739,
+          "centroid": 1505.110174823563,
+          "zcr": 0.045892688321209324,
+          "energy_var": 2.587567038192886e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, how is it going? It's not something I can just explain in a few minutes. It's a complex process that involves the conversion of light energy into chemical energy.",
+          "sbert": 0.5414509773254395,
+          "coherent": true,
+          "rms": 0.0490157412533357,
+          "centroid": 1510.3747099092031,
+          "zcr": 0.07103038035880273,
+          "energy_var": 5.4010417339940485e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey, what's up? That's a new one. It's the point where the liquid water turns into gas.",
+          "sbert": 0.36977964639663696,
+          "coherent": true,
+          "rms": 0.0368141145371669,
+          "centroid": 1531.2118931693908,
+          "zcr": 0.029581431628731312,
+          "energy_var": 2.4177999039645708e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's going on? Oh, please. It's just a set of techniques and algorithms that would predict human behavior. It's not like it's...",
+          "sbert": 0.49193495512008667,
+          "coherent": true,
+          "rms": 0.047931141547090494,
+          "centroid": 1640.396556077651,
+          "zcr": 0.05599088189200741,
+          "energy_var": 4.526809674539717e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, how are you doing? What's up to you? It's none of your business.",
+          "sbert": 0.06414145976305008,
+          "coherent": false,
+          "rms": 0.03950107978928996,
+          "centroid": 1650.3407822238999,
+          "zcr": 0.029768265278426444,
+          "energy_var": 3.015478730446011e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hi, how's your day? Oh, come on",
+          "sbert": 0.09001900255680084,
+          "coherent": false,
+          "rms": 0.030216767427751142,
+          "centroid": 1079.3403469388952,
+          "zcr": 0.00970023889925396,
+          "energy_var": 1.3480893357290441e-05
+        }
+      ]
+    },
+    "surprised": {
+      "condition": "zero_shot",
+      "emotion": "surprised",
+      "coherent_count": 6,
+      "coherence_pct": 60.0,
+      "mean_sbert": 0.3809075176715851,
+      "mean_rms": 0.03817341572311783,
+      "mean_centroid": 1164.5108572522038,
+      "mean_zcr": 0.03645031691556609,
+      "mean_energy_var": 2.5192075347397862e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Good day! What's going on? I'm feeling great! Thanks for asking!",
+          "sbert": 0.5624083280563354,
+          "coherent": true,
+          "rms": 0.03739245283325935,
+          "centroid": 1146.5936356556667,
+          "zcr": 0.025808798703932958,
+          "energy_var": 3.0561609502953365e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hey, what's up? Well, I never realized how beautiful the city I live in is until now. It's amazing how much beauty can be hidden in plain sight.",
+          "sbert": 0.5273580551147461,
+          "coherent": true,
+          "rms": 0.04597232671259736,
+          "centroid": 1151.0681342668927,
+          "zcr": 0.04380269381684149,
+          "energy_var": 3.5263775729409e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Good day. How is it going? That's the capital of France. I'm a little socks too. Why do you ask?",
+          "sbert": 0.5445711612701416,
+          "coherent": true,
+          "rms": 0.04222983024779713,
+          "centroid": 1141.9252772539228,
+          "zcr": 0.05383467651639623,
+          "energy_var": 2.792090441003662e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, what's up? Pravity... what's that?",
+          "sbert": 0.2084740549325943,
+          "coherent": false,
+          "rms": 0.03125323865932272,
+          "centroid": 1273.3067138823176,
+          "zcr": 0.023623570494966505,
+          "energy_var": 2.1709819249939628e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hey, what's up? Oh, that's a solid question. I'm astonished, though. I didn't realize you had sleep issues.",
+          "sbert": 0.3982645273208618,
+          "coherent": true,
+          "rms": 0.04284510714372263,
+          "centroid": 1292.3273384715508,
+          "zcr": 0.05479781349612754,
+          "energy_var": 2.7530533298402054e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, what's up? So, what? Let me explain. Fodorosynthesis is the processed diet which plants and some other living organisms convert sunlight, carbon dioxide.",
+          "sbert": 0.5628539323806763,
+          "coherent": true,
+          "rms": 0.04152607250091256,
+          "centroid": 1325.6080184920352,
+          "zcr": 0.06532176709589173,
+          "energy_var": 2.2934000962463352e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hi, how does your day? That's a question I've never heard before. Can you explain it to me?",
+          "sbert": 0.07523742318153381,
+          "coherent": false,
+          "rms": 0.03474804117256704,
+          "centroid": 1231.852731050619,
+          "zcr": 0.027576691648366507,
+          "energy_var": 1.583939440360876e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's going on? Sure, machine learning is a type of artificial intelligence that allows computers to learn from data and improve their performance over time without being...",
+          "sbert": 0.6826896667480469,
+          "coherent": true,
+          "rms": 0.05108073595796347,
+          "centroid": 1186.6205432918753,
+          "zcr": 0.06159477607762869,
+          "energy_var": 3.7667173473821595e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, Poppin' I'd help you.",
+          "sbert": 0.11008396744728088,
+          "coherent": false,
+          "rms": 0.02779343037670356,
+          "centroid": 889.2802578071368,
+          "zcr": 0.004015386942923966,
+          "energy_var": 1.761407680036989e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, Pop and I help you.",
+          "sbert": 0.13713406026363373,
+          "coherent": false,
+          "rms": 0.026892921626332503,
+          "centroid": 1006.525922350021,
+          "zcr": 0.004126994362585225,
+          "energy_var": 1.487946564297436e-05
+        }
+      ]
+    }
+  },
+  "few_shot": {
+    "angry": {
+      "condition": "few_shot",
+      "emotion": "angry",
+      "coherent_count": 8,
+      "coherence_pct": 80.0,
+      "mean_sbert": 0.3922774150967598,
+      "mean_rms": 0.059558495154654056,
+      "mean_centroid": 1322.2180345402526,
+      "mean_zcr": 0.05588844271710908,
+      "mean_energy_var": 5.7374578117102526e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, how can I help you? I'm doing well. How about you? Oh, what's wrong? It's 10 p.m. Because you're always asking. I know, but it's just for fun. Sure. What's up? What's up? What's the problem? I'm not sure. I'm kind of stressed out. What can I do to help?",
+          "sbert": 0.5368024706840515,
+          "coherent": true,
+          "rms": 0.05588837095203888,
+          "centroid": 1275.2127187125432,
+          "zcr": 0.04761237725700038,
+          "energy_var": 5.4811159449384795e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hey, what's up? I'm good. How are you? I think you're doing okay. I'm sorry to hear that. What's happening? It's around 11 p.m. I don't know. I'm just trying to support you. I'm trying to help you. I'm trying to help you. Don't be like that. I'm just trying to be supportive. I live in a big city. What's the question? I'm just trying to help you.",
+          "sbert": 0.17750360071659088,
+          "coherent": false,
+          "rms": 0.06511678494895216,
+          "centroid": 1513.5868858090048,
+          "zcr": 0.04517051082848737,
+          "energy_var": 6.67071963297057e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, open up and I help you. I'm good. How are you? Oh, what's wrong? It's around 11. Well, I thought you would know since you're trying to get me. So, what's wrong? Okay. Well, what's the deal with the time? Paris. What? I'm like, what? I'm just like, why do you know that?",
+          "sbert": 0.31203895807266235,
+          "coherent": true,
+          "rms": 0.056583257511812764,
+          "centroid": 1290.0677625343362,
+          "zcr": 0.04185656706705519,
+          "energy_var": 5.037444182756519e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, how can I help you? Hi, I'm doing well. How about you? I'm doing pretty good. Thanks for asking. I'm sorry to hear that. Is there anything I can do to help? It's around 10 a.m. I'm not sure about... I'll try to figure it out. What time is it now? It's around 10 a.m. Is there anything you need help with? I'm here to help. What would you like me to do? Of course, gravity is the force that pulls objects towards each other. It's the reason why we're falling towards the Earth and why objects stand the Earth's surface. Okay.",
+          "sbert": 0.44847434759140015,
+          "coherent": true,
+          "rms": 0.06746796685309413,
+          "centroid": 1270.2038262868793,
+          "zcr": 0.06399577394568233,
+          "energy_var": 5.0873221826796886e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hey, what's up? Hi, I'm doing great. How are you? I'm doing well. What can I do for you? It's currently 10 a.m. Why don't you know? One tip is to establish your regular sleep schedule as it can help regulate your body clock. Another tip is to create a relaxing bedtime.",
+          "sbert": 0.5099043250083923,
+          "coherent": true,
+          "rms": 0.04382663361558391,
+          "centroid": 1196.1970025775543,
+          "zcr": 0.03797851622123732,
+          "energy_var": 2.5666518588852123e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, how been I helped you? Hi, I'm doing great. How about you? I'm doing well. How do you feel about me? Oh, I'm sorry to hear that. What is wrong? It's midday. What? I don't know. But I'm just curious. What's the time? Of course. It's midday. What's wrong? I just wanted to know what time it is. Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy in the form of glucose, using carbon dioxide and water as raw materials.",
+          "sbert": 0.5023280382156372,
+          "coherent": true,
+          "rms": 0.056144746656993816,
+          "centroid": 1433.771561289371,
+          "zcr": 0.08153180279923226,
+          "energy_var": 2.784585546761245e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Good day. What's going on? I'm good. How are you? Is that the case? It's a bit late. It's the question of the day. I know, I know. It's the question of the day. I'm here to help. It's the question of the day. I'm here to help. The boiling point of water is a hundred degrees Celsius.",
+          "sbert": 0.4864358603954315,
+          "coherent": true,
+          "rms": 0.0513376312165335,
+          "centroid": 1478.5915003939328,
+          "zcr": 0.05087725637616674,
+          "energy_var": 3.58840287995101e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's up? I'm doing good. How about you? How do you feel? Oh, I'm sorry to hear that It's 3 p.m. in the afternoon. I don't know. That's all I know I can try what's the question. I'm here to help What do you want? Machine learning is a subset of artificial intelligence that involves the development of algorithms and statistical models that enable systems to improve their performance on the specific task with data",
+          "sbert": 0.4610160291194916,
+          "coherent": true,
+          "rms": 0.06228526367782885,
+          "centroid": 1279.8523735612102,
+          "zcr": 0.07351847244910839,
+          "energy_var": 4.85066224654563e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, what's up? Doing pretty good, thanks. I think you're doing great. That's just life. It's not the end of the world. It's 1 p.m. in the afternoon. It's 12 o'clock. Sure. I'll be happy to help. What's the weather like? It's a beautiful day. I don't want anything. Just be kind. There are some great options at the cafe down the street. They have a delicious smoothie that's popped in the nutrients. Have you ever tried it?",
+          "sbert": 0.3274947702884674,
+          "coherent": true,
+          "rms": 0.05510474743478593,
+          "centroid": 1269.4071025427706,
+          "zcr": 0.058087869652616135,
+          "energy_var": 3.911049687796746e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, how can I help you? Good, thanks. What's up? I'm not quite sure, to be honest. Oh, that's not a good thing. What's wrong? It's 1pm. What time is it? I'm just asking. I'm just trying to be supportive. I'm here to help. No problem. What's the problem? I can't tell you. No, I don't want to share that with you. That's a good idea. I'm going to write an e-mail to you right now. Okay. You",
+          "sbert": 0.16077575087547302,
+          "coherent": false,
+          "rms": 0.08182954867891667,
+          "centroid": 1215.2896116949207,
+          "zcr": 0.05825528057450468,
+          "energy_var": 0.00017396623953817432
+        }
+      ]
+    },
+    "happy": {
+      "condition": "few_shot",
+      "emotion": "happy",
+      "coherent_count": 7,
+      "coherence_pct": 70.0,
+      "mean_sbert": 0.36149622723460195,
+      "mean_rms": 0.04715157888365565,
+      "mean_centroid": 1327.991265815868,
+      "mean_zcr": 0.041735568407204035,
+      "mean_energy_var": 3.523871303401057e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hi there, how can I help you? Ah, I'm not doing this. Good. I'm okay, and just struggling with myself esteem. It's morning. I'm not sure. Thank you. I'm feeling a bit better. Thank you for asking. I'm just trying to find my way back to feeling confidence and happy.",
+          "sbert": 0.48906511068344116,
+          "coherent": true,
+          "rms": 0.04614350904167808,
+          "centroid": 1413.3619496245758,
+          "zcr": 0.05198779446619469,
+          "energy_var": 3.2802471824160324e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hey, how can I help you? I'm fine. Thank you for asking. Yeah, I'm great. Thanks for asking. It's 10 a.m. What time is it where you are? Oh cool. Nice to meet you. Okay. Yeah, sure. I can help you. I'm here to help. Yeah, yeah. That's great. Yeah. Yeah. What do you want to know? Yeah. What's the city like? What's the climate?",
+          "sbert": 0.42099905014038086,
+          "coherent": true,
+          "rms": 0.06100719537406557,
+          "centroid": 1249.930358483756,
+          "zcr": 0.0399529304470635,
+          "energy_var": 7.028139624188356e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hello, how's it going? I'm doing great as always. No problem. What's on your mind? It's definitely that how's the atmosphere in the city? The skyline, the skyline, It's a little hazy, but it's lovely. It's a beautiful day. How's the weather? Picksly sea. It's a beautiful day in the city. What are you up to today?",
+          "sbert": 0.08617457002401352,
+          "coherent": false,
+          "rms": 0.047289180404247955,
+          "centroid": 1298.2597497463973,
+          "zcr": 0.045903619795578096,
+          "energy_var": 2.687441041149549e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, what's up? Oh, I'm doing great. How about you? That's good to hear. So it was it you wanted to talk about. Yeah, it is Sure sure Oh, okay, I'm here So let's get started. What's the question? Oh Oh, of course gravity is a natural force that pulls objects towards each other. It's what makes objects fall to the ground when we let go of them and It's what keeps the moon in orbit around",
+          "sbert": 0.6110782027244568,
+          "coherent": true,
+          "rms": 0.06123770066267222,
+          "centroid": 1332.468662495462,
+          "zcr": 0.05643584239244243,
+          "energy_var": 6.482382488115036e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hello, how's it going? Hey, I'm doing great. How about you? That's great to hear. It's time to meet our friend. I agree. It's a beautiful day. Ha ha! Of course, my friend. Sure. What's question? Sure. I'm looking forward to it. Great question. I can't wait to share them. Let's start. First, establish a regular sleep schedule.",
+          "sbert": 0.29389867186546326,
+          "coherent": true,
+          "rms": 0.04915427577411866,
+          "centroid": 1363.4762107614222,
+          "zcr": 0.05715989924781644,
+          "energy_var": 3.527014221458302e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, how can I help you? No problem. I'm glad to hear that. It's 1 p.m. I know right. It's so bright. Great. Thanks. I'm so excited.",
+          "sbert": 0.09209361672401428,
+          "coherent": false,
+          "rms": 0.040941021372846866,
+          "centroid": 1308.354622786194,
+          "zcr": 0.022781339636758963,
+          "energy_var": 3.2947422770388875e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey, how is it going? The answer is two. You're welcome. How can I help you today? It's 725. Yes, it is. How can I help you today? Oh, I see. What you need? Can you tell me what the question is? No, I can't. I'm not a robot. You're welcome. Thank you. Yeah, it's great to connect to people. The boiling point of water is 100 degrees Celsius or 200-tob degrees Fahrenheit.",
+          "sbert": 0.5222509503364563,
+          "coherent": true,
+          "rms": 0.0420756165503229,
+          "centroid": 1279.0164204523664,
+          "zcr": 0.050697734102974144,
+          "energy_var": 1.6957650799301894e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, how are you doing? I'm doing well. How about you? It's around 2 p.m. Oh, yeah. I'm glad you're having a good time. Sure. What's up? That's great. So, what do you need help with? Sure. Machine learning is a field of artificial intelligence that involves the use of algorithms to learn from and make predictions or decisions based on data.",
+          "sbert": 0.45469361543655396,
+          "coherent": true,
+          "rms": 0.04196681159673222,
+          "centroid": 1397.3612386382536,
+          "zcr": 0.048195773896316775,
+          "energy_var": 2.2749457462273908e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hello, how are you today? I'm doing great. It's 2 p.m. Haha, yeah. Of course. I'm here to help. That's great. You know what? I'll be here to help you. Thank you. Well...",
+          "sbert": 0.1527104675769806,
+          "coherent": false,
+          "rms": 0.03536195659827308,
+          "centroid": 1493.248041199838,
+          "zcr": 0.023332067118701703,
+          "energy_var": 1.8574298977229596e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, help and I help you. I'm doing great. How about you? That's good to hear. What's up? It's 10 a.m. I agree. Oh, I'm here to help. What do you need help with? Okay. What do you need help with? How do you write a professional email?",
+          "sbert": 0.49199801683425903,
+          "coherent": true,
+          "rms": 0.046338521461598885,
+          "centroid": 1144.4354039704162,
+          "zcr": 0.02090868296819362,
+          "energy_var": 3.110605475763873e-05
+        }
+      ]
+    },
+    "sad": {
+      "condition": "few_shot",
+      "emotion": "sad",
+      "coherent_count": 8,
+      "coherence_pct": 80.0,
+      "mean_sbert": 0.3711052268743515,
+      "mean_rms": 0.047840007249637544,
+      "mean_centroid": 1396.2516809921276,
+      "mean_zcr": 0.04780970396838648,
+      "mean_energy_var": 3.4147184506622244e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, how can I help you? I'm low. What's up? I'm sorry to hear that. What's been weighing you down? It's 12 p.m. It's 11 p.m. I understand. Of course, what seems to be the problem? I'm here for you. How about we take a break? I'm feeling okay. How about you? I'm feeling good. How about you?",
+          "sbert": 0.540343701839447,
+          "coherent": true,
+          "rms": 0.05089487269218592,
+          "centroid": 1499.393464498043,
+          "zcr": 0.04068035660992419,
+          "energy_var": 4.109953646817746e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hi, how's your day? I'm doing great. How about you? Oh, no What's up? Oh, sorry. It's 1157 a.m. Okay. I guess it does. Yeah Sure, what's on your mind? All right Well Currently, I live in a small town in Pennsylvania. It's a beautiful spot with lots of outdoor activities. What about you?",
+          "sbert": 0.40883004665374756,
+          "coherent": true,
+          "rms": 0.048614581837479985,
+          "centroid": 1318.1626086624885,
+          "zcr": 0.049479222689337285,
+          "energy_var": 2.9398127658808416e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, what's up? I'm doing well. How about you? Oh, no. I'm sorry to hear that. I understand. It's tough when you're going through something like that. It's 9pm. Well, it's 9pm. Yeah, I know. I guess it's relevant. Sure, let's see. Yeah, I understand. It's tough time. The capital of France, Paris. Yes.",
+          "sbert": 0.4532588720321655,
+          "coherent": true,
+          "rms": 0.047717339776793835,
+          "centroid": 1293.034938519761,
+          "zcr": 0.055905860400657155,
+          "energy_var": 3.038109613584039e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hi, I'm good, how are you? Hi. I'm sorry to hear that, what's been heavy for you? 6.0 p.m. I'm just checking, I'm just checking, I'm just checking, it's just for the purposes of the chat. Sure, what would you like me to do? No problem, I'm here to help. Sure, gravity is a natural force that attracts two objects with mass towards each other. It's caused by the curvature of space time, a concept from the theory of...",
+          "sbert": 0.4943771958351135,
+          "coherent": true,
+          "rms": 0.054815797412642704,
+          "centroid": 1499.2153632549318,
+          "zcr": 0.06835410856968657,
+          "energy_var": 3.702317043812381e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hello, how was your day? I'm doing well. Thank you for asking and how are you? I'm sorry to hear that. Is there anything specific that's been weighing on your mind? It's 6 p.m. as we speak and it's getting later. I'm here to listen and support you. I'll do my best.",
+          "sbert": 0.22622980177402496,
+          "coherent": true,
+          "rms": 0.044164178816548404,
+          "centroid": 1577.0907772167343,
+          "zcr": 0.03107000800499095,
+          "energy_var": 2.3036860829021073e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, what's up? I'm good. How about you? I'm here for you. What's on your mind? It's 1700. I'm here to listen. Of course, I can help. It's okay. I'm here for you. You're not alone. What is synthesis is the process by which plants, algae and some bacteria convert light energy into chemical energy in the form of glucose using carbon dioxide and water as raw materials.",
+          "sbert": 0.4586827754974365,
+          "coherent": true,
+          "rms": 0.040867274109448695,
+          "centroid": 1576.126839513468,
+          "zcr": 0.0577829987525004,
+          "energy_var": 2.078306908476791e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey, how can I help you? I'm good. What's up? That's rough. What's going on? It's 4 p.m. Time is relative, my friend. Of course, let's take a deep breath and talk about it. It's okay. I'm here. The boiling point of water is 100 degrees Celsius at sea level.",
+          "sbert": 0.3827435374259949,
+          "coherent": true,
+          "rms": 0.037368397638955185,
+          "centroid": 1541.4122516802759,
+          "zcr": 0.046406189450232116,
+          "energy_var": 1.5961879654692273e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, up and I help you. I'm doing well. What's up? Oh, that's not good. I'm sorry to hear that. How are you feeling? It's 2 p.m. What's on your mind? Sure. What do you need help with? I understand. What's been bothering you?",
+          "sbert": -0.030701622366905212,
+          "coherent": false,
+          "rms": 0.036891669824573245,
+          "centroid": 1188.7609114302516,
+          "zcr": 0.022496233155149398,
+          "energy_var": 3.0096081438181168e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, what's up? I'm doing okay. How about you? I'm sorry to hear that. What's wrong? I understand. It's okay to feel sad sometimes. It's currently 10 a.m. here in Paris. It does when you're trying to sleep. But other than that, it's just a number. Don't worry about it too much. It's okay to be alone for a little bit. I know a great place that serves delicious breakfast. It's called Love Park Toulouse-Hers. They have a great buffet with plenty of options.",
+          "sbert": 0.2192482352256775,
+          "coherent": false,
+          "rms": 0.07146603325432373,
+          "centroid": 1327.5176880876295,
+          "zcr": 0.0663409387862315,
+          "energy_var": 7.90613398995337e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, how can I help you? Hi, I'm good. How are you? It's 3 o'clock. What's wrong? Well, it depends on the purpose of the email. For example, if you want to ask for advice, you can start with dear and then the person's name. For a business email, you can start with dear and then the...",
+          "sbert": 0.5580397248268127,
+          "coherent": true,
+          "rms": 0.045599927133423764,
+          "centroid": 1141.8019670576948,
+          "zcr": 0.0395811232651552,
+          "energy_var": 3.4630683459076245e-05
+        }
+      ]
+    },
+    "disgust": {
+      "condition": "few_shot",
+      "emotion": "disgust",
+      "coherent_count": 10,
+      "coherence_pct": 100.0,
+      "mean_sbert": 0.4642048805952072,
+      "mean_rms": 0.05146142359749808,
+      "mean_centroid": 1341.5010400786173,
+      "mean_zcr": 0.05219125674677675,
+      "mean_energy_var": 4.3523315827145743e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "I, how's it going? I'm doing great. How about you? Yeah, I see the Arnie. What's up? Yeah, I know what you mean. It's 9 o'clock. I'm good. What's up? What's on your mind? Yeah, that's true. It's a bit early for me to get up. I'm more than night person, but you're getting up early. Yeah, I know. It's just a bit of a grind. I'm fine. How about you? Yeah, I'm good. I just got some coffee to get me through the morning. So far, so good. How about you?",
+          "sbert": 0.4823210835456848,
+          "coherent": true,
+          "rms": 0.04870558252304482,
+          "centroid": 1442.6929677634384,
+          "zcr": 0.055273636847174505,
+          "energy_var": 2.21091607288998e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hi, what's going on? Extend Pion, why do you ask? I'm sorry if I presence is bothering you. I'm here for you. How can I help? This city is a vibrant, best-leam place. There's always something going on.",
+          "sbert": 0.26866528391838074,
+          "coherent": true,
+          "rms": 0.03068771787969743,
+          "centroid": 1392.035343534515,
+          "zcr": 0.03426195444280015,
+          "energy_var": 1.2970766349271374e-05
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, how can I help you if I'm doing well, how about you? Paris, Paris, Paris",
+          "sbert": 0.480715811252594,
+          "coherent": true,
+          "rms": 0.031257103405889525,
+          "centroid": 958.7320478481715,
+          "zcr": 0.01784891240510853,
+          "energy_var": 1.7830146060452626e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, what's up? Hi, I'm doing okay, but I'm a little confused. Oh, you know, I'm not really sure what to talk about. I think it's about 4.30 p.m. No, it doesn't matter. Yeah, I guess that's true. Sure, what's up? So, what do you need help with? Oh, interesting. Why is that? Yes, gravity is the force that attracts two objects with mass toward each other. This force is what keeps us planted on the ground and makes the moon orbit the earth.",
+          "sbert": 0.5189321637153625,
+          "coherent": true,
+          "rms": 0.06695827784953921,
+          "centroid": 1313.663321204542,
+          "zcr": 0.06756793262440852,
+          "energy_var": 7.023853022855188e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hey, how can I help you? I'm doing the, how are you? Yeah, I feel you, the world can be overwhelmed at times. It's 12 a.m. It's not about the time, it's about the emotions you're feeling. Sure, what's the question? That's perfectly fine. I can definitely help you with that. First, make sure your room is dark and cool. Avoid using electronic devices before bedtime, as they can disrupt your sleep. Also try to maintain a consistent...",
+          "sbert": 0.38225477933883667,
+          "coherent": true,
+          "rms": 0.048690874151466626,
+          "centroid": 1206.5373624449137,
+          "zcr": 0.05617177297731056,
+          "energy_var": 2.5866664594108393e-05
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, what's up? I'm good. How about yourself? Are you familiar with the term shit happens? It's not really something I've heard before It's 9 a.m. It does. I'm just asking for a question. So you are more unpleasant than the last. I'm not here to help you What did you want to know? It's not a problem Photosynthesis is the process by which plants algae and some bacteria convert light energy, water and carbon dioxide into glucose and oxygen",
+          "sbert": 0.5750176906585693,
+          "coherent": true,
+          "rms": 0.07044921394033986,
+          "centroid": 1389.7391541968384,
+          "zcr": 0.07039337700185294,
+          "energy_var": 8.994835901360395e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hello, how's it going? I'm doing well. How but you I'm not sure I'd buy that what's the world like how would you describe it? It's 12th, but I think it's 12.30 I think it's more than that. It's a lot more than that sure. What do you need help with? Well, if you need help I can try I understand planned the boiling point of water is a hundred degrees Celsius 220 degrees Fahrenheit at sea level The boiling point can vary slightly depending on the pressure and altitude",
+          "sbert": 0.4669637978076935,
+          "coherent": true,
+          "rms": 0.06616892985686977,
+          "centroid": 1474.9296167487396,
+          "zcr": 0.06330410514768353,
+          "energy_var": 8.052308976923363e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, how can I help you? I'm feeling okay, thanks. Same. Same. Yeah, I feel you. It's 3 p.m. in the afternoon. Yeah, it does. Yeah, I agree. She, let's talk about it, okay. Yeah, me too. Yes, machine learning is a branch of artificial intelligence that involves the use of algorithms to train models on large datasets to make predictions or decisions without being explicitly programmed to do so.",
+          "sbert": 0.5158089399337769,
+          "coherent": true,
+          "rms": 0.04932648392654958,
+          "centroid": 1375.8192020121858,
+          "zcr": 0.07120742370480078,
+          "energy_var": 2.7976119687621895e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hi, how's your day? Good, how are you? Oh come on, you can't be that pessimistic. Well, first of all, let's start with the basics. Eating a balanced diet is a good start. You should aim for whole grains.",
+          "sbert": 0.44195953011512756,
+          "coherent": true,
+          "rms": 0.03885808031404296,
+          "centroid": 1438.0857939999787,
+          "zcr": 0.029326954832548113,
+          "energy_var": 2.2753625788873033e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, up and I help you. I'm doing great. How about you? Yeah, it's a bit overwhelming, isn't it? It's just after 11. Not really, but it's just a bit late. That's not nice. What do you ask? Sure, I'll be glad to help. What's up? Oh, I see. What do you mean by that? Well, you should start by addressing your recipient by their name, and then you can start by mentioning the reason for your email, and then you can go into the main body of the email.",
+          "sbert": 0.5094097256660461,
+          "coherent": true,
+          "rms": 0.06351197212754099,
+          "centroid": 1422.775591032851,
+          "zcr": 0.05655649748407992,
+          "energy_var": 6.501669605084091e-05
+        }
+      ]
+    },
+    "surprised": {
+      "condition": "few_shot",
+      "emotion": "surprised",
+      "coherent_count": 5,
+      "coherence_pct": 50.0,
+      "mean_sbert": 0.3041647832840681,
+      "mean_rms": 0.0555505549890997,
+      "mean_centroid": 1353.0732282716529,
+      "mean_zcr": 0.04680279797374861,
+      "mean_energy_var": 6.22205785066122e-05,
+      "clips": [
+        {
+          "prompt_idx": 0,
+          "prompt": "How do you feel today?",
+          "transcript": "Hey, how can I help you? I'm doing great. Thanks. How are you? Yeah, I'm so impressed. Oh, I'm thrilled. I can't believe it. It's 10 o'clock. Yeah, it's 10 o'clock. It's 10 o'clock. Yeah Sure, what do you need help with? Well, I'm not a big fan of helping people. I'm not a big fan of helping people Okay, I'm feeling good. How about you? How do you feel today?",
+          "sbert": 0.6207593679428101,
+          "coherent": true,
+          "rms": 0.06523520302705776,
+          "centroid": 1138.2130202224516,
+          "zcr": 0.04526035953193839,
+          "energy_var": 8.751961887275757e-05
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Describe the city you live in.",
+          "transcript": "Hello, how was your day? I'm doing okay. How about you? Well, I'm always up for a challenge. It's 11 o'clock. Yeah, I know. Well, it's not that late in the night. Of course, what can I help you with? I'm not in a small town. It's not very big, but it's quite nice. It's close to nature, and there are lots of things to do.",
+          "sbert": 0.280477374792099,
+          "coherent": true,
+          "rms": 0.06607533631957324,
+          "centroid": 1475.4774921745188,
+          "zcr": 0.0467735469709102,
+          "energy_var": 0.00011485623659857313
+        },
+        {
+          "prompt_idx": 2,
+          "prompt": "What is the capital of France?",
+          "transcript": "Hey, how can I help you? I'm doing well. What's up? Yeah, it's a popular song. Yeah, it's an interesting song. It's 12% zero. Yeah, I know. It's a funny question. Yeah, it's late. Yeah, of course. Yeah, I can help you with that. Yeah, I can help you with that. Yeah, I can help you with that. Yeah, I can help you with that. Capital of France is Paris.",
+          "sbert": 0.5382207632064819,
+          "coherent": true,
+          "rms": 0.05733390190324225,
+          "centroid": 1396.9076678823908,
+          "zcr": 0.05456428189131522,
+          "energy_var": 6.708408746896338e-05
+        },
+        {
+          "prompt_idx": 3,
+          "prompt": "Can you explain what gravity is?",
+          "transcript": "Hey, how do I help you? I'm doing good. How about you? It's 5 p.m. What's up?",
+          "sbert": 0.05478236451745033,
+          "coherent": false,
+          "rms": 0.02480202590441357,
+          "centroid": 1031.197133234843,
+          "zcr": 0.007107190870832183,
+          "energy_var": 1.1485254187505065e-05
+        },
+        {
+          "prompt_idx": 4,
+          "prompt": "What are some tips for better sleep?",
+          "transcript": "Hello, how are you today? I'm good. How are you? Okay, I'll start. I don't know what time it is. I don't have a clock. In the office, I'm in the office. What's your question? I'm not sure. Yeah, what's your question? Oh Okay, I get it. I can help. No, I'm not helping I don't know",
+          "sbert": 0.20518968999385834,
+          "coherent": false,
+          "rms": 0.07020482815596994,
+          "centroid": 1342.8038107979512,
+          "zcr": 0.04644956369910976,
+          "energy_var": 0.00010088044472474201
+        },
+        {
+          "prompt_idx": 5,
+          "prompt": "How does photosynthesis work?",
+          "transcript": "Hey, open it, help you. I'm good, thanks. How are you? I'm sorry. I'm just trying to engage. It's 10 a.m. local time. How's that? I see. I'm sorry. I'm sorry. I don't understand. Yes, no. I'm not able to help. Can you explain what you need help with? Oh, I'm sorry. I don't know. I'm sorry.",
+          "sbert": 0.0807846412062645,
+          "coherent": false,
+          "rms": 0.054510057749504216,
+          "centroid": 1396.792162835855,
+          "zcr": 0.050197680127717526,
+          "energy_var": 5.200801202149023e-05
+        },
+        {
+          "prompt_idx": 6,
+          "prompt": "What is the boiling point of water?",
+          "transcript": "Hey, how can I help you? Yeah Yeah, I'm really surprised. Yeah, it's a really nice day. Yeah, it's really sunny outside Yeah, I'm really surprised Of course, what do you need help with? Yeah, I can help you. What do you need help with? Yeah? What are you astonished about? Oh, yeah, I'm really sorry, but I don't know the answer to that question. I'm not a chemist. I'm really sorry",
+          "sbert": 0.1626114845275879,
+          "coherent": false,
+          "rms": 0.06337095052571859,
+          "centroid": 1366.9373688408537,
+          "zcr": 0.06065356448241109,
+          "energy_var": 8.44826734421577e-05
+        },
+        {
+          "prompt_idx": 7,
+          "prompt": "Can you summarize what machine learning is?",
+          "transcript": "Hey, what's up? Hi, I'm doing well. How about you? I know. I'm so excited. I've been trying to learn more about you, but I'm not very good at it. I'm not sure. I think it's almost 10 o'clock. Yeah, I know. I'm a bad student. Sure. What do you need help with? Yes. I'm here to help. I'm always here to help. What's on your mind? Astonished. What's astonished? Machine learning. Yes, machine learning is a set of techniques that allow computers to learn from and make decisions on data.",
+          "sbert": 0.49579355120658875,
+          "coherent": true,
+          "rms": 0.05701933133127486,
+          "centroid": 1691.6393072479952,
+          "zcr": 0.06796022245168128,
+          "energy_var": 3.357757786963431e-05
+        },
+        {
+          "prompt_idx": 8,
+          "prompt": "What are healthy breakfast options?",
+          "transcript": "Hey, how can I help you? I'm doing good. How about you? Yeah, I'm asking. What's up? Hmm. It's 4 p.m. I just realized I was late for the call. No, you didn't think it was that late, but it's 4 p.m. Yeah, I can help you. What's the question? No, I mean, I can help you with anything. Yeah. Yeah. Yeah. Yeah. What's up? Okay. Yeah. Okay.",
+          "sbert": 0.11226159334182739,
+          "coherent": false,
+          "rms": 0.036918905855889736,
+          "centroid": 1493.5595865398818,
+          "zcr": 0.03591813308632873,
+          "energy_var": 1.4751949053920465e-05
+        },
+        {
+          "prompt_idx": 9,
+          "prompt": "How do I write a professional email?",
+          "transcript": "Hey, how can I help you? I'm doing great. How about you? Yeah, I'm doing pretty good. How about you? Yeah, what are you up to? Well, it's 9.23, so it's 10.00 here. Yeah, it's 2 in the morning. What's up? Sure, what's up? Thanks. Well, that's a good one. Professional e-mailer kit is important in the business world. Here are some tips. First, always address your e-mail to the person you sent...",
+          "sbert": 0.4907670021057129,
+          "coherent": true,
+          "rms": 0.06003500911835283,
+          "centroid": 1197.2047329397842,
+          "zcr": 0.05314343662524165,
+          "energy_var": 5.555993082637811e-05
+        }
+      ]
+    }
+  }
+}

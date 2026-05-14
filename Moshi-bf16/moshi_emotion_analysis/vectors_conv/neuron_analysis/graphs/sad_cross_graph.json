@@ -1,0 +1,110 @@
+{
+  "emotion": "sad",
+  "top_n_chains": 50,
+  "n_nodes": 717,
+  "n_same_edges": 667,
+  "n_cross_edges": 16368,
+  "n_total_edges": 17035,
+  "top20_hubs": [
+    {
+      "layer": 20,
+      "neuron": 1794,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 2562,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 776,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 18,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1298,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1047,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1560,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 3223,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 797,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 3997,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1566,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1188,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1067,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 3885,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 3246,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1200,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1074,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 188,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 76,
+      "hub_score": 64
+    },
+    {
+      "layer": 20,
+      "neuron": 1872,
+      "hub_score": 64
+    }
+  ]
+}
