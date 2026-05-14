@@ -59,7 +59,7 @@ Moshi-bf16/
 | Parameters | 7B |
 | Precision | bfloat16 |
 | Architecture | 32-layer transformer, hidden dim 4096 |
-| Hardware used | A100 40 GB |
+| Hardware used | A100 40 GB | L4 High Ram 24 GB
 
 Moshi is a real-time speech model that jointly generates text tokens and audio codec tokens. The steering vectors operate on the shared transformer hidden states, so they affect both the textual and acoustic generation pathways simultaneously.
 
