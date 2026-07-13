@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-07-13T22:46:30.918820+00:00",
+  "device": "cuda",
+  "model_weight": "D:\\Audio-LLMs\\Personaplex-Test-q4\\personaplex_4b_model\\model_bnb_4bit.pt",
+  "manifest": "D:\\Audio-LLMs\\CVR-PPlex\\phase0\\outputs\\phase1_probe_manifest.csv",
+  "partial_npz": "D:\\Audio-LLMs\\CVR-PPlex\\phase1\\outputs\\controlled_activations_partial.npz",
+  "final_npz": "D:\\Audio-LLMs\\CVR-PPlex\\phase1\\outputs\\controlled_activations.npz",
+  "processed_prompts": 120,
+  "target_prompts": 120,
+  "manifest_signature": "ca7dc8d0c14cdfe366ca97c1ebd5395127d63900332085ab2040ff27d38b1b84",
+  "max_prompts_this_run": 120,
+  "complete": true
+}

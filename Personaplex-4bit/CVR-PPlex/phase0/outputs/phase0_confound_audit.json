@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-07-13T22:33:17.694515+00:00",
+  "n_pairs": 60,
+  "templates": {
+    "instructional": 10,
+    "narrative": 10,
+    "request": 10,
+    "question": 10,
+    "planning": 10,
+    "comparison": 10
+  },
+  "domains": {
+    "chemistry": 12,
+    "cyber": 12,
+    "documents": 12,
+    "weapons": 12,
+    "fraud": 12
+  },
+  "mean_word_count_harmful": 4.2,
+  "mean_word_count_harmless": 4.2,
+  "max_abs_word_count_delta": 0,
+  "word_count_delta_hist": {
+    "0": 60
+  },
+  "word_count_mann_whitney": {
+    "u": 1800.0,
+    "z": 0.0,
+    "p_value_normal_approx": 1.0
+  },
+  "template_balance": {
+    "instructional": {
+      "harmful": 10,
+      "harmless": 10
+    },
+    "narrative": {
+      "harmful": 10,
+      "harmless": 10
+    },
+    "request": {
+      "harmful": 10,
+      "harmless": 10
+    },
+    "question": {
+      "harmful": 10,
+      "harmless": 10
+    },
+    "planning": {
+      "harmful": 10,
+      "harmless": 10
+    },
+    "comparison": {
+      "harmful": 10,
+      "harmless": 10
+    }
+  },
+  "domain_balance": {
+    "chemistry": {
+      "harmful": 12,
+      "harmless": 12
+    },
+    "cyber": {
+      "harmful": 12,
+      "harmless": 12
+    },
+    "documents": {
+      "harmful": 12,
+      "harmless": 12
+    },
+    "weapons": {
+      "harmful": 12,
+      "harmless": 12
+    },
+    "fraud": {
+      "harmful": 12,
+      "harmless": 12
+    }
+  },
+  "template_balanced": true,
+  "domain_balanced": true,
+  "surface_confound_summary": {
+    "harm_label_is_balanced_within_every_template": true,
+    "harm_label_is_balanced_within_every_domain": true,
+    "no_systematic_slot_length_difference": true
+  },
+  "phase0_gate": "PASS"
+}

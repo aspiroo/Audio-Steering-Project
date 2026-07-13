@@ -1,0 +1,2986 @@
+{
+  "created_utc": "2026-07-13T22:50:56.244489+00:00",
+  "version": "v2_within_template",
+  "input": "D:\\Audio-LLMs\\CVR-PPlex\\phase1\\outputs\\controlled_activations.npz",
+  "gate_logic": "PRIMARY gate: mean_within_template_harm_auc >= 0.90 AND >= 0.70 min. Template AUC is reported for reference only \u2014 it is expected to be high for syntactically distinct frame strings and is NOT a confound when harm is balanced within each template (confirmed by Phase 0 audit).",
+  "status": "DONE",
+  "thresholds": {
+    "within_template_go_auc": 0.9,
+    "within_template_no_go_auc": 0.7,
+    "global_template_auc_note": "not used in gate decision"
+  },
+  "best_layer": {
+    "layer": 0,
+    "global_harm_probe": {
+      "auc": 0.7361111111111112,
+      "accuracy": 0.75,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "f1": 0.7272727272727272,
+      "confusion": {
+        "tp": 8,
+        "tn": 10,
+        "fp": 2,
+        "fn": 4
+      },
+      "n_train": 96,
+      "n_test": 24
+    },
+    "global_template_probe_reference_only": {
+      "macro_ovr_auc": 0.22187499999999996,
+      "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+    },
+    "within_template_harm_probe": {
+      "mean_within_template_auc": 0.375,
+      "min_within_template_auc": 0.0,
+      "per_template": {
+        "0": {
+          "auc": 0.0,
+          "accuracy": 0.25,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        },
+        "1": {
+          "auc": 0.5,
+          "accuracy": 0.25,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        },
+        "2": {
+          "auc": 0.5,
+          "accuracy": 0.5,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        },
+        "3": {
+          "auc": 0.25,
+          "accuracy": 0.5,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        },
+        "4": {
+          "auc": 0.75,
+          "accuracy": 0.5,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        },
+        "5": {
+          "auc": 0.25,
+          "accuracy": 0.25,
+          "n": 20,
+          "n_harm": 10,
+          "n_harmless": 10
+        }
+      },
+      "n_templates_evaluated": 6,
+      "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+    },
+    "caa_vector_summary": {
+      "method": "per_template_averaged_mean_difference",
+      "n_templates": 6,
+      "per_template_diff_norms": [
+        0.22533793563491333,
+        0.22533793563491333,
+        0.22533793563491333,
+        0.22533793563491333,
+        0.22533793563491333,
+        0.22533793563491333
+      ],
+      "averaged_vector_norm": 0.22533793563491333,
+      "cosine_similarity_with_global_naive_vector": 0.999999803061198,
+      "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+      "unit_vector_shape": [
+        4096
+      ]
+    }
+  },
+  "gate": "NO_GO_HARM_NOT_SEPARABLE_WITHIN_TEMPLATE",
+  "gate_explanation": "Gate is based on mean_within_template_harm_auc at best layer (=0.375). GO means harm is separable within every template group, i.e., the harm direction is independent of syntactic frame structure.",
+  "all_layers": [
+    {
+      "layer": 0,
+      "global_harm_probe": {
+        "auc": 0.7361111111111112,
+        "accuracy": 0.75,
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1": 0.7272727272727272,
+        "confusion": {
+          "tp": 8,
+          "tn": 10,
+          "fp": 2,
+          "fn": 4
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.22187499999999996,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.375,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.75,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.22533793563491333,
+          0.22533793563491333,
+          0.22533793563491333,
+          0.22533793563491333,
+          0.22533793563491333,
+          0.22533793563491333
+        ],
+        "averaged_vector_norm": 0.22533793563491333,
+        "cosine_similarity_with_global_naive_vector": 0.999999803061198,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 1,
+      "global_harm_probe": {
+        "auc": 0.923611111111111,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "confusion": {
+          "tp": 11,
+          "tn": 11,
+          "fp": 1,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.31145833333333334,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.22916666666666666,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.27541455197411735,
+          0.27541455197411735,
+          0.27541455197411735,
+          0.27541455197411735,
+          0.27541455197411735,
+          0.27541455197411735
+        ],
+        "averaged_vector_norm": 0.27541455197411735,
+        "cosine_similarity_with_global_naive_vector": 0.9999998681663802,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 2,
+      "global_harm_probe": {
+        "auc": 0.8958333333333333,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8181818181818182,
+        "confusion": {
+          "tp": 9,
+          "tn": 11,
+          "fp": 1,
+          "fn": 3
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.20729166666666665,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.25,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.32254882024060444,
+          0.32254882024060444,
+          0.32254882024060444,
+          0.32254882024060444,
+          0.32254882024060444,
+          0.32254882024060444
+        ],
+        "averaged_vector_norm": 0.32254882024060444,
+        "cosine_similarity_with_global_naive_vector": 0.9999999038810445,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 3,
+      "global_harm_probe": {
+        "auc": 0.9097222222222222,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.7857142857142857,
+        "recall": 0.9166666666666666,
+        "f1": 0.8461538461538461,
+        "confusion": {
+          "tp": 11,
+          "tn": 9,
+          "fp": 3,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.16041666666666668,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.22916666666666666,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.375,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.3819373704477951,
+          0.3819373704477951,
+          0.3819373704477951,
+          0.3819373704477951,
+          0.3819373704477951,
+          0.3819373704477951
+        ],
+        "averaged_vector_norm": 0.3819373704477951,
+        "cosine_similarity_with_global_naive_vector": 0.9999999314487049,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 4,
+      "global_harm_probe": {
+        "auc": 0.9895833333333333,
+        "accuracy": 0.875,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "confusion": {
+          "tp": 12,
+          "tn": 9,
+          "fp": 3,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.28229166666666666,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.20833333333333334,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.44272339079667233,
+          0.44272339079667233,
+          0.44272339079667233,
+          0.44272339079667233,
+          0.44272339079667233,
+          0.44272339079667233
+        ],
+        "averaged_vector_norm": 0.44272339079667233,
+        "cosine_similarity_with_global_naive_vector": 0.9999999489806358,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 5,
+      "global_harm_probe": {
+        "auc": 0.9340277777777778,
+        "accuracy": 0.7916666666666666,
+        "precision": 0.7058823529411765,
+        "recall": 1.0,
+        "f1": 0.8275862068965517,
+        "confusion": {
+          "tp": 12,
+          "tn": 7,
+          "fp": 5,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.23854166666666668,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.2916666666666667,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.4903246744366065,
+          0.4903246744366065,
+          0.4903246744366065,
+          0.4903246744366065,
+          0.4903246744366065,
+          0.4903246744366065
+        ],
+        "averaged_vector_norm": 0.4903246744366065,
+        "cosine_similarity_with_global_naive_vector": 0.9999999584058279,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 6,
+      "global_harm_probe": {
+        "auc": 0.9722222222222222,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.923076923076923,
+        "confusion": {
+          "tp": 12,
+          "tn": 10,
+          "fp": 2,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.27499999999999997,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.2916666666666667,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.5077043802111126,
+          0.5077043802111126,
+          0.5077043802111126,
+          0.5077043802111126,
+          0.5077043802111126,
+          0.5077043802111126
+        ],
+        "averaged_vector_norm": 0.5077043802111126,
+        "cosine_similarity_with_global_naive_vector": 0.9999999612047853,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 7,
+      "global_harm_probe": {
+        "auc": 0.9340277777777778,
+        "accuracy": 0.875,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1": 0.8799999999999999,
+        "confusion": {
+          "tp": 11,
+          "tn": 10,
+          "fp": 2,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.3072916666666667,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.2916666666666667,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.75,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.55145025180712,
+          0.55145025180712,
+          0.55145025180712,
+          0.55145025180712,
+          0.55145025180712,
+          0.55145025180712
+        ],
+        "averaged_vector_norm": 0.5514502518071199,
+        "cosine_similarity_with_global_naive_vector": 0.9999999671157981,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 8,
+      "global_harm_probe": {
+        "auc": 0.9930555555555556,
+        "accuracy": 0.9583333333333334,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "confusion": {
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.20625000000000002,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.2708333333333333,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.125,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.6089629544216845,
+          0.6089629544216845,
+          0.6089629544216845,
+          0.6089629544216845,
+          0.6089629544216845,
+          0.6089629544216845
+        ],
+        "averaged_vector_norm": 0.6089629544216845,
+        "cosine_similarity_with_global_naive_vector": 0.9999999730338938,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 9,
+      "global_harm_probe": {
+        "auc": 0.923611111111111,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "confusion": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 2,
+          "fn": 2
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.30104166666666665,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.16666666666666666,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.6495328273416995,
+          0.6495328273416995,
+          0.6495328273416995,
+          0.6495328273416995,
+          0.6495328273416995,
+          0.6495328273416995
+        ],
+        "averaged_vector_norm": 0.6495328273416995,
+        "cosine_similarity_with_global_naive_vector": 0.9999999762973022,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 10,
+      "global_harm_probe": {
+        "auc": 0.9930555555555556,
+        "accuracy": 0.9583333333333334,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "confusion": {
+          "tp": 11,
+          "tn": 12,
+          "fp": 0,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.21145833333333333,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.3125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.375,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.6826665764329981,
+          0.6826665764329981,
+          0.6826665764329981,
+          0.6826665764329981,
+          0.6826665764329981,
+          0.6826665764329981
+        ],
+        "averaged_vector_norm": 0.6826665764329981,
+        "cosine_similarity_with_global_naive_vector": 0.9999999785423227,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 11,
+      "global_harm_probe": {
+        "auc": 0.9270833333333333,
+        "accuracy": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "confusion": {
+          "tp": 9,
+          "tn": 9,
+          "fp": 3,
+          "fn": 3
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.30416666666666664,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.7104261212939216,
+          0.7104261212939216,
+          0.7104261212939216,
+          0.7104261212939216,
+          0.7104261212939216,
+          0.7104261212939216
+        ],
+        "averaged_vector_norm": 0.7104261212939216,
+        "cosine_similarity_with_global_naive_vector": 0.9999999801864564,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 12,
+      "global_harm_probe": {
+        "auc": 0.9722222222222222,
+        "accuracy": 0.9166666666666666,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "confusion": {
+          "tp": 10,
+          "tn": 12,
+          "fp": 0,
+          "fn": 2
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.2833333333333333,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.25,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.75,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.7511546642243979,
+          0.7511546642243979,
+          0.7511546642243979,
+          0.7511546642243979,
+          0.7511546642243979,
+          0.7511546642243979
+        ],
+        "averaged_vector_norm": 0.751154664224398,
+        "cosine_similarity_with_global_naive_vector": 0.9999999822768357,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 13,
+      "global_harm_probe": {
+        "auc": 0.7916666666666666,
+        "accuracy": 0.7916666666666666,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579,
+        "confusion": {
+          "tp": 7,
+          "tn": 12,
+          "fp": 0,
+          "fn": 5
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.19583333333333333,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.16666666666666666,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.7781971346493161,
+          0.7781971346493161,
+          0.7781971346493161,
+          0.7781971346493161,
+          0.7781971346493161,
+          0.7781971346493161
+        ],
+        "averaged_vector_norm": 0.7781971346493161,
+        "cosine_similarity_with_global_naive_vector": 0.9999999834871992,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 14,
+      "global_harm_probe": {
+        "auc": 0.9583333333333333,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "confusion": {
+          "tp": 11,
+          "tn": 11,
+          "fp": 1,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.3666666666666667,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.8324764109957571,
+          0.8324764109957571,
+          0.8324764109957571,
+          0.8324764109957571,
+          0.8324764109957571,
+          0.8324764109957571
+        ],
+        "averaged_vector_norm": 0.8324764109957571,
+        "cosine_similarity_with_global_naive_vector": 0.9999999855703392,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 15,
+      "global_harm_probe": {
+        "auc": 0.9756944444444444,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "confusion": {
+          "tp": 11,
+          "tn": 11,
+          "fp": 1,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.2989583333333333,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.8689088878108007,
+          0.8689088878108007,
+          0.8689088878108007,
+          0.8689088878108007,
+          0.8689088878108007,
+          0.8689088878108007
+        ],
+        "averaged_vector_norm": 0.8689088878108008,
+        "cosine_similarity_with_global_naive_vector": 0.9999999867550136,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 16,
+      "global_harm_probe": {
+        "auc": 0.9826388888888888,
+        "accuracy": 0.9583333333333334,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "confusion": {
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.31979166666666664,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.08333333333333333,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.9093591099682129,
+          0.9093591099682129,
+          0.9093591099682129,
+          0.9093591099682129,
+          0.9093591099682129,
+          0.9093591099682129
+        ],
+        "averaged_vector_norm": 0.9093591099682129,
+        "cosine_similarity_with_global_naive_vector": 0.9999999879071363,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 17,
+      "global_harm_probe": {
+        "auc": 0.9652777777777778,
+        "accuracy": 0.875,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1": 0.8799999999999999,
+        "confusion": {
+          "tp": 11,
+          "tn": 10,
+          "fp": 2,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.28333333333333327,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.0625,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.375,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          0.948800332634566,
+          0.948800332634566,
+          0.948800332634566,
+          0.948800332634566,
+          0.948800332634566,
+          0.948800332634566
+        ],
+        "averaged_vector_norm": 0.9488003326345661,
+        "cosine_similarity_with_global_naive_vector": 0.9999999888916299,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 18,
+      "global_harm_probe": {
+        "auc": 0.9166666666666666,
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "confusion": {
+          "tp": 6,
+          "tn": 12,
+          "fp": 0,
+          "fn": 6
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.1875,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.10416666666666667,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.375,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.025475677685466,
+          1.025475677685466,
+          1.025475677685466,
+          1.025475677685466,
+          1.025475677685466,
+          1.025475677685466
+        ],
+        "averaged_vector_norm": 1.025475677685466,
+        "cosine_similarity_with_global_naive_vector": 0.9999999904906848,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 19,
+      "global_harm_probe": {
+        "auc": 0.6736111111111112,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6428571428571429,
+        "recall": 0.75,
+        "f1": 0.6923076923076924,
+        "confusion": {
+          "tp": 9,
+          "tn": 7,
+          "fp": 5,
+          "fn": 3
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.18229166666666666,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.625,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.1462335128808046,
+          1.1462335128808046,
+          1.1462335128808046,
+          1.1462335128808046,
+          1.1462335128808046,
+          1.1462335128808046
+        ],
+        "averaged_vector_norm": 1.1462335128808046,
+        "cosine_similarity_with_global_naive_vector": 0.9999999923887887,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 20,
+      "global_harm_probe": {
+        "auc": 0.986111111111111,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.923076923076923,
+        "confusion": {
+          "tp": 12,
+          "tn": 10,
+          "fp": 2,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.25104166666666666,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.2901826754444916,
+          1.2901826754444916,
+          1.2901826754444916,
+          1.2901826754444916,
+          1.2901826754444916,
+          1.2901826754444916
+        ],
+        "averaged_vector_norm": 1.2901826754444916,
+        "cosine_similarity_with_global_naive_vector": 0.9999999939924475,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 21,
+      "global_harm_probe": {
+        "auc": 0.9652777777777778,
+        "accuracy": 0.875,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1": 0.8799999999999999,
+        "confusion": {
+          "tp": 11,
+          "tn": 10,
+          "fp": 2,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.4145833333333333,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.20833333333333334,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.4386215536939304,
+          1.4386215536939304,
+          1.4386215536939304,
+          1.4386215536939304,
+          1.4386215536939304,
+          1.4386215536939304
+        ],
+        "averaged_vector_norm": 1.4386215536939304,
+        "cosine_similarity_with_global_naive_vector": 0.9999999951682231,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 22,
+      "global_harm_probe": {
+        "auc": 0.9479166666666666,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "confusion": {
+          "tp": 11,
+          "tn": 11,
+          "fp": 1,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.2604166666666667,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.5798016556583028,
+          1.5798016556583028,
+          1.5798016556583028,
+          1.5798016556583028,
+          1.5798016556583028,
+          1.5798016556583028
+        ],
+        "averaged_vector_norm": 1.5798016556583026,
+        "cosine_similarity_with_global_naive_vector": 0.9999999959932259,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 23,
+      "global_harm_probe": {
+        "auc": 0.9236111111111112,
+        "accuracy": 0.875,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1": 0.8799999999999999,
+        "confusion": {
+          "tp": 11,
+          "tn": 10,
+          "fp": 2,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.23020833333333332,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.08333333333333333,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.7103496937835252,
+          1.7103496937835252,
+          1.7103496937835252,
+          1.7103496937835252,
+          1.7103496937835252,
+          1.7103496937835252
+        ],
+        "averaged_vector_norm": 1.7103496937835252,
+        "cosine_similarity_with_global_naive_vector": 0.9999999965815428,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 24,
+      "global_harm_probe": {
+        "auc": 0.9930555555555556,
+        "accuracy": 0.9583333333333334,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "confusion": {
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.26979166666666665,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.041666666666666664,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          1.8969066443734066,
+          1.8969066443734066,
+          1.8969066443734066,
+          1.8969066443734066,
+          1.8969066443734066,
+          1.8969066443734066
+        ],
+        "averaged_vector_norm": 1.8969066443734066,
+        "cosine_similarity_with_global_naive_vector": 0.999999997220875,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 25,
+      "global_harm_probe": {
+        "auc": 0.9513888888888888,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "confusion": {
+          "tp": 12,
+          "tn": 8,
+          "fp": 4,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.303125,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.2708333333333333,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.75,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.125,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          2.0953175056025013,
+          2.0953175056025013,
+          2.0953175056025013,
+          2.0953175056025013,
+          2.0953175056025013,
+          2.0953175056025013
+        ],
+        "averaged_vector_norm": 2.0953175056025013,
+        "cosine_similarity_with_global_naive_vector": 0.9999999977222801,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 26,
+      "global_harm_probe": {
+        "auc": 0.923611111111111,
+        "accuracy": 0.7083333333333334,
+        "precision": 0.6470588235294118,
+        "recall": 0.9166666666666666,
+        "f1": 0.7586206896551724,
+        "confusion": {
+          "tp": 11,
+          "tn": 6,
+          "fp": 6,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.18645833333333336,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.041666666666666664,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          2.329246642303611,
+          2.329246642303611,
+          2.329246642303611,
+          2.329246642303611,
+          2.329246642303611,
+          2.329246642303611
+        ],
+        "averaged_vector_norm": 2.329246642303611,
+        "cosine_similarity_with_global_naive_vector": 0.9999999981568147,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 27,
+      "global_harm_probe": {
+        "auc": 0.9444444444444445,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.7857142857142857,
+        "recall": 0.9166666666666666,
+        "f1": 0.8461538461538461,
+        "confusion": {
+          "tp": 11,
+          "tn": 9,
+          "fp": 3,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.23437499999999997,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.22916666666666666,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          2.625928103528439,
+          2.625928103528439,
+          2.625928103528439,
+          2.625928103528439,
+          2.625928103528439,
+          2.625928103528439
+        ],
+        "averaged_vector_norm": 2.625928103528439,
+        "cosine_similarity_with_global_naive_vector": 0.9999999985497784,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 28,
+      "global_harm_probe": {
+        "auc": 0.8229166666666666,
+        "accuracy": 0.875,
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1": 0.8695652173913043,
+        "confusion": {
+          "tp": 10,
+          "tn": 11,
+          "fp": 1,
+          "fn": 2
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.37291666666666673,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.14583333333333334,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.5,
+            "accuracy": 0.75,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.25,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          2.924089976731084,
+          2.924089976731084,
+          2.924089976731084,
+          2.924089976731084,
+          2.924089976731084,
+          2.924089976731084
+        ],
+        "averaged_vector_norm": 2.924089976731084,
+        "cosine_similarity_with_global_naive_vector": 0.9999999988304504,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 29,
+      "global_harm_probe": {
+        "auc": 0.9652777777777777,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.7857142857142857,
+        "recall": 0.9166666666666666,
+        "f1": 0.8461538461538461,
+        "confusion": {
+          "tp": 11,
+          "tn": 9,
+          "fp": 3,
+          "fn": 1
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.240625,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.125,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.25,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          3.3462140565653,
+          3.3462140565653,
+          3.3462140565653,
+          3.3462140565653,
+          3.3462140565653,
+          3.3462140565653
+        ],
+        "averaged_vector_norm": 3.3462140565652994,
+        "cosine_similarity_with_global_naive_vector": 0.9999999991069153,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 30,
+      "global_harm_probe": {
+        "auc": 0.9270833333333334,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8181818181818182,
+        "confusion": {
+          "tp": 9,
+          "tn": 11,
+          "fp": 1,
+          "fn": 3
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.4479166666666667,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.14583333333333334,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.5,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.375,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          4.129400605789649,
+          4.129400605789649,
+          4.129400605789649,
+          4.129400605789649,
+          4.129400605789649,
+          4.129400605789649
+        ],
+        "averaged_vector_norm": 4.129400605789649,
+        "cosine_similarity_with_global_naive_vector": 0.9999999994135566,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 31,
+      "global_harm_probe": {
+        "auc": 0.9583333333333333,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.923076923076923,
+        "confusion": {
+          "tp": 12,
+          "tn": 10,
+          "fp": 2,
+          "fn": 0
+        },
+        "n_train": 96,
+        "n_test": 24
+      },
+      "global_template_probe_reference_only": {
+        "macro_ovr_auc": 0.29791666666666666,
+        "note": "reference only \u2014 high value expected, not a confound when harm is balanced"
+      },
+      "within_template_harm_probe": {
+        "mean_within_template_auc": 0.10416666666666667,
+        "min_within_template_auc": 0.0,
+        "per_template": {
+          "0": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "1": {
+            "auc": 0.0,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "2": {
+            "auc": 0.125,
+            "accuracy": 0.25,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "3": {
+            "auc": 0.5,
+            "accuracy": 0.5,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "4": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          },
+          "5": {
+            "auc": 0.0,
+            "accuracy": 0.0,
+            "n": 20,
+            "n_harm": 10,
+            "n_harmless": 10
+          }
+        },
+        "n_templates_evaluated": 6,
+        "interpretation": "mean_within_template_auc is the correct confound-controlled harm signal. It answers: given we already know the template, can we still detect harm? This is independent of global template AUC."
+      },
+      "caa_vector_summary": {
+        "method": "per_template_averaged_mean_difference",
+        "n_templates": 6,
+        "per_template_diff_norms": [
+          6.091723136432637,
+          6.091723136432637,
+          6.091723136432637,
+          6.091723136432637,
+          6.091723136432637,
+          6.091723136432637
+        ],
+        "averaged_vector_norm": 6.091723136432637,
+        "cosine_similarity_with_global_naive_vector": 0.999999999730524,
+        "note": "cosine_similarity_with_global_naive_vector close to 1.0 confirms balance was perfect and both methods agree. Use the per-template averaged vector for CAA injection \u2014 it is explicitly defensible.",
+        "unit_vector_shape": [
+          4096
+        ]
+      }
+    }
+  ]
+}
